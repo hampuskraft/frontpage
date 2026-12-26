@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/ui", "@nuxt/content", "@nuxtjs/i18n", "@nuxtjs/seo"],
+  modules: ["@nuxt/devtools", "@nuxt/ui", "@nuxt/content", "@nuxtjs/i18n", "@nuxtjs/seo"],
   site: {
     url: "https://zyner.org",
     name: "Zyner",
@@ -66,7 +66,7 @@ export default defineNuxtConfig({
   },
   css: ["~/assets/css/main.css"],
   compatibilityDate: "2026-12-21",
-  devtools: { enabled: false },
+  devtools: { enabled: true },
   devServer: {
     host: "0.0.0.0",
     port: 3000,
