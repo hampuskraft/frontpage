@@ -150,7 +150,6 @@ definePageMeta({
 })
 
 const localePath = useLocalePath()
-const route = useRoute()
 const { vms, start, stop, restart } = useVms()
 const restartingId = ref<string | null>(null)
 let restartTimer: ReturnType<typeof setTimeout> | undefined
@@ -200,18 +199,4 @@ defineOgImage("Page", {
 }, {
   alt: title.value,
 })
-
-useHead(() => ({
-  script: [
-    discordPreview({
-      title: title.value,
-      description: description.value,
-      pageUrl: `https://zyner.org${route.path}`,
-      joinLabel: $t("nav.join"),
-      joinUrl: `https://zyner.org${localePath("/join")}`,
-      aboutLabel: $t("nav.about"),
-      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
-    }),
-  ],
-}))
 </script>

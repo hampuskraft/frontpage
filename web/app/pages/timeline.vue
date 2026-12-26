@@ -40,8 +40,6 @@ type TimelineItem = {
 }
 
 const { localeProperties } = useI18n()
-const localePath = useLocalePath()
-const route = useRoute()
 const title = computed(() => $t("pages.timeline.title"))
 const description = computed(() => $t("pages.timeline.description"))
 
@@ -58,20 +56,6 @@ defineOgImage("Page", {
 }, {
   alt: title.value,
 })
-
-useHead(() => ({
-  script: [
-    discordPreview({
-      title: title.value,
-      description: description.value,
-      pageUrl: `https://zyner.org${route.path}`,
-      joinLabel: $t("nav.join"),
-      joinUrl: `https://zyner.org${localePath("/join")}`,
-      aboutLabel: $t("nav.about"),
-      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
-    }),
-  ],
-}))
 
 const items = computed<TimelineItem[]>(() => [
   {

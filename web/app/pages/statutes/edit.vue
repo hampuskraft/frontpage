@@ -108,8 +108,6 @@ const statutesFile = "web/content/statutes.md"
 const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/content/statutes.md"
 
 const { locale } = useI18n()
-const localePath = useLocalePath()
-const route = useRoute()
 const title = computed(() => $t("pages.statutes-edit.title"))
 const description = computed(() => $t("pages.statutes-edit.description"))
 
@@ -127,19 +125,6 @@ defineOgImage("Page", {
   alt: title.value,
 })
 
-useHead(() => ({
-  script: [
-    discordPreview({
-      title: title.value,
-      description: description.value,
-      pageUrl: `https://zyner.org${route.path}`,
-      joinLabel: $t("nav.join"),
-      joinUrl: `https://zyner.org${localePath("/join")}`,
-      aboutLabel: $t("nav.about"),
-      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
-    }),
-  ],
-}))
 const help = computed(() => {
   const text = $t("statutes.propose_help")
   const index = text.indexOf(statutesFile)

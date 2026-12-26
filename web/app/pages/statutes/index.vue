@@ -159,20 +159,6 @@ useSchemaOrg([
   }),
 ])
 
-useHead(() => ({
-  script: [
-    discordPreview({
-      title: title.value,
-      description: adoption.value,
-      pageUrl: `https://zyner.org${route.path}`,
-      joinLabel: $t("nav.join"),
-      joinUrl: `https://zyner.org${localePath("/join")}`,
-      aboutLabel: $t("nav.about"),
-      aboutUrl: `https://zyner.org${localePath("/statutes")}`,
-    }),
-  ],
-}))
-
 async function downloadPdf() {
   if (downloading.value || !document.value) {
     return
