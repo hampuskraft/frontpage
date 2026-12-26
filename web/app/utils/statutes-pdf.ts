@@ -1,161 +1,146 @@
-import type htmlToPdfmake from "html-to-pdfmake"
+import { h, nextTick, render, Suspense, type VNode } from "vue"
+import { ContentRenderer, UContainer, UFooter, UPage, UPageBody, UPageHeader, UTheme } from "#components"
+import { useNuxtApp } from "#app"
 
 const logoUrl = "https://s3.zyner.org/brand/logo.svg"
-const muted = "#64748b"
-const border = "#e2e8f0"
-const marginX = 48
-const marginBottom = 72
+const noPadding = "px-0 sm:px-0 lg:px-0"
 
-type PdfMake = {
-  addVirtualFileSystem: (vfs: Record<string, string>) => void
-  createPdf: (definition: Record<string, unknown>) => {
-    download: (filename: string) => Promise<void>
-  }
+type Renderer = typeof import("takumi-pdf/no-init").render
+
+let renderer: Promise<Renderer> | undefined
+
+function loadRenderer() {
+  renderer ??= (async () => {
+    const [{ default: init, render: renderPdf }, { default: wasmUrl }] = await Promise.all([
+      import("takumi-pdf/no-init"),
+      import("takumi-pdf/wasm-url"),
+    ])
+    await init({ module_or_path: wasmUrl })
+    return renderPdf
+  })().catch((error: unknown) => {
+    renderer = undefined
+    throw error
+  })
+
+  return renderer
 }
 
-type PageSize = {
-  width: number
+function footerNode(caption: string) {
+  return h(UFooter, {
+    class: "w-full text-sm text-muted",
+    ui: {
+      center: "hidden",
+      container: `w-auto mx-16 flex flex-row items-center justify-between border-t border-default ${noPadding}`,
+      left: "order-1 mt-0 justify-start gap-x-3",
+      right: "order-2 mt-0 flex-row items-center justify-end",
+    },
+  }, {
+    left: () => [
+      h("img", {
+        alt: "",
+        class: "size-10 rounded-lg",
+        height: 40,
+        src: logoUrl,
+        width: 40,
+      }),
+      caption,
+    ],
+    right: () => h("span", { class: "pageNumber" }),
+  })
 }
 
-function virtualFonts(module: unknown): Record<string, string> {
-  const value = module && typeof module === "object" && "default" in module
-    ? module.default
-    : module
-
-  if (value && typeof value === "object" && "vfs" in value && value.vfs && typeof value.vfs === "object") {
-    return value.vfs as Record<string, string>
-  }
-
-  return value as Record<string, string>
+function sheetNode(value: object, title: string, adoption: string, onResolve: () => void) {
+  return h(UTheme, {
+    props: {
+      prose: {
+        h1: { anchor: false },
+        h2: { anchor: false },
+        h3: { anchor: false },
+        h4: { anchor: false },
+      },
+    },
+  }, () => h(Suspense, { onResolve }, () => h(UContainer, { class: noPadding }, () => [
+    h(UPageHeader, {
+      description: adoption || undefined,
+      title,
+    }),
+    h(UPage, null, () => h(UPageBody, null, () => h("article", { lang: "sv-SE" }, [
+      h(ContentRenderer, { value }),
+    ]))),
+  ])))
 }
 
-async function loadPdfMake(): Promise<PdfMake> {
-  const pdfMakeModule = await import("pdfmake/build/pdfmake")
-  const fontsModule = await import("pdfmake/build/vfs_fonts")
-  const pdfMake = (pdfMakeModule.default ?? pdfMakeModule) as PdfMake
-  pdfMake.addVirtualFileSystem(virtualFonts(fontsModule))
-  return pdfMake
+function mount(vnode: VNode, host = document.createElement("div")) {
+  vnode.appContext = useNuxtApp().vueApp._context
+  render(vnode, host)
+  return host
 }
 
-async function loadConverter(): Promise<typeof htmlToPdfmake> {
-  const imported = await import("html-to-pdfmake")
-  return (imported.default ?? imported) as unknown as typeof htmlToPdfmake
-}
-
-async function loadLogo(): Promise<string | undefined> {
-  try {
-    const image = new Image()
-    image.crossOrigin = "anonymous"
-    image.src = logoUrl
-    await image.decode()
-
-    const size = 128
-    const canvas = document.createElement("canvas")
-    canvas.width = size
-    canvas.height = size
-    const context = canvas.getContext("2d")
-    if (!context) {
-      return undefined
+function pageCss() {
+  return [...document.styleSheets].flatMap((styleSheet) => {
+    try {
+      return [...styleSheet.cssRules].map(rule => rule.cssText)
+    } catch {
+      return []
     }
-
-    context.beginPath()
-    context.roundRect(0, 0, size, size, size / 5)
-    context.clip()
-    context.drawImage(image, 0, 0, size, size)
-    return canvas.toDataURL("image/png")
-  } catch {
-    return undefined
-  }
+  }).join("\n") + `
+:root { --spacing: 3px; --text-sm: 11px; --text-lg: 15px; --text-xl: 16px; --text-2xl: 18px; --text-3xl: 22px; --text-4xl: 26px }
+article { font-size: 13px }
+footer [data-slot="container"] { margin-left: 64px; margin-right: 64px }`
 }
 
-function footer(currentPage: number, pageSize: PageSize, line: string, logo?: string) {
-  const columns: Record<string, unknown>[] = []
-
-  if (logo) {
-    columns.push({ image: logo, width: 30, height: 30 })
-  }
-
-  columns.push({
-    text: line,
-    fontSize: 10,
-    color: muted,
-    margin: [0, logo ? 10 : 0, 0, 0],
-  })
-  columns.push({
-    text: String(currentPage),
-    width: "auto",
-    fontSize: 10,
-    color: muted,
-    margin: [8, logo ? 10 : 0, 0, 0],
+function openSheet(value: object, title: string, adoption: string) {
+  const host = document.createElement("div")
+  const html = new Promise<string>((resolve) => {
+    mount(sheetNode(value, title, adoption, () => {
+      void nextTick(() => resolve(host.innerHTML))
+    }), host)
   })
 
-  return {
-    margin: [marginX, 14, marginX, 0],
-    stack: [
-      {
-        canvas: [{
-          type: "line",
-          x1: 0,
-          y1: 0,
-          x2: pageSize.width - marginX * 2,
-          y2: 0,
-          lineWidth: 0.5,
-          lineColor: border,
-        }],
-      },
-      {
-        margin: [0, 8, 0, 0],
-        columnGap: 8,
-        columns,
-      },
-    ],
-  }
+  return { host, html }
 }
 
-export async function downloadStatutesPdf(options: {
-  html: string
-  title: string
-  adoption: string
-  footer: string
-}) {
-  const [pdfMake, convert, logo] = await Promise.all([
-    loadPdfMake(),
-    loadConverter(),
-    loadLogo(),
-  ])
+export async function downloadStatutesPdf(value: object, adoption: string) {
+  const { $i18n, runWithContext } = useNuxtApp()
+  const title = $i18n.t("statutes.title")
+  const org = $i18n.t("footer.org", { number: "802551-0390" })
+  const caption = adoption ? `${org} · ${adoption}` : org
+  const { footerHost, sheet } = runWithContext(() => ({
+    footerHost: mount(footerNode(caption)),
+    sheet: openSheet(value, title, adoption),
+  }))
 
-  const converted = convert(options.html, {
-    removeExtraBlanks: true,
-    collapseMargins: true,
-    defaultStyles: {
-      h2: { fontSize: 18, bold: true, marginBottom: "", margin: [0, 20, 0, 6] },
-      h3: { fontSize: 15, bold: true, marginBottom: "", margin: [0, 14, 0, 4] },
-      p: { margin: [0, 0, 0, 8] },
-      ul: { marginBottom: 8, marginLeft: 12 },
-      ol: { marginBottom: 8, marginLeft: 12 },
-    },
-  })
-  const body = Array.isArray(converted) ? converted : [converted]
+  try {
+    const [renderPdf, html, logo] = await Promise.all([
+      loadRenderer(),
+      sheet.html,
+      fetch(logoUrl).then(async (response) => {
+        if (!response.ok) {
+          return
+        }
 
-  await pdfMake.createPdf({
-    pageSize: "A4",
-    pageMargins: [marginX, 56, marginX, marginBottom],
-    info: { title: options.title },
-    language: "sv-SE",
-    defaultStyle: {
-      font: "Roboto",
-      fontSize: 11,
-      lineHeight: 1.3,
-    },
-    content: [
-      { text: options.title, fontSize: 22, bold: true, margin: [0, 0, 0, 4] },
-      ...(options.adoption
-        ? [{ text: options.adoption, fontSize: 11, color: muted, margin: [0, 0, 0, 16] }]
-        : []),
-      ...body,
-    ],
-    footer: (currentPage: number, _pageCount: number, pageSize: PageSize) => {
-      return footer(currentPage, pageSize, options.footer, logo)
-    },
-  }).download("stadgar.pdf")
+        return new Uint8Array(await response.arrayBuffer())
+      }).catch(() => undefined),
+    ])
+    const pdf = await renderPdf(html, {
+      size: "a4",
+      // 48/56/72pt from pdfmake. The footer band is full-bleed, so its container margin is pinned to the 64px sides.
+      margin: { top: 75, right: 64, bottom: 96, left: 64 },
+      lang: "sv-SE",
+      metadata: { title },
+      outline: true,
+      css: pageCss(),
+      footer: footerHost.innerHTML,
+      images: logo ? [{ src: logoUrl, data: logo }] : undefined,
+    })
+    const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }))
+    const link = document.createElement("a")
+    link.href = url
+    link.download = "stadgar.pdf"
+    link.click()
+    URL.revokeObjectURL(url)
+  } finally {
+    render(null, sheet.host)
+    render(null, footerHost)
+  }
 }

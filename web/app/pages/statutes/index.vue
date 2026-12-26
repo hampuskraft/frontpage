@@ -68,23 +68,6 @@
     </template>
   </UPage>
 
-  <div v-if="renderingPdf && document" class="hidden" inert>
-    <UTheme
-      :props="{
-        prose: {
-          h1: { anchor: false },
-          h2: { anchor: false },
-          h3: { anchor: false },
-          h4: { anchor: false },
-        },
-      }"
-    >
-      <Suspense @resolve="writePdf">
-        <ContentRenderer ref="pdfSheet" :value="document" />
-      </Suspense>
-    </UTheme>
-  </div>
-
   <ClientOnly>
       <UContentSearch
         :color-mode="false"
@@ -99,9 +82,7 @@
 import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
 const localePath = useLocalePath()
-const pdfSheet = useTemplateRef("pdfSheet")
 const downloading = ref(false)
-const renderingPdf = ref(false)
 
 const { data: document } = await useAsyncData("statutes-document", () =>
   queryCollection("statutes").first(),
@@ -192,33 +173,15 @@ useHead(() => ({
   ],
 }))
 
-function downloadPdf() {
-  if (downloading.value || renderingPdf.value || !document.value) {
+async function downloadPdf() {
+  if (downloading.value || !document.value) {
     return
   }
 
   downloading.value = true
-  renderingPdf.value = true
-}
-
-async function writePdf() {
   try {
-    await nextTick()
-    const root = pdfSheet.value?.$el
-    const html = root instanceof HTMLElement ? root.innerHTML : ""
-    if (!html) {
-      return
-    }
-
-    const org = $t("footer.org", { number: "802551-0390" })
-    await downloadStatutesPdf({
-      html,
-      title: $t("statutes.title"),
-      adoption: adoption.value,
-      footer: adoption.value ? `${org} · ${adoption.value}` : org,
-    })
+    await downloadStatutesPdf(document.value, adoption.value)
   } finally {
-    renderingPdf.value = false
     downloading.value = false
   }
 }

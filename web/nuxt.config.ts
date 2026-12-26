@@ -103,7 +103,7 @@ export default defineNuxtConfig({
     "build:manifest": (manifest) => {
       const heavy = new Set(
         Object.keys(manifest).filter(key =>
-          key.includes("pdfmake") || key.includes("html-to-pdfmake") || key.includes("shiki"),
+          key.includes("takumi-pdf") || key.includes("takumi_pdf") || key.includes("shiki"),
         ),
       )
 
