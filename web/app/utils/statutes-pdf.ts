@@ -103,12 +103,12 @@ function openSheet(value: object, title: string, adoption: string) {
 export async function downloadStatutesPdf(value: { adopted?: string, meeting?: string }, adoption: string) {
   const { $i18n, runWithContext } = useNuxtApp()
   const title = $i18n.t("statutes.title")
-  const meeting = value.meeting === "ordinary"
-    ? "ordinarie-årsmöte"
+  const date = value.adopted ?? ""
+  const fileName = value.meeting === "ordinary"
+    ? $i18n.t("statutes.filename.ordinary", { date })
     : value.meeting === "extraordinary"
-      ? "extrainsatt-årsmöte"
-      : ""
-  const fileName = ["zyner", title.toLowerCase(), value.adopted, meeting].filter(Boolean).join("-")
+      ? $i18n.t("statutes.filename.extraordinary", { date })
+      : $i18n.t("statutes.filename.base", { date })
   const org = $i18n.t("footer.org", { number: "802551-0390" })
   const caption = adoption ? `${org} · ${adoption}` : org
   const { footerHost, sheet } = runWithContext(() => ({
@@ -142,7 +142,7 @@ export async function downloadStatutesPdf(value: { adopted?: string, meeting?: s
     const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }))
     const link = document.createElement("a")
     link.href = url
-    link.download = `${fileName}.pdf`
+    link.download = fileName
     link.click()
     URL.revokeObjectURL(url)
   } finally {

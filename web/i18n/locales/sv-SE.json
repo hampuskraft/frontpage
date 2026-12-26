@@ -84,6 +84,11 @@
     "adopted": {
       "ordinary": "Antagna vid ordinarie årsmötet {date}.",
       "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+    },
+    "filename": {
+      "base": "zyner-stadgar-{date}.pdf",
+      "ordinary": "zyner-stadgar-{date}-ordinarie-årsmöte.pdf",
+      "extraordinary": "zyner-stadgar-{date}-extrainsatt-årsmöte.pdf"
     }
   },
   "hero": {

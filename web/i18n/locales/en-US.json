@@ -84,6 +84,11 @@
     "adopted": {
       "ordinary": "Adopted at the ordinary annual meeting on {date}.",
       "extraordinary": "Adopted at the extraordinary annual meeting on {date}."
+    },
+    "filename": {
+      "base": "zyner-statutes-{date}.pdf",
+      "ordinary": "zyner-statutes-{date}-ordinary-annual-meeting.pdf",
+      "extraordinary": "zyner-statutes-{date}-extraordinary-annual-meeting.pdf"
     }
   },
   "hero": {
