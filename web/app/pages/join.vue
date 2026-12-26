@@ -428,6 +428,13 @@ useSeoMeta({
   twitterDescription: description,
 })
 
+defineOgImage("Page", {
+  title: title.value,
+  description: description.value,
+}, {
+  alt: title.value,
+})
+
 useSchemaOrg(computed(() => [
   defineWebPage({ "@type": "FAQPage" }),
   ...faq.map(item => defineQuestion({

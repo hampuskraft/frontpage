@@ -194,6 +194,13 @@ useSeoMeta({
   twitterDescription: description,
 })
 
+defineOgImage("Page", {
+  title: title.value,
+  description: description.value,
+}, {
+  alt: title.value,
+})
+
 useHead(() => ({
   script: [
     discordPreview({

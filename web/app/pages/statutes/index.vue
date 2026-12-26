@@ -163,6 +163,13 @@ useSeoMeta({
   twitterDescription: adoption,
 })
 
+defineOgImage("Page", {
+  title: title.value,
+  description: adoption.value,
+}, {
+  alt: title.value,
+})
+
 useSchemaOrg([
   defineArticle({
     headline: title.value,

@@ -11,8 +11,6 @@ export default defineNuxtConfig({
     meta: {
       author: "Zyner",
       keywords: "Zyner, IT, förening, IT-intresse, kunskap, nätverk",
-      ogImage: "https://s3.zyner.org/frontpage/assets/hero.png",
-      ogImageSecureUrl: "https://s3.zyner.org/frontpage/assets/hero.png",
     },
   },
   sitemap: {
