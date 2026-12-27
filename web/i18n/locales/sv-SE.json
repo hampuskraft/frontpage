@@ -2,6 +2,7 @@
   "nav": {
     "home": "Hem",
     "timeline": "Tidslinje",
+    "blog": "Blogg",
     "about": "Stadgar",
     "join": "Bli medlem",
     "vms": "Virtuella maskiner",
@@ -52,6 +53,10 @@
       "title": "Tidslinje",
       "description": "Hur föreningen har tagit form sedan den grundades."
     },
+    "blog": {
+      "title": "Blogg",
+      "description": "Inlägg från föreningen."
+    },
     "join": {
       "title": "Bli medlem",
       "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN."
@@ -71,6 +76,20 @@
       "title": "Virtuell maskin",
       "description": "Konsol, ISO och ström för den virtuella maskinen."
     }
+  },
+  "blog": {
+    "back": "Alla inlägg",
+    "latest": "Senaste inläggen",
+    "empty": "Inga inlägg ännu.",
+    "empty_tag": "Inga inlägg med den taggen.",
+    "missing": "Det inlägget finns inte.",
+    "tags_all": "Alla",
+    "share": "Dela",
+    "copied": "Kopierad",
+    "share_copy": "Kopiera länk",
+    "share_x": "Dela på X",
+    "share_facebook": "Dela på Facebook",
+    "share_linkedin": "Dela på LinkedIn"
   },
   "statutes": {
     "title": "Stadgar",

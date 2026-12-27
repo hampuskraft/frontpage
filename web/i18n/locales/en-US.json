@@ -2,6 +2,7 @@
   "nav": {
     "home": "Home",
     "timeline": "Timeline",
+    "blog": "Blog",
     "about": "Statutes",
     "join": "Become a member",
     "vms": "Virtual machines",
@@ -52,6 +53,10 @@
       "title": "Timeline",
       "description": "How the association has taken shape since it was founded."
     },
+    "blog": {
+      "title": "Blog",
+      "description": "Posts from the association."
+    },
     "join": {
       "title": "Become a member",
       "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN."
@@ -71,6 +76,20 @@
       "title": "Virtual machine",
       "description": "Console, ISO, and power for the virtual machine."
     }
+  },
+  "blog": {
+    "back": "All posts",
+    "latest": "Latest posts",
+    "empty": "No posts yet.",
+    "empty_tag": "No posts with that tag.",
+    "missing": "That post does not exist.",
+    "tags_all": "All",
+    "share": "Share",
+    "copied": "Copied",
+    "share_copy": "Copy link",
+    "share_x": "Share on X",
+    "share_facebook": "Share on Facebook",
+    "share_linkedin": "Share on LinkedIn"
   },
   "statutes": {
     "title": "Statutes",
