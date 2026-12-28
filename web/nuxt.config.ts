@@ -1,6 +1,6 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
-  modules: ["@nuxt/devtools", "@nuxt/ui", "@nuxt/content", "@nuxtjs/i18n", "@nuxtjs/seo"],
+  modules: ["@nuxt/devtools", "@nuxt/ui", "@nuxtjs/i18n", "@nuxtjs/seo", "@nuxt/content"],
   site: {
     url: "https://zyner.org",
     name: "Zyner",

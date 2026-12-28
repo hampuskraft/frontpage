@@ -1,4 +1,5 @@
 import { defineCollection, defineContentConfig, z } from "@nuxt/content"
+import { defineSitemapSchema } from "@nuxtjs/sitemap/content"
 
 export default defineContentConfig({
   collections: {
@@ -11,6 +12,7 @@ export default defineContentConfig({
         locale: z.string(),
         tags: z.array(z.string()).default([]),
         slug: z.string(),
+        sitemap: defineSitemapSchema({ z }),
       }),
     }),
     statutes: defineCollection({
