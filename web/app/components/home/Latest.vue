@@ -6,37 +6,39 @@
     :links="[{ label: $t('blog.back'), color: 'neutral', variant: 'outline', to: localePath('/blog') }]"
     :title="$t('blog.latest')"
   >
-    <div>
-        <UBlogPosts class="gap-4 lg:gap-y-4" orientation="vertical">
-          <UBlogPost
-            v-for="post in posts"
-            :key="post.slug"
-            variant="soft"
-            :description="post.description"
-            :title="post.title"
-            :to="localePath(`/blog/${post.slug}`)"
-          >
-            <template #authors>
-              <div class="flex w-full flex-col items-start gap-2">
-                <UUser :avatar="avatarFor(config.users, post.author)" :name="post.author">
-                  <template #description>
-                    <time :datetime="post.date">{{ published(post.date) }}</time>
-                  </template>
-                </UUser>
-                <div v-if="post.tags?.length" class="flex flex-wrap gap-2">
-                  <NuxtLink
-                    v-for="name in post.tags"
-                    :key="name"
-                    class="relative z-10"
-                    :to="localePath({ path: '/blog', query: { tag: name } })"
-                  >
-                    <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
-                  </NuxtLink>
-                </div>
-              </div>
+    <div v-if="lead" class="grid items-start gap-10 text-start lg:grid-cols-2">
+      <article>
+        <ULink class="text-3xl font-bold tracking-tight text-highlighted" :to="localePath(`/blog/${lead.slug}`)">
+          {{ lead.title }}
+        </ULink>
+        <p class="mt-3 text-lg text-pretty text-toned">
+          {{ lead.description }}
+        </p>
+        <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <UUser size="sm" :avatar="avatarFor(config.users, lead.author)" :name="lead.author">
+            <template #description>
+              <time :datetime="lead.date">{{ published(lead.date) }}</time>
             </template>
-          </UBlogPost>
-        </UBlogPosts>
+          </UUser>
+          <NuxtLink
+            v-for="name in lead.tags || []"
+            :key="name"
+            :to="localePath({ path: '/blog', query: { tag: name } })"
+          >
+            <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
+          </NuxtLink>
+        </div>
+      </article>
+      <ul v-if="rest.length" class="divide-y divide-default">
+        <li v-for="post in rest" :key="post.slug" class="py-5 first:pt-0 last:pb-0">
+          <ULink class="text-lg font-semibold text-highlighted" :to="localePath(`/blog/${post.slug}`)">
+            {{ post.title }}
+          </ULink>
+          <p class="mt-1 text-sm text-muted">
+            <time :datetime="post.date">{{ published(post.date) }}</time>
+          </p>
+        </li>
+      </ul>
     </div>
   </UPageSection>
 </template>
@@ -45,6 +47,9 @@
 const { locale, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const { config } = await useWebConfig()
+
+const lead = computed(() => posts.value?.[0])
+const rest = computed(() => posts.value?.slice(1) ?? [])
 
 function published(date: string) {
   const [year, month, day] = date.split("-").map(Number)
