@@ -11,9 +11,8 @@
     <template #left>
       <div class="flex flex-col items-start gap-1 text-start text-sm">
         <p>© {{ year }} Zyner</p>
-        <p class="hidden text-muted lg:block">
-          {{ $t("footer.org", { number: "802551-0390" }) }}
-          ·
+        <p class="hidden gap-x-4 text-muted lg:flex">
+          <span>{{ $t("footer.org", { number: "802551-0390" }) }}</span>
           <NuxtLinkLocale class="text-muted hover:text-default" to="/statutes">{{ $t("nav.about") }}</NuxtLinkLocale>
         </p>
       </div>
