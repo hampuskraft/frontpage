@@ -7,17 +7,24 @@
     />
 
     <UPageBody>
-
-      <section v-for="group in years" :key="group.year">
-        <h2
-          :id="`year-${group.year}`"
-          class="mb-4 scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
+      <div class="space-y-6">
+        <UCard
+          v-for="group in years"
+          :key="group.year"
+          variant="soft"
         >
-          {{ $t("timeline.year", { year: group.year }) }}
-        </h2>
+          <template #header>
+            <h2
+              :id="`year-${group.year}`"
+              class="scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
+            >
+              {{ $t("timeline.year", { year: group.year }) }}
+            </h2>
+          </template>
 
-        <UTimeline :items="group.items" />
-      </section>
+          <UTimeline :items="group.items" />
+        </UCard>
+      </div>
     </UPageBody>
 
     <template #right>
