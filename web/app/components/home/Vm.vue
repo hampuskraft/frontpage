@@ -55,9 +55,6 @@
               <span class="text-sm text-pretty font-normal text-muted">
                 {{ $t(`vm.examples.${project.key}.description`) }}
               </span>
-              <span class="text-sm font-normal text-primary">
-                {{ $t("vm.project_website") }}
-              </span>
             </span>
           </UButton>
         </UPageGrid>

@@ -177,7 +177,6 @@
     "request": "You need to be a member to request the virtual machine.",
     "specs": "Specs",
     "use": "What you can host",
-    "project_website": "Project website",
     "examples": {
       "immich": { "title": "Photos", "description": "Save photos and videos, and look through them later." },
       "nextcloud": { "title": "Files", "description": "Keep files, a calendar, and contacts in one place." },
