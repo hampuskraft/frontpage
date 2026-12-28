@@ -200,12 +200,17 @@
     "title": "Tjänster för medlemmar",
     "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
     "our_service": "Vår tjänst",
-    "btn_request": "Begär kontot",
+    "btn_request": "Begär ett konto",
+    "open": "Öppna {host}",
     "idp": "Du behöver vara medlem för att begära tjänster.",
-    "zipline": "Ladda upp filer och dela dem med en länk.",
-    "forgejo": "Lagra och dela Git-repositorier.",
-    "mailcow": "Skicka och ta emot e-post.",
-    "vaultwarden": "Lagra dina lösenord."
+    "zipline_title": "Fildelning",
+    "zipline_summary": "Ladda upp en fil och skicka en länk.",
+    "forgejo_title": "Kodlagring",
+    "forgejo_summary": "Spara kod och dela den med andra.",
+    "mailcow_title": "E-post",
+    "mailcow_summary": "Skicka och ta emot e-post.",
+    "vaultwarden_title": "Lösenord",
+    "vaultwarden_summary": "Spara dina lösenord på ett ställe."
   },
   "partners": {
     "caption": "Våra partners",

@@ -2,68 +2,74 @@
   <UPageSection
     :description="$t('services.intro')"
     :headline="$t('services.caption')"
-    :links="[{ label: $t('services.btn_request'), to: localePath('/join') }]"
     :title="$t('services.title')"
   >
-    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <UPageCard
+    <div class="flex flex-col gap-3">
+      <UPageGrid class="grid-cols-2 gap-3 lg:grid-cols-4">
+        <UButton
           v-for="service in services"
-          :key="service.name"
-          as="li"
+          :key="service.href"
+          block
+          class="h-full items-start justify-start whitespace-normal px-4 py-4 text-start"
+          color="neutral"
           target="_blank"
+          trailing-icon="i-lucide-arrow-up-right"
+          variant="outline"
           :to="service.href"
-          variant="soft"
         >
-          <template #title>
-            {{ service.name }}
-            <UIcon aria-hidden="true" class="inline-block size-3 align-top text-dimmed" name="i-lucide-arrow-up-right" />
-          </template>
-
-          <template #leading>
-            <UIcon class="size-10 shrink-0" :name="service.icon" />
-          </template>
-
-          <template #description>
-            <span class="block text-default">{{ $t(service.text) }}</span>
-            <span class="block text-muted">{{ $t("services.our_service") }}</span>
-            <span class="block text-muted">{{ service.host }}</span>
-          </template>
-        </UPageCard>
-    </ul>
+          <span class="flex min-w-0 flex-1 flex-col items-start gap-1">
+            <span class="flex items-center gap-2 font-semibold text-highlighted">
+              <UIcon class="size-5 shrink-0" :name="service.mark" />
+              {{ service.label }}
+            </span>
+            <span class="text-sm text-pretty font-normal text-muted">{{ service.summary }}</span>
+            <span class="text-sm font-normal text-primary">{{ service.open }}</span>
+          </span>
+        </UButton>
+      </UPageGrid>
+      <UButton
+        class="self-start px-0"
+        color="neutral"
+        trailing-icon="i-lucide-arrow-right"
+        variant="link"
+        :label="$t('services.btn_request')"
+        :to="localePath('/join')"
+      />
+    </div>
   </UPageSection>
 </template>
 
 <script setup lang="ts">
 const localePath = useLocalePath()
 
-const services = [
+const services = computed(() => [
   {
-    name: "Zipline",
-    text: "services.zipline",
-    host: "share.zyner.org",
+    label: $t("services.zipline_title"),
+    summary: $t("services.zipline_summary"),
+    open: $t("services.open", { host: "share.zyner.org" }),
     href: "https://share.zyner.org",
-    icon: "i-thesvg-color:zipline",
+    mark: "i-thesvg-color:zipline",
   },
   {
-    name: "Forgejo",
-    text: "services.forgejo",
-    host: "git.zyner.org",
+    label: $t("services.forgejo_title"),
+    summary: $t("services.forgejo_summary"),
+    open: $t("services.open", { host: "git.zyner.org" }),
     href: "https://git.zyner.org",
-    icon: "i-selfhst:forgejo",
+    mark: "i-selfhst:forgejo",
   },
   {
-    name: "Mailcow",
-    text: "services.mailcow",
-    host: "email.zyner.org",
+    label: $t("services.mailcow_title"),
+    summary: $t("services.mailcow_summary"),
+    open: $t("services.open", { host: "email.zyner.org" }),
     href: "https://email.zyner.org",
-    icon: "i-selfhst:mailcow",
+    mark: "i-selfhst:mailcow",
   },
   {
-    name: "Vaultwarden",
-    text: "services.vaultwarden",
-    host: "vault.zyner.org",
+    label: $t("services.vaultwarden_title"),
+    summary: $t("services.vaultwarden_summary"),
+    open: $t("services.open", { host: "vault.zyner.org" }),
     href: "https://vault.zyner.org",
-    icon: "i-selfhst:vaultwarden",
+    mark: "i-selfhst:vaultwarden",
   },
-]
+])
 </script>

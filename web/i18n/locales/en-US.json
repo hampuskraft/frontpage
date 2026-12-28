@@ -200,12 +200,17 @@
     "title": "Services for members",
     "intro": "Besides your own virtual machine, these services are included in the membership.",
     "our_service": "Our service",
-    "btn_request": "Request the account",
+    "btn_request": "Request an account",
+    "open": "Open {host}",
     "idp": "You need to be a member to request services.",
-    "zipline": "Upload files and share them with a link.",
-    "forgejo": "Store and share Git repositories.",
-    "mailcow": "Send and receive email.",
-    "vaultwarden": "Store your passwords."
+    "zipline_title": "File sharing",
+    "zipline_summary": "Upload a file and send a link.",
+    "forgejo_title": "Code hosting",
+    "forgejo_summary": "Keep code and share it with others.",
+    "mailcow_title": "Email",
+    "mailcow_summary": "Send and receive email.",
+    "vaultwarden_title": "Passwords",
+    "vaultwarden_summary": "Keep your passwords in one place."
   },
   "partners": {
     "caption": "Our partners",
