@@ -42,7 +42,7 @@
 import type { Crepe, CrepeLocale } from "@milkdown/crepe"
 import "@milkdown/crepe/theme/common/style.css"
 import "@milkdown/crepe/theme/frame.css"
-import source from "~~/content/statutes.md?raw"
+import source from "~~/content/sv/statutes.md?raw"
 
 const swedishLocale = {
   "common.confirm": "Bekräfta",
@@ -104,8 +104,8 @@ const swedishLocale = {
   "table.alignRight": "Högerställ",
 } satisfies Partial<CrepeLocale>
 
-const statutesFile = "web/content/statutes.md"
-const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/content/statutes.md"
+const statutesFile = "web/content/sv/statutes.md"
+const statutesFileUrl = "https://github.com/zynerorg/frontpage/blob/main/web/content/sv/statutes.md"
 
 const { locale } = useI18n()
 const title = computed(() => $t("pages.statutes-edit.title"))

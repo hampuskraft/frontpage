@@ -17,7 +17,10 @@ export default defineContentConfig({
     }),
     statutes: defineCollection({
       type: "page",
-      source: "statutes.md",
+      source: {
+        include: "sv/*.md",
+        prefix: "",
+      },
       schema: z.object({
         adopted: z.string(),
         meeting: z.string(),
