@@ -4,11 +4,11 @@ export default defineContentConfig({
   collections: {
     blog: defineCollection({
       type: "page",
-      source: "blog/**",
+      source: "*/blog/*.md",
       schema: z.object({
         author: z.string(),
         date: z.string(),
-        locale: z.enum(["en", "sv"]),
+        locale: z.string(),
         tags: z.array(z.string()).default([]),
         slug: z.string(),
       }),
