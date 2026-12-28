@@ -9,8 +9,8 @@
       <div class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--hero-surface)_0%,transparent_32%)]" />
     </div>
 
-    <div class="pointer-events-auto relative flex flex-1 items-start px-4 py-10 sm:px-6 md:w-1/2 md:items-center md:justify-center md:px-8 md:py-16 lg:px-8">
-      <div class="flex w-full max-w-xl flex-col">
+    <UContainer class="pointer-events-auto relative flex flex-1 flex-col items-start py-10 md:justify-center md:py-16">
+      <div class="flex w-full max-w-xl flex-col md:w-1/2">
         <h1 class="order-1 text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
           {{ $t("hero.title") }}
         </h1>
@@ -66,7 +66,7 @@
           <ULink class="text-primary underline" :to="localePath('/timeline')">{{ $t("hero.timeline") }}</ULink>
         </p>
       </div>
-    </div>
+    </UContainer>
 
     <div class="hero-wave" aria-hidden="true" />
   </section>

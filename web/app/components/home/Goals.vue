@@ -1,7 +1,6 @@
 <template>
-  <section class="py-16 lg:py-24">
-    <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <UPageHeader
+  <section class="flex flex-col gap-10 py-16 lg:py-24">
+    <UPageHeader
         class="border-0 py-0"
         :as="{ title: 'h2' }"
         :description="$t('goals.intro')"
@@ -9,7 +8,7 @@
         :title="$t('goals.title')"
       />
 
-      <ul class="grid gap-4 sm:grid-cols-2 md:col-span-2">
+    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <UPageCard
           v-for="item in features"
           :key="item.key"
@@ -24,8 +23,7 @@
             </span>
           </template>
         </UPageCard>
-      </ul>
-    </div>
+    </ul>
   </section>
 </template>
 

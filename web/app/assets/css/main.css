@@ -1,10 +1,6 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
-:root {
-  --ui-container: calc((100% + 80rem) / 2);
-}
-
 html {
   background-color: var(--ui-bg);
   color: var(--ui-text);

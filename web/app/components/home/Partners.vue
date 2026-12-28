@@ -1,10 +1,9 @@
 <template>
   <section
     v-if="partners.length"
-    class="py-16 lg:py-24"
+    class="flex flex-col gap-10 py-16 lg:py-24"
   >
-    <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <UPageHeader
+    <UPageHeader
         class="border-0 py-0"
         :as="{ title: 'h2' }"
         :description="$t('partners.intro')"
@@ -12,7 +11,7 @@
         :title="$t('partners.title')"
       />
 
-      <div class="md:col-span-2">
+    <div>
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <UPageCard
             v-for="partner in visiblePartners"
@@ -42,7 +41,6 @@
           :label="expanded ? $t('partners.show_less') : $t('partners.show_all', { count: hiddenCount })"
           @click="expanded = !expanded"
         />
-      </div>
     </div>
   </section>
 </template>

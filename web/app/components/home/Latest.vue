@@ -1,8 +1,7 @@
 <template>
-  <section v-if="posts?.length" class="py-16 lg:py-24">
-    <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <div class="min-w-0">
-        <UPageHeader
+  <section v-if="posts?.length" class="flex flex-col gap-10 py-16 lg:py-24">
+    <div>
+      <UPageHeader
           class="border-0 py-0"
           :as="{ title: 'h2' }"
           :description="$t('pages.blog.description')"
@@ -18,9 +17,9 @@
         >
           {{ $t("blog.back") }}
         </UButton>
-      </div>
+    </div>
 
-      <div class="md:col-span-2">
+    <div>
         <UBlogPosts class="gap-4 lg:gap-y-4" orientation="vertical">
           <UBlogPost
             v-for="post in posts"
@@ -51,7 +50,6 @@
             </template>
           </UBlogPost>
         </UBlogPosts>
-      </div>
     </div>
   </section>
 </template>

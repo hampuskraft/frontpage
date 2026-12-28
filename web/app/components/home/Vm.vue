@@ -1,8 +1,7 @@
 <template>
-  <section class="py-16 lg:py-24">
-    <div class="grid gap-10 md:grid-cols-3 md:items-start">
-      <div class="min-w-0">
-        <UPageHeader
+  <section class="flex flex-col gap-10 py-16 lg:py-24">
+    <div>
+      <UPageHeader
           class="border-0 py-0"
           :as="{ title: 'h2' }"
           :description="$t('vm.intro')"
@@ -17,9 +16,9 @@
         >
           {{ $t("vm.btn_request") }}
         </UButton>
-      </div>
+    </div>
 
-      <div class="md:col-span-2">
+    <div>
         <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <UPageCard
             v-for="item in specs"
@@ -84,7 +83,6 @@
           :label="expanded ? $t('vm.show_less') : $t('vm.show_all', { count: hiddenCount })"
           @click="expanded = !expanded"
         />
-      </div>
     </div>
   </section>
 </template>
