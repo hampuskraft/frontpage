@@ -1,5 +1,5 @@
 <template>
-  <UPage>
+  <UPage :ui="{ center: 'mx-auto w-full max-w-4xl' }">
     <UPageHeader
       :description="$t('pages.blog.description')"
       :title="$t('pages.blog.title')"
@@ -10,6 +10,7 @@
         <UButton
           size="xs"
           :color="tag ? 'neutral' : 'primary'"
+          icon="i-mdi-format-list-text"
           :label="$t('blog.tags_all')"
           :to="localePath('/blog')"
           :variant="tag ? 'outline' : 'soft'"
@@ -26,25 +27,33 @@
         />
       </div>
 
-      <UBlogPosts v-if="visible.length">
+      <UBlogPosts v-if="visible.length" class="gap-4 lg:gap-y-4" orientation="vertical">
         <UBlogPost
           v-for="post in visible"
           :key="post.slug"
-          :authors="[{ avatar: avatarFor(config.users, post.author), name: post.author }]"
-          :date="post.date"
+          variant="soft"
           :description="post.description"
           :title="post.title"
           :to="localePath(`/blog/${post.slug}`)"
         >
-          <template #badge>
-            <NuxtLink
-              v-for="name in post.tags"
-              :key="name"
-              class="relative z-10"
-              :to="localePath({ path: '/blog', query: { tag: name } })"
-            >
-              <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
-            </NuxtLink>
+          <template #authors>
+            <div class="flex w-full flex-col items-start gap-2">
+              <UUser :avatar="avatarFor(config.users, post.author)" :name="post.author">
+                <template #description>
+                  <time :datetime="post.date">{{ published(post.date) }}</time>
+                </template>
+              </UUser>
+              <div v-if="post.tags?.length" class="flex flex-wrap gap-2">
+                <NuxtLink
+                  v-for="name in post.tags"
+                  :key="name"
+                  class="relative z-10"
+                  :to="localePath({ path: '/blog', query: { tag: name } })"
+                >
+                  <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
+                </NuxtLink>
+              </div>
+            </div>
           </template>
         </UBlogPost>
       </UBlogPosts>
@@ -60,7 +69,7 @@
 </template>
 
 <script setup lang="ts">
-const { locale } = useI18n()
+const { locale, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const { config } = await useWebConfig()
@@ -72,10 +81,20 @@ const { data: posts } = await useAsyncData(
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
     .select("title", "description", "date", "slug", "tags", "author")
-    .order("date", "ASC")
+    .order("date", "DESC")
     .all(),
   { watch: [locale] },
 )
+
+function published(date: string) {
+  const [year, month, day] = date.split("-").map(Number)
+  if (!year || !month || !day) {
+    return date
+  }
+
+  const language = localeProperties.value.language || locale.value
+  return new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(new Date(year, month - 1, day))
+}
 
 const tags = computed(() => {
   const names = (posts.value ?? []).flatMap(post => post.tags ?? [])
