@@ -1,14 +1,15 @@
 <template>
-  <section>
-    <div class="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
-      <div class="w-full min-w-0 lg:flex-1">
+  <section class="py-8 lg:py-12">
+    <div class="grid items-start gap-6 lg:grid-cols-5">
+      <UCard class="order-1 min-w-0 lg:order-2 lg:col-span-3" variant="soft">
         <UPageHeader
+          class="border-0 py-0"
           :description="$t('join.invoice')"
           :headline="$t('join.form_caption')"
           :title="$t('join.title')"
         />
 
-        <UPageBody>
+        <div class="mt-6">
           <UAlert
             v-if="done"
             color="success"
@@ -119,10 +120,12 @@
               variant="subtle"
             />
           </form>
-        </UPageBody>
-      </div>
+        </div>
+      </UCard>
 
-      <JoinFaq :items="faq" />
+      <UCard class="order-2 min-w-0 lg:order-1 lg:col-span-2" variant="soft">
+        <JoinFaq :items="faq" />
+      </UCard>
     </div>
   </section>
 </template>

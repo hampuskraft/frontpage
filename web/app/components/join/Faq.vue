@@ -1,12 +1,13 @@
 <template>
-  <aside class="w-full lg:max-w-md lg:shrink-0">
+  <aside>
     <UPageHeader
+      class="border-0 py-0"
       :as="{ title: 'h2' }"
       :headline="$t('join.faq_caption')"
       :title="$t('join.faq_title')"
     />
 
-    <UPageBody>
+    <div class="mt-6 space-y-4">
       <UPageFeature
         v-for="item in items"
         :key="item"
@@ -22,7 +23,7 @@
           </template>
         </template>
       </UPageFeature>
-    </UPageBody>
+    </div>
   </aside>
 </template>
 
