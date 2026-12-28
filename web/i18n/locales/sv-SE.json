@@ -135,6 +135,10 @@
     },
     "image_alt": "Servrar som Zyner driver"
   },
+  "cta": {
+    "title": "100 kr i månaden",
+    "description": "En egen virtuell maskin i vårt nät, plus e-post, Git, lösenord och fildelning."
+  },
   "goals": {
     "caption": "Mål",
     "title": "Främja intresse för IT",

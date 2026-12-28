@@ -29,4 +29,5 @@ defineOgImage("Page", {
   <HomeLatest />
   <HomePartners />
   <HomeTeam />
+  <HomeCta />
 </template>

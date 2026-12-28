@@ -135,6 +135,10 @@
     },
     "image_alt": "Servers operated by Zyner"
   },
+  "cta": {
+    "title": "100 SEK per month",
+    "description": "Your own virtual machine on our network, plus email, Git, passwords, and file sharing."
+  },
   "goals": {
     "caption": "Goals",
     "title": "Promote interest in IT",
