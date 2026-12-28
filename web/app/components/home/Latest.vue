@@ -1,24 +1,11 @@
 <template>
-  <section v-if="posts?.length" class="flex flex-col gap-10 py-16 lg:py-24">
-    <div>
-      <UPageHeader
-          class="border-0 py-0"
-          :as="{ title: 'h2' }"
-          :description="$t('pages.blog.description')"
-          :headline="$t('pages.blog.title')"
-          :title="$t('blog.latest')"
-        />
-
-        <UButton
-          class="mt-6"
-          color="neutral"
-          variant="outline"
-          :to="localePath('/blog')"
-        >
-          {{ $t("blog.back") }}
-        </UButton>
-    </div>
-
+  <UPageSection
+    v-if="posts?.length"
+    :description="$t('pages.blog.description')"
+    :headline="$t('pages.blog.title')"
+    :links="[{ label: $t('blog.back'), color: 'neutral', variant: 'outline', to: localePath('/blog') }]"
+    :title="$t('blog.latest')"
+  >
     <div>
         <UBlogPosts class="gap-4 lg:gap-y-4" orientation="vertical">
           <UBlogPost
@@ -51,7 +38,7 @@
           </UBlogPost>
         </UBlogPosts>
     </div>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">

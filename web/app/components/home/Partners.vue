@@ -1,16 +1,10 @@
 <template>
-  <section
+  <UPageSection
     v-if="partners.length"
-    class="flex flex-col gap-10 py-16 lg:py-24"
+    :description="$t('partners.intro')"
+    :headline="$t('partners.caption')"
+    :title="$t('partners.title')"
   >
-    <UPageHeader
-        class="border-0 py-0"
-        :as="{ title: 'h2' }"
-        :description="$t('partners.intro')"
-        :headline="$t('partners.caption')"
-        :title="$t('partners.title')"
-      />
-
     <div>
         <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <UPageCard
@@ -42,7 +36,7 @@
           @click="expanded = !expanded"
         />
     </div>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">

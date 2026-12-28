@@ -1,13 +1,9 @@
 <template>
-  <section class="flex flex-col gap-10 py-16 lg:py-24">
-    <UPageHeader
-        class="border-0 py-0"
-        :as="{ title: 'h2' }"
-        :description="$t('goals.intro')"
-        :headline="$t('goals.caption')"
-        :title="$t('goals.title')"
-      />
-
+  <UPageSection
+    :description="$t('goals.intro')"
+    :headline="$t('goals.caption')"
+    :title="$t('goals.title')"
+  >
     <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <UPageCard
           v-for="item in features"
@@ -24,7 +20,7 @@
           </template>
         </UPageCard>
     </ul>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">

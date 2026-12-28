@@ -1,23 +1,10 @@
 <template>
-  <section class="flex flex-col gap-10 py-16 lg:py-24">
-    <div>
-      <UPageHeader
-          class="border-0 py-0"
-          :as="{ title: 'h2' }"
-          :description="$t('services.intro')"
-          :headline="$t('services.caption')"
-          :title="$t('services.title')"
-        />
-
-        <UButton
-          class="mt-6"
-          color="primary"
-          :to="localePath('/join')"
-        >
-          {{ $t("services.btn_request") }}
-        </UButton>
-    </div>
-
+  <UPageSection
+    :description="$t('services.intro')"
+    :headline="$t('services.caption')"
+    :links="[{ label: $t('services.btn_request'), to: localePath('/join') }]"
+    :title="$t('services.title')"
+  >
     <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <UPageCard
           v-for="service in services"
@@ -43,7 +30,7 @@
           </template>
         </UPageCard>
     </ul>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">

@@ -23,12 +23,10 @@ defineOgImage("Page", {
 
 <template>
   <HomeHero />
-  <UContainer>
-    <HomeVm />
-    <HomeServices />
-    <HomeGoals />
-    <HomeLatest />
-    <HomePartners />
-    <HomeTeam />
-  </UContainer>
+  <HomeVm />
+  <HomeServices />
+  <HomeGoals />
+  <HomeLatest />
+  <HomePartners />
+  <HomeTeam />
 </template>

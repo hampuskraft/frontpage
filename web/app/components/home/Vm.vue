@@ -1,23 +1,14 @@
 <template>
-  <section class="flex flex-col gap-10 py-16 lg:py-24">
-    <div>
-      <UPageHeader
-          class="border-0 py-0"
-          :as="{ title: 'h2' }"
-          :description="$t('vm.intro')"
-          :headline="$t('vm.caption')"
-          :title="$t('vm.title')"
-        />
-
-        <UButton
-          class="mt-6 max-w-full whitespace-normal"
-          color="primary"
-          :to="localePath({ path: '/join', query: { vm: '1' } })"
-        >
-          {{ $t("vm.btn_request") }}
-        </UButton>
-    </div>
-
+  <UPageSection
+    :description="$t('vm.intro')"
+    :headline="$t('vm.caption')"
+    :links="[{
+      label: $t('vm.btn_request'),
+      class: 'max-w-full whitespace-normal',
+      to: localePath({ path: '/join', query: { vm: '1' } }),
+    }]"
+    :title="$t('vm.title')"
+  >
     <div>
         <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <UPageCard
@@ -84,7 +75,7 @@
           @click="expanded = !expanded"
         />
     </div>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">

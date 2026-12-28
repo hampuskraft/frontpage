@@ -1,16 +1,10 @@
 <template>
-  <section
+  <UPageSection
     v-if="members.length"
-    class="flex flex-col gap-10 py-16 lg:py-24"
+    :description="$t('team.intro')"
+    :headline="$t('team.caption')"
+    :title="$t('team.title')"
   >
-    <UPageHeader
-        class="border-0 py-0"
-        :as="{ title: 'h2' }"
-        :description="$t('team.intro')"
-        :headline="$t('team.caption')"
-        :title="$t('team.title')"
-      />
-
     <UPageGrid as="ul" class="gap-3 sm:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3">
         <UPageCard
           v-for="member in members"
@@ -74,7 +68,7 @@
           >
         </UPageCard>
     </UPageGrid>
-  </section>
+  </UPageSection>
 </template>
 
 <script setup lang="ts">
