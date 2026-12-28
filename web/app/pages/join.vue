@@ -1,7 +1,7 @@
 <template>
   <section>
-    <div class="mx-auto flex w-full max-w-6xl flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-center lg:gap-16">
-      <div class="w-full max-w-xl lg:shrink-0">
+    <div class="flex w-full flex-col gap-10 lg:flex-row lg:items-start lg:gap-16">
+      <div class="w-full min-w-0 lg:flex-1">
         <UPageHeader
           :description="$t('join.invoice')"
           :headline="$t('join.form_caption')"
@@ -340,7 +340,7 @@
         </UPageBody>
       </div>
 
-      <aside class="w-full max-w-md">
+      <aside class="w-full lg:max-w-md lg:shrink-0">
         <UPageHeader
           :as="{ title: 'h2' }"
           :headline="$t('join.faq_caption')"
