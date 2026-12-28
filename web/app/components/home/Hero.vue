@@ -11,32 +11,15 @@
 
     <UContainer class="pointer-events-auto relative flex flex-1 flex-col items-start py-10 md:justify-center md:py-16">
       <div class="flex w-full max-w-xl flex-col md:w-1/2">
-        <h1 class="order-1 text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
+        <h1 class="text-3xl font-bold tracking-tight text-pretty text-highlighted sm:text-4xl md:text-5xl xl:text-6xl">
           {{ $t("hero.title") }}
         </h1>
 
-        <p class="order-2 mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
+        <p class="mt-4 text-lg leading-relaxed text-pretty text-toned md:mt-5">
           {{ $t("hero.subtitle") }}
         </p>
 
-        <UPageList as="ul" class="order-5 mt-6 gap-4 md:order-3 md:mt-10 md:gap-5">
-          <UPageFeature
-            v-for="point in points"
-            :key="point.key"
-            as="li"
-            class="items-center"
-          >
-            <template #leading>
-              <span class="flex size-9 items-center justify-center rounded-lg bg-[color-mix(in_oklab,var(--ui-primary)_72%,black)]">
-                <UIcon class="size-5 text-white" :name="point.icon" />
-              </span>
-            </template>
-
-            <span class="text-pretty text-toned">{{ point.text }}</span>
-          </UPageFeature>
-        </UPageList>
-
-        <div class="order-3 mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:order-4 md:mt-10">
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center md:mt-8">
           <UButton
             class="w-full justify-center sm:w-auto"
             color="primary"
@@ -61,7 +44,24 @@
           </UDropdownMenu>
         </div>
 
-        <p class="order-6 mt-6 text-sm text-pretty text-toned">
+        <UPageList as="ul" class="mt-6 gap-2.5 md:mt-8">
+          <UPageFeature
+            v-for="point in points"
+            :key="point.key"
+            as="li"
+            class="items-center"
+          >
+            <template #leading>
+              <span class="flex size-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_oklab,var(--ui-primary)_72%,black)]">
+                <UIcon class="size-4 text-white" :name="point.icon" />
+              </span>
+            </template>
+
+            <span class="text-sm text-pretty text-toned">{{ point.text }}</span>
+          </UPageFeature>
+        </UPageList>
+
+        <p class="mt-6 text-sm text-pretty text-toned">
           {{ $t("hero.founded") }}
           <ULink class="text-primary underline" :to="localePath('/timeline')">{{ $t("hero.timeline") }}</ULink>
         </p>
