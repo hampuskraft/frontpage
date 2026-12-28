@@ -37,6 +37,11 @@ const emptyConfig: WebConfig = {
   users: [],
 }
 
+export function avatarFor(users: User[], name: string | null | undefined) {
+  const src = users.find(user => user.name === name)?.avatar
+  return src ? { alt: name ?? "", src } : undefined
+}
+
 export async function useWebConfig() {
   const { data } = await useAsyncData("web-config", async () => {
     try {

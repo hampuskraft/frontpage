@@ -84,6 +84,12 @@
     "empty_tag": "Inga inlägg med den taggen.",
     "missing": "Det inlägget finns inte.",
     "tags_all": "Alla",
+    "tags": {
+      "hosting": "Hosting",
+      "membership": "Medlemskap",
+      "mirror": "Spegel",
+      "news": "Nyhet"
+    },
     "share": "Dela",
     "copied": "Kopierad",
     "share_copy": "Kopiera länk",

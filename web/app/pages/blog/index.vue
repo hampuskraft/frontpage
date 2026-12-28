@@ -19,7 +19,8 @@
           :key="name"
           size="xs"
           :color="tag === name ? 'primary' : 'neutral'"
-          :label="name"
+          icon="i-lucide-hash"
+          :label="$t(`blog.tags.${name}`)"
           :to="localePath({ path: '/blog', query: { tag: name } })"
           :variant="tag === name ? 'soft' : 'outline'"
         />
@@ -29,6 +30,7 @@
         <UBlogPost
           v-for="post in visible"
           :key="post.slug"
+          :authors="[{ avatar: avatarFor(config.users, post.author), name: post.author }]"
           :date="post.date"
           :description="post.description"
           :title="post.title"
@@ -41,7 +43,7 @@
               class="relative z-10"
               :to="localePath({ path: '/blog', query: { tag: name } })"
             >
-              <UBadge color="neutral" variant="subtle" :label="name" />
+              <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
             </NuxtLink>
           </template>
         </UBlogPost>
@@ -61,6 +63,7 @@
 const { locale } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const { config } = await useWebConfig()
 
 const tag = computed(() => typeof route.query.tag === "string" ? route.query.tag : "")
 
@@ -68,7 +71,7 @@ const { data: posts } = await useAsyncData(
   () => `blog-${locale.value}`,
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
-    .select("title", "description", "date", "slug", "tags")
+    .select("title", "description", "date", "slug", "tags", "author")
     .order("date", "ASC")
     .all(),
   { watch: [locale] },

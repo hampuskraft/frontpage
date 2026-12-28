@@ -2,65 +2,55 @@
   <UPage v-if="post">
     <UPageHeader
       :description="post.description"
-      :headline="published"
       :title="post.title"
+      :ui="{ headline: 'mb-4' }"
     >
-      <template #links>
+      <template #headline>
         <UButton
+          class="p-0"
           color="neutral"
           icon="i-mdi-arrow-left"
           :label="$t('blog.back')"
+          size="sm"
           :to="localePath('/blog')"
-          variant="outline"
+          variant="link"
         />
       </template>
+
+      <div class="mt-6 flex items-center gap-3">
+        <UAvatar
+          v-if="authorAvatar"
+          :alt="authorAvatar.alt"
+          class="size-10"
+          :src="authorAvatar.src"
+        />
+        <div class="min-w-0">
+          <p class="text-sm font-semibold text-highlighted">
+            {{ post.author }}
+          </p>
+          <p class="mt-1 text-sm text-muted">
+            {{ published }}
+          </p>
+        </div>
+      </div>
     </UPageHeader>
 
     <UPageBody>
-      <div v-if="post.tags?.length" class="mb-6 flex flex-wrap gap-2">
-        <UButton
-          v-for="name in post.tags"
-          :key="name"
-          color="neutral"
-          size="xs"
-          :label="name"
-          :to="localePath({ path: '/blog', query: { tag: name } })"
-          variant="outline"
-        />
-      </div>
-
       <article :lang="language">
         <ContentRenderer :value="post" />
       </article>
 
-      <div class="mt-8 flex flex-wrap items-center gap-1">
-        <p class="me-2 text-sm text-muted">
-          {{ $t("blog.share") }}
-        </p>
-        <UButton
-          :aria-label="copied ? $t('blog.copied') : $t('blog.share_copy')"
-          color="neutral"
-          :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'"
-          size="sm"
-          square
-          :title="copied ? $t('blog.copied') : $t('blog.share_copy')"
-          variant="ghost"
-          @click="copyLink"
-        />
-        <UButton
-          v-for="item in shares"
-          :key="item.label"
-          :aria-label="item.label"
-          color="neutral"
-          :icon="item.icon"
-          rel="noopener noreferrer"
-          size="sm"
-          square
-          target="_blank"
-          :title="item.label"
-          :to="item.to"
-          variant="ghost"
-        />
+      <div class="mt-8 flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
+        <BlogShare :title="post.title" />
+        <div v-if="post.tags?.length" class="flex max-w-full flex-wrap gap-2 md:ms-auto md:justify-end">
+          <NuxtLink
+            v-for="name in post.tags"
+            :key="name"
+            :to="localePath({ path: '/blog', query: { tag: name } })"
+          >
+            <UBadge color="primary" icon="i-lucide-hash" size="lg" variant="soft" :label="$t(`blog.tags.${name}`)" />
+          </NuxtLink>
+        </div>
       </div>
 
       <UContentSurround class="mt-8" :surround="surround" />
@@ -80,6 +70,7 @@
 const { locale, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
+const { config } = await useWebConfig()
 
 const slug = computed(() => {
   const value = route.params.slug
@@ -144,35 +135,8 @@ const surround = computed(() => {
 const title = computed(() => post.value?.title ?? "")
 const description = computed(() => post.value?.description ?? "")
 const language = computed(() => locale.value === "sv" ? "sv-SE" : "en-US")
-const site = useSiteConfig()
-const shareUrl = computed(() => new URL(route.path, site.url).href)
-const copied = ref(false)
-let copiedTimer: ReturnType<typeof setTimeout> | undefined
 
-const shares = computed(() => {
-  const url = encodeURIComponent(shareUrl.value)
-  const text = encodeURIComponent(title.value)
-
-  return [
-    { label: $t("blog.share_x"), icon: "i-fa6-brands:x-twitter", to: `https://x.com/intent/post?url=${url}&text=${text}` },
-    { label: $t("blog.share_facebook"), icon: "i-fa6-brands:facebook", to: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
-    { label: $t("blog.share_linkedin"), icon: "i-mdi-linkedin", to: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
-  ]
-})
-
-function copyLink() {
-  void navigator.clipboard.writeText(shareUrl.value).then(() => {
-    copied.value = true
-    clearTimeout(copiedTimer)
-    copiedTimer = setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  })
-}
-
-onBeforeUnmount(() => {
-  clearTimeout(copiedTimer)
-})
+const authorAvatar = computed(() => avatarFor(config.value.users, post.value?.author))
 
 useSeoMeta({
   title,
@@ -193,6 +157,10 @@ useSchemaOrg([
   defineArticle({
     headline: title.value,
     description: description.value,
+    author: {
+      image: authorAvatar.value?.src,
+      name: post.value?.author,
+    },
     datePublished: post.value?.date,
     inLanguage: language.value,
   }),

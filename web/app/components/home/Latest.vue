@@ -25,6 +25,7 @@
           <UBlogPost
             v-for="post in posts"
             :key="post.slug"
+            :authors="[{ avatar: avatarFor(config.users, post.author), name: post.author }]"
             :date="post.date"
             :description="post.description"
             :title="post.title"
@@ -37,7 +38,7 @@
                 class="relative z-10"
                 :to="localePath({ path: '/blog', query: { tag: name } })"
               >
-                <UBadge color="neutral" variant="subtle" :label="name" />
+                <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
               </NuxtLink>
             </template>
           </UBlogPost>
@@ -50,12 +51,13 @@
 <script setup lang="ts">
 const { locale } = useI18n()
 const localePath = useLocalePath()
+const { config } = await useWebConfig()
 
 const { data: posts } = await useAsyncData(
   () => `home-blog-${locale.value}`,
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
-    .select("title", "description", "date", "slug", "tags")
+    .select("title", "description", "date", "slug", "tags", "author")
     .order("date", "DESC")
     .limit(3)
     .all(),

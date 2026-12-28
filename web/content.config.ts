@@ -6,6 +6,7 @@ export default defineContentConfig({
       type: "page",
       source: "blog/**",
       schema: z.object({
+        author: z.string(),
         date: z.string(),
         locale: z.enum(["en", "sv"]),
         tags: z.array(z.string()).default([]),

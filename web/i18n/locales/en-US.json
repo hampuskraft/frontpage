@@ -84,6 +84,12 @@
     "empty_tag": "No posts with that tag.",
     "missing": "That post does not exist.",
     "tags_all": "All",
+    "tags": {
+      "hosting": "Hosting",
+      "membership": "Membership",
+      "mirror": "Mirror",
+      "news": "News"
+    },
     "share": "Share",
     "copied": "Copied",
     "share_copy": "Copy link",
