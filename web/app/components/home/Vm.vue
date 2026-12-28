@@ -2,59 +2,66 @@
   <UPageSection
     :description="$t('vm.intro')"
     :headline="$t('vm.caption')"
-    :links="[{
-      label: $t('vm.btn_request'),
-      class: 'max-w-full whitespace-normal',
-      to: localePath({ path: '/join', query: { vm: '1' } }),
-    }]"
     :title="$t('vm.title')"
   >
-    <div>
-        <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <UPageCard
-            v-for="item in specs"
-            :key="item.label"
-            as="li"
-            :description="item.label"
-            variant="soft"
-          >
-            <template #title>
-              <span class="text-2xl font-bold">{{ item.value }}</span>
-            </template>
-          </UPageCard>
-        </ul>
+    <div class="grid items-start gap-8 lg:grid-cols-4">
+      <UCard class="lg:order-2" variant="outline">
+        <div class="flex flex-col gap-3">
+          <h3 class="text-xl font-semibold text-highlighted sm:text-2xl">
+            {{ $t("vm.specs") }}
+          </h3>
+          <ul class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-2">
+            <li v-for="item in specs" :key="item.label">
+              <p class="text-2xl font-bold tracking-tight text-highlighted sm:text-3xl">
+                {{ item.value }}
+              </p>
+              <p class="mt-1 text-sm text-muted">
+                {{ item.label }}
+              </p>
+            </li>
+          </ul>
+          <UButton
+            class="self-start whitespace-normal px-0"
+            color="neutral"
+            trailing-icon="i-lucide-arrow-right"
+            variant="link"
+            :label="$t('vm.btn_request')"
+            :to="localePath({ path: '/join', query: { vm: '1' } })"
+          />
+        </div>
+      </UCard>
 
-        <h3 class="mt-10 text-lg font-semibold text-highlighted">
+      <div class="flex flex-col gap-3 lg:order-1 lg:col-span-3">
+        <h3 class="text-xl font-semibold text-highlighted sm:text-2xl">
           {{ $t("vm.use") }}
         </h3>
-
-        <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <UPageCard
-            v-for="(project, index) in examples"
+        <UPageGrid class="grid-cols-2 gap-3 lg:grid-cols-3">
+          <UButton
+            v-for="project in visibleExamples"
             :key="project.key"
-            as="li"
-            :class="exampleClass(index)"
+            block
+            class="h-full items-start justify-start whitespace-normal px-4 py-4 text-start"
+            color="neutral"
             target="_blank"
+            trailing-icon="i-lucide-arrow-up-right"
+            variant="outline"
             :to="project.href"
-            variant="soft"
           >
-            <template #title>
-              {{ project.name }}
-              <UIcon aria-hidden="true" class="inline-block size-3 align-top text-dimmed" name="i-lucide-arrow-up-right" />
-            </template>
-
-            <template #description>
-              <span class="block text-default">{{ $t(`vm.examples.${project.key}`) }}</span>
-              <span class="block text-muted">{{ $t("vm.project_website") }}</span>
-            </template>
-
-            <template #leading>
-              <UIcon class="size-10 shrink-0" :name="project.icon" />
-            </template>
-          </UPageCard>
-        </ul>
-
-        <p v-if="expanded" class="mt-4 text-sm text-toned">
+            <span class="flex min-w-0 flex-1 flex-col items-start gap-1">
+              <span class="flex items-center gap-2 font-semibold text-highlighted">
+                <UIcon class="size-5 shrink-0" :name="project.icon" />
+                {{ $t(`vm.examples.${project.key}.title`) }}
+              </span>
+              <span class="text-sm text-pretty font-normal text-muted">
+                {{ $t(`vm.examples.${project.key}.description`) }}
+              </span>
+              <span class="text-sm font-normal text-primary">
+                {{ $t("vm.project_website") }}
+              </span>
+            </span>
+          </UButton>
+        </UPageGrid>
+        <p v-if="expanded" class="text-sm text-toned">
           {{ $t("vm.more_examples") }}
           <ULink
             class="text-primary"
@@ -65,15 +72,15 @@
             <UIcon aria-hidden="true" class="inline-block size-3 align-top" name="i-lucide-arrow-up-right" />
           </ULink>.
         </p>
-
         <UButton
           v-if="hiddenCount"
-          class="mt-4 px-0"
-          color="primary"
+          class="self-start px-0"
+          color="neutral"
           variant="link"
           :label="expanded ? $t('vm.show_less') : $t('vm.show_all', { count: hiddenCount })"
           @click="expanded = !expanded"
         />
+      </div>
     </div>
   </UPageSection>
 </template>
@@ -81,7 +88,7 @@
 <script setup lang="ts">
 const localePath = useLocalePath()
 const expanded = ref(false)
-const isNarrow = ref(false)
+const previewCount = 8
 
 const specs = computed(() => [
   { value: $t("vm.threads.value"), label: $t("vm.threads.label") },
@@ -92,7 +99,6 @@ const specs = computed(() => [
   { value: $t("vm.ipv6.value"), label: $t("vm.ipv6.label") },
   { value: $t("vm.bgp.value"), label: $t("vm.bgp.label") },
 ])
-
 const examples = [
   { key: "immich", name: "Immich", href: "https://immich.app", icon: "i-selfhst:immich" },
   { key: "nextcloud", name: "Nextcloud", href: "https://nextcloud.com", icon: "i-selfhst:nextcloud" },
@@ -108,34 +114,6 @@ const examples = [
   { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "i-selfhst:forgejo" },
 ]
 
-const limit = computed(() => isNarrow.value ? 3 : 6)
-const hiddenCount = computed(() => Math.max(examples.length - limit.value, 0))
-
-let media: MediaQueryList | undefined
-
-function updateWidth() {
-  isNarrow.value = media?.matches ?? false
-}
-
-onMounted(() => {
-  media = window.matchMedia("(max-width: 639px)")
-  updateWidth()
-  media.addEventListener("change", updateWidth)
-})
-
-onUnmounted(() => {
-  media?.removeEventListener("change", updateWidth)
-})
-
-function exampleClass(index: number) {
-  if (expanded.value || index < 3) {
-    return undefined
-  }
-
-  if (index < 6) {
-    return "hidden sm:flex"
-  }
-
-  return "hidden"
-}
+const visibleExamples = computed(() => expanded.value ? examples : examples.slice(0, previewCount))
+const hiddenCount = computed(() => Math.max(examples.length - previewCount, 0))
 </script>
