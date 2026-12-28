@@ -166,6 +166,8 @@ export default defineNuxtConfig({
     clientBundle: {
       icons: [
         "fa6-brands:discord",
+        "fa6-brands:facebook",
+        "fa6-brands:x-twitter",
         "mdi:account",
         "mdi:account-group",
         "mdi:account-key",
@@ -201,6 +203,7 @@ export default defineNuxtConfig({
         "mdi:menu-down",
         "mdi:linkedin",
         "mdi:minecraft",
+        "mdi:newspaper",
         "mdi:open-source-initiative",
         "mdi:phone",
         "mdi:play",

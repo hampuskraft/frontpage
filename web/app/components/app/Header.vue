@@ -121,11 +121,21 @@ const settingsItems = computed(() => [
   })),
 ])
 
-const items = computed(() => [
-  { label: $t("nav.home"), icon: "i-mdi-home", to: localePath("/"), exact: true },
-  { label: $t("nav.timeline"), icon: "i-mdi-format-list-text", to: localePath("/timeline"), exact: true },
-  { label: $t("nav.about"), icon: "i-mdi-file-document", to: localePath("/statutes"), exact: true },
-])
+const items = computed(() => {
+  const blog = localePath("/blog")
+
+  return [
+    { label: $t("nav.home"), icon: "i-mdi-home", to: localePath("/"), exact: true },
+    { label: $t("nav.timeline"), icon: "i-mdi-format-list-text", to: localePath("/timeline"), exact: true },
+    {
+      label: $t("nav.blog"),
+      icon: "i-mdi-newspaper",
+      to: blog,
+      active: route.path === blog || route.path.startsWith(`${blog}/`),
+    },
+    { label: $t("nav.about"), icon: "i-mdi-file-document", to: localePath("/statutes"), exact: true },
+  ]
+})
 
 const menuItems = computed(() => [
   ...items.value,

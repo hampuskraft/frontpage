@@ -27,6 +27,7 @@ defineOgImage("Page", {
     <HomeVm />
     <HomeServices />
     <HomeGoals />
+    <HomeLatest />
     <HomePartners />
     <HomeTeam />
   </UContainer>
