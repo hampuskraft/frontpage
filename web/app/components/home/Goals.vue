@@ -1,33 +1,18 @@
 <template>
   <UPageSection
     :description="$t('goals.intro')"
+    :features="features"
     :headline="$t('goals.caption')"
     :title="$t('goals.title')"
-  >
-    <ul class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <UPageCard
-          v-for="item in features"
-          :key="item.key"
-          as="li"
-          :description="item.subtitle"
-          :title="item.title"
-          variant="soft"
-        >
-          <template #leading>
-            <span class="flex size-10 items-center justify-center rounded-lg bg-[color-mix(in_oklab,var(--ui-primary)_72%,black)]">
-              <UIcon class="size-5 text-white" :name="item.icon" />
-            </span>
-          </template>
-        </UPageCard>
-    </ul>
-  </UPageSection>
+    :ui="{ features: 'lg:grid-cols-2' }"
+  />
 </template>
 
 <script setup lang="ts">
 const features = computed(() => [
-  { key: "f1", icon: "i-mdi-school", title: $t("features.f1.title"), subtitle: $t("features.f1.subtitle") },
-  { key: "f2", icon: "i-mdi-server", title: $t("features.f2.title"), subtitle: $t("features.f2.subtitle") },
-  { key: "f3", icon: "i-mdi-account-group", title: $t("features.f3.title"), subtitle: $t("features.f3.subtitle") },
-  { key: "f4", icon: "i-mdi-file-code", title: $t("features.f4.title"), subtitle: $t("features.f4.subtitle") },
+  { icon: "i-mdi-school", title: $t("features.f1.title"), description: $t("features.f1.subtitle") },
+  { icon: "i-mdi-server", title: $t("features.f2.title"), description: $t("features.f2.subtitle") },
+  { icon: "i-mdi-account-group", title: $t("features.f3.title"), description: $t("features.f3.subtitle") },
+  { icon: "i-mdi-file-code", title: $t("features.f4.title"), description: $t("features.f4.subtitle") },
 ])
 </script>
