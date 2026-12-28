@@ -5,63 +5,79 @@
     :headline="$t('team.caption')"
     :title="$t('team.title')"
   >
-    <UPageGrid class="text-start lg:grid-cols-4">
-      <UCard
-        v-for="member in members"
-        :key="member.id"
-        class="h-full"
-        variant="outline"
+    <div>
+      <section
+        v-for="group in groups"
+        :key="group.id"
+        class="grid gap-6 border-t border-default py-10 text-start last:pb-0 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-8"
       >
-        <div
-          class="flex min-w-0 items-center gap-3 sm:flex-col sm:items-start sm:gap-3"
-          itemscope
-          itemtype="https://schema.org/Person"
-        >
-      <UAvatar
-        :alt="member.avatar ? photoAlt(member) : undefined"
-        class="size-12 shrink-0 rounded-lg sm:size-16"
-        size="3xl"
-        :src="member.avatar || undefined"
-        :text="member.avatar ? undefined : initials(member.name)"
-      />
+        <h3 class="text-xl font-semibold text-highlighted">
+          {{ group.title }}
+        </h3>
 
-      <div class="min-w-0 flex-1">
-        <p class="text-lg font-semibold text-pretty text-highlighted" itemprop="name">
-          {{ member.name }}
-        </p>
-        <p class="text-sm text-pretty text-muted">@{{ member.id }}<span v-if="primaryRole(member)" itemprop="jobTitle"> · {{ primaryRole(member) }}</span></p>
-      </div>
-      <div v-if="member.links?.length" class="flex shrink-0 gap-1">
-        <UButton
-          v-for="(link, index) in member.links.slice(0, 3)"
-          :key="index"
-          :aria-label="`${member.name}, ${link.type}`"
-          color="neutral"
-          :icon="linkIcon(link.type)"
-          rel="noopener noreferrer"
-          size="sm"
-          square
-          target="_blank"
-          :title="link.type"
-          :to="link.link"
-          variant="ghost"
-        />
-      </div>
+        <ul class="grid gap-x-12 gap-y-8 md:grid-cols-2">
+          <li
+            v-for="member in group.members"
+            :key="member.id"
+            class="flex min-w-0 items-center gap-4"
+            itemscope
+            itemtype="https://schema.org/Person"
+          >
+            <UAvatar
+              :alt="member.avatar ? photoAlt(member) : undefined"
+              class="size-14 shrink-0 text-lg"
+              size="3xl"
+              :src="member.avatar || undefined"
+              :text="member.avatar ? undefined : initials(member.name)"
+              :ui="{ image: 'object-[50%_25%]' }"
+            />
 
-      <meta
-        v-if="member.avatar"
-        :content="member.avatar"
-        itemprop="image"
-      >
-      <meta
-        v-for="link in profileLinks(member)"
-        :key="link"
-        :content="link"
-        itemprop="sameAs"
-      >
-        </div>
-      </UCard>
-    </UPageGrid>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-2">
+                <p class="font-semibold text-pretty text-highlighted" itemprop="name">
+                  {{ member.name }}
+                </p>
+                <p class="text-sm text-dimmed">
+                  @{{ member.id }}
+                </p>
+              </div>
+              <p v-if="primaryRole(member)" class="text-sm text-pretty text-muted" itemprop="jobTitle">
+                {{ primaryRole(member) }}
+              </p>
+            </div>
+
+            <div v-if="member.links?.length" class="flex shrink-0 gap-1">
+              <UButton
+                v-for="(link, index) in member.links.slice(0, 3)"
+                :key="index"
+                :aria-label="`${member.name}, ${link.type}`"
+                color="neutral"
+                :icon="linkIcon(link.type)"
+                rel="noopener noreferrer"
+                size="sm"
+                square
+                target="_blank"
+                :title="link.type"
+                :to="link.link"
+                variant="ghost"
+              />
+            </div>
+
+            <meta
+              v-if="member.avatar"
+              :content="member.avatar"
+              itemprop="image"
+            >
+            <meta
+              v-for="link in profileLinks(member)"
+              :key="link"
+              :content="link"
+              itemprop="sameAs"
+            >
+          </li>
+        </ul>
+      </section>
+    </div>
   </UPageSection>
 </template>
 
@@ -73,20 +89,37 @@ const { config } = await useWebConfig()
 const members = computed(() => config.value.users)
 const roles = computed(() => config.value.roles)
 
+const groups = computed(() => {
+  const sorted = [...members.value].sort((a, b) => roleWeight(b) - roleWeight(a))
+
+  return [
+    { id: "board", title: $t("team.board"), members: sorted.filter(isBoardMember) },
+    { id: "others", title: $t("team.others"), members: sorted.filter(member => !isBoardMember(member)) },
+  ].filter(group => group.members.length)
+})
+
 const linkIcons: Record<string, string> = {
   email: "i-mdi-email",
   linkedin: "i-mdi-linkedin",
   pgp: "i-mdi-key",
 }
 
-function primaryRole(member: Member) {
+function isBoardMember(member: Member) {
+  return member.teams.some(team => team.id === "styrelsen")
+}
+
+function findPrimaryRole(member: Member) {
   const roleId = member.teams.flatMap(team => team.roles ?? [])[0]
 
-  if (!roleId) {
-    return ""
-  }
+  return roles.value.find(role => role.id === roleId)
+}
 
-  return roles.value.find(role => role.id === roleId)?.name ?? ""
+function primaryRole(member: Member) {
+  return findPrimaryRole(member)?.name ?? ""
+}
+
+function roleWeight(member: Member) {
+  return findPrimaryRole(member)?.weight ?? 0
 }
 
 function initials(name: string) {

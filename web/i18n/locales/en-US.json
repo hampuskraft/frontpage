@@ -224,6 +224,8 @@
     "caption": "Our team",
     "title": "Meet the Zyner team",
     "intro": "Here are the people on the Zyner team.",
+    "board": "The board",
+    "others": "Rest of the team",
     "photo_alt": "Portrait of {name}, {role}",
     "photo_alt_name": "Portrait of {name}"
   },
