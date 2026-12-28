@@ -1,5 +1,5 @@
 <template>
-  <UPage :ui="{ center: 'mx-auto w-full max-w-4xl' }">
+  <UPage>
     <UPageHeader
       :description="$t('pages.blog.description')"
       :title="$t('pages.blog.title')"
