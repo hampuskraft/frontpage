@@ -6,6 +6,7 @@ export default defineNuxtConfig({
     name: "Zyner",
     defaultLocale: "sv-SE",
     separator: "-",
+    trailingSlash: false,
   },
   seo: {
     meta: {
@@ -69,9 +70,17 @@ export default defineNuxtConfig({
     host: "0.0.0.0",
     port: 3000,
   },
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        trailingSlash: "remove",
+      },
+    },
+  },
   nitro: {
     compressPublicAssets: true,
     prerender: {
+      autoSubfolderIndex: false,
       crawlLinks: false,
       routes: [],
     },
