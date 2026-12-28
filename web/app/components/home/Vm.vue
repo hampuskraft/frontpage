@@ -4,79 +4,74 @@
     :headline="$t('vm.caption')"
     :title="$t('vm.title')"
   >
-    <div class="grid items-start gap-8 lg:grid-cols-4">
-      <UCard class="lg:order-2" variant="outline">
-        <div class="flex flex-col gap-3">
-          <h3 class="text-xl font-semibold text-highlighted sm:text-2xl">
-            {{ $t("vm.specs") }}
-          </h3>
-          <ul class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4 lg:grid-cols-2">
-            <li v-for="item in specs" :key="item.label">
-              <p class="text-2xl font-bold tracking-tight text-highlighted sm:text-3xl">
-                {{ item.value }}
-              </p>
-              <p class="mt-1 text-sm text-muted">
-                {{ item.label }}
-              </p>
-            </li>
-          </ul>
-          <UButton
-            class="self-start whitespace-normal px-0"
-            color="neutral"
-            trailing-icon="i-lucide-arrow-right"
-            variant="link"
-            :label="$t('vm.btn_request')"
-            :to="localePath({ path: '/join', query: { vm: '1' } })"
-          />
-        </div>
-      </UCard>
+    <div class="grid items-start gap-12 text-start lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-16">
+      <div>
+        <h3 class="text-xl font-semibold text-highlighted">
+          {{ $t("vm.specs") }}
+        </h3>
+        <dl class="mt-5 divide-y divide-default border-t border-default">
+          <div
+            v-for="item in specs"
+            :key="item.label"
+            class="flex items-baseline justify-between gap-4 py-2.5"
+          >
+            <dt class="text-sm text-muted">
+              {{ item.label }}
+            </dt>
+            <dd class="font-semibold text-highlighted tabular-nums">
+              {{ item.value }}
+            </dd>
+          </div>
+        </dl>
+        <UButton
+          block
+          class="mt-4 bg-accented ring-0 hover:bg-accented/75 active:bg-accented/75"
+          color="neutral"
+          size="lg"
+          variant="outline"
+          :label="$t('vm.btn_request')"
+          :to="localePath({ path: '/join', query: { vm: '1' } })"
+        />
+      </div>
 
-      <div class="flex flex-col gap-3 lg:order-1 lg:col-span-3">
-        <h3 class="text-xl font-semibold text-highlighted sm:text-2xl">
+      <div>
+        <h3 class="text-xl font-semibold text-highlighted">
           {{ $t("vm.use") }}
         </h3>
-        <UPageGrid class="grid-cols-2 gap-3 lg:grid-cols-3">
-          <UButton
-            v-for="project in visibleExamples"
-            :key="project.key"
-            block
-            class="h-full items-start justify-start whitespace-normal px-4 py-4 text-start"
-            color="neutral"
-            target="_blank"
-            trailing-icon="i-lucide-arrow-up-right"
-            variant="outline"
-            :to="project.href"
-          >
-            <span class="flex min-w-0 flex-1 flex-col items-start gap-1">
-              <span class="flex items-center gap-2 font-semibold text-highlighted">
-                <UIcon class="size-5 shrink-0" :name="project.icon" />
-                {{ $t(`vm.examples.${project.key}.title`) }}
+        <ul class="mt-5 grid gap-8 border-t border-default pt-6 sm:auto-rows-fr sm:grid-cols-2">
+          <li v-for="project in examples" :key="project.key">
+            <ULink
+              class="group flex items-start gap-4"
+              raw
+              target="_blank"
+              :to="project.href"
+            >
+              <span class="flex size-11 shrink-0 items-center justify-center rounded-lg bg-elevated">
+                <UIcon class="size-6" :name="project.icon" />
               </span>
-              <span class="text-sm text-pretty font-normal text-muted">
-                {{ $t(`vm.examples.${project.key}.description`) }}
+              <span class="flex min-w-0 flex-col">
+                <span class="flex flex-wrap items-baseline gap-x-2">
+                  <span class="font-semibold text-highlighted underline-offset-3 group-hover:text-primary group-hover:underline">
+                    {{ $t(`vm.examples.${project.key}.title`) }}
+                  </span>
+                  <span class="text-sm text-dimmed">{{ project.name }}</span>
+                </span>
+                <span class="text-sm text-pretty text-muted">
+                  {{ $t(`vm.examples.${project.key}.description`) }}
+                </span>
               </span>
-            </span>
-          </UButton>
-        </UPageGrid>
-        <p v-if="expanded" class="text-sm text-toned">
+            </ULink>
+          </li>
+        </ul>
+        <p class="mt-8 text-sm text-muted">
           {{ $t("vm.more_examples") }}
           <ULink
-            class="text-primary"
+            class="text-primary underline-offset-3 hover:underline"
+            raw
             target="_blank"
             to="https://selfh.st/apps/"
-          >
-            selfh.st
-            <UIcon aria-hidden="true" class="inline-block size-3 align-top" name="i-lucide-arrow-up-right" />
-          </ULink>.
+          >selfh.st</ULink>
         </p>
-        <UButton
-          v-if="hiddenCount"
-          class="self-start px-0"
-          color="neutral"
-          variant="link"
-          :label="expanded ? $t('vm.show_less') : $t('vm.show_all', { count: hiddenCount })"
-          @click="expanded = !expanded"
-        />
       </div>
     </div>
   </UPageSection>
@@ -84,8 +79,6 @@
 
 <script setup lang="ts">
 const localePath = useLocalePath()
-const expanded = ref(false)
-const previewCount = 8
 
 const specs = computed(() => [
   { value: $t("vm.threads.value"), label: $t("vm.threads.label") },
@@ -105,12 +98,5 @@ const examples = [
   { key: "paperless", name: "Paperless-ngx", href: "https://docs.paperless-ngx.com", icon: "i-selfhst:paperless-ngx" },
   { key: "ntfy", name: "ntfy", href: "https://ntfy.sh", icon: "i-selfhst:ntfy" },
   { key: "mealie", name: "Mealie", href: "https://mealie.io", icon: "i-selfhst:mealie" },
-  { key: "miniflux", name: "Miniflux", href: "https://miniflux.app", icon: "i-selfhst:miniflux" },
-  { key: "uptimekuma", name: "Uptime Kuma", href: "https://github.com/louislam/uptime-kuma", icon: "i-selfhst:uptime-kuma" },
-  { key: "vaultwarden", name: "Vaultwarden", href: "https://github.com/dani-garcia/vaultwarden", icon: "i-selfhst:vaultwarden" },
-  { key: "forgejo", name: "Forgejo", href: "https://forgejo.org", icon: "i-selfhst:forgejo" },
 ]
-
-const visibleExamples = computed(() => expanded.value ? examples : examples.slice(0, previewCount))
-const hiddenCount = computed(() => Math.max(examples.length - previewCount, 0))
 </script>

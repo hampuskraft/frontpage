@@ -180,19 +180,13 @@
     "examples": {
       "immich": { "title": "Photos", "description": "Save photos and videos, and look through them later." },
       "nextcloud": { "title": "Files", "description": "Keep files, a calendar, and contacts in one place." },
-      "vaultwarden": { "title": "Passwords", "description": "Save passwords in a vault only you can open." },
-      "forgejo": { "title": "Code", "description": "Keep code and share it with other people." },
       "ghost": { "title": "Blog", "description": "Write posts and publish them on a site." },
       "bookstack": { "title": "Guides", "description": "Write guides and keep them organized." },
       "vikunja": { "title": "Tasks", "description": "Keep a list of what you need to do." },
       "paperless": { "title": "Archive", "description": "Save documents and find them later." },
       "ntfy": { "title": "Alerts", "description": "Send a message when something happens." },
-      "mealie": { "title": "Meals", "description": "Save recipes and plan what to cook." },
-      "miniflux": { "title": "Reading", "description": "Follow sites and read new posts in one place." },
-      "uptimekuma": { "title": "Checks", "description": "See whether the services you run are up." }
+      "mealie": { "title": "Meals", "description": "Save recipes and plan what to cook." }
     },
-    "show_all": "Show all ({count})",
-    "show_less": "Show fewer",
     "more_examples": "More examples are on"
   },
   "services": {

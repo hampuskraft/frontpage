@@ -180,19 +180,13 @@
     "examples": {
       "immich": { "title": "Bilder", "description": "Spara bilder och video och titta på dem senare." },
       "nextcloud": { "title": "Filer", "description": "Spara filer, en kalender och kontakter på ett ställe." },
-      "vaultwarden": { "title": "Lösenord", "description": "Spara lösenord i ett valv bara du kan öppna." },
-      "forgejo": { "title": "Kod", "description": "Spara kod och dela den med andra." },
       "ghost": { "title": "Blogg", "description": "Skriv inlägg och publicera dem på en webbplats." },
       "bookstack": { "title": "Guider", "description": "Skriv guider och håll ordning på dem." },
       "vikunja": { "title": "Uppgifter", "description": "Håll en lista över det du ska göra." },
       "paperless": { "title": "Arkiv", "description": "Spara dokument och hitta dem senare." },
       "ntfy": { "title": "Notiser", "description": "Skicka ett meddelande när något händer." },
-      "mealie": { "title": "Mat", "description": "Spara recept och planera vad du ska laga." },
-      "miniflux": { "title": "Läsning", "description": "Följ webbplatser och läs nya inlägg på ett ställe." },
-      "uptimekuma": { "title": "Kontroll", "description": "Se om tjänsterna du kör är igång." }
+      "mealie": { "title": "Mat", "description": "Spara recept och planera vad du ska laga." }
     },
-    "show_all": "Visa alla ({count})",
-    "show_less": "Visa färre",
     "more_examples": "Fler exempel finns på"
   },
   "services": {
