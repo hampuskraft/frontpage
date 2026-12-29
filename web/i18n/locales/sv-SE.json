@@ -54,7 +54,11 @@
       "title": "Stadgar"
     },
     "vms": { "title": "Virtuella maskiner", "description": "Starta, stoppa och hantera dina virtuella maskiner." },
-    "vms-id": { "title": "Virtuell maskin", "description": "Konsol, ISO och ström för den virtuella maskinen." }
+    "vms-id": { "title": "Virtuell maskin", "description": "Konsol, ISO och ström för den virtuella maskinen." },
+    "help": {
+      "title": "Hjälp",
+      "description": "Svar på vanliga frågor om medlemskap, betalning, servrar och föreningen Zyner."
+    }
   },
   "blog": {
     "back": "Alla inlägg",
@@ -306,5 +310,19 @@
       "contact_q": "Vem skriver jag till om jag har frågor?",
       "contact_a": "Skriv till "
     }
+  },
+  "help": {
+    "search": "Sök i hjälpen",
+    "empty": "Inga träffar. Prova ett annat ord.",
+    "topics": {
+      "membership": "Medlemskap",
+      "payment": "Avgift och betalning",
+      "resources": "Servrar och tjänster",
+      "association": "Föreningen"
+    },
+    "menu": "Frågor i hjälpen",
+    "more": "Fler frågor",
+    "all": "Alla frågor",
+    "contact": "Hittar du inte svaret? Mejla"
   }
 }

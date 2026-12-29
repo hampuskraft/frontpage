@@ -54,7 +54,11 @@
       "title": "Statutes"
     },
     "vms": { "title": "Virtual machines", "description": "Start, stop, and manage your virtual machines." },
-    "vms-id": { "title": "Virtual machine", "description": "Console, ISO, and power for the virtual machine." }
+    "vms-id": { "title": "Virtual machine", "description": "Console, ISO, and power for the virtual machine." },
+    "help": {
+      "title": "Help",
+      "description": "Answers to common questions about membership, payment, servers and Zyner as an association."
+    }
   },
   "blog": {
     "back": "All posts",
@@ -306,5 +310,19 @@
       "contact_q": "Who do I write to if I have questions?",
       "contact_a": "Write to "
     }
+  },
+  "help": {
+    "search": "Search help",
+    "empty": "No results. Try another word.",
+    "topics": {
+      "membership": "Membership",
+      "payment": "Fees and payment",
+      "resources": "Servers and services",
+      "association": "The association"
+    },
+    "menu": "Help questions",
+    "more": "More questions",
+    "all": "All questions",
+    "contact": "Can't find the answer? Email"
   }
 }
