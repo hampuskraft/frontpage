@@ -6,13 +6,15 @@
     "about": "Statutes",
     "join": "Become a member",
     "vms": "Virtual machines",
-    "language": "Change language",
+    "language": "Language",
     "theme": "Theme",
     "theme_dark": "Dark",
     "theme_system": "System",
     "theme_light": "Light",
     "settings": "Settings",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "main": "Main menu",
+    "help": "Help"
   },
   "footer": {
     "org": "Org. no. {number}"

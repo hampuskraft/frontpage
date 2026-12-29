@@ -6,13 +6,15 @@
     "about": "Stadgar",
     "join": "Bli medlem",
     "vms": "Virtuella maskiner",
-    "language": "Byt språk",
+    "language": "Språk",
     "theme": "Tema",
     "theme_dark": "Mörkt",
     "theme_system": "System",
     "theme_light": "Ljust",
     "settings": "Inställningar",
-    "skip": "Hoppa till innehållet"
+    "skip": "Hoppa till innehållet",
+    "main": "Huvudmeny",
+    "help": "Hjälp"
   },
   "footer": {
     "org": "Org.nr {number}"
