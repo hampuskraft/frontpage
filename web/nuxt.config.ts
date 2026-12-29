@@ -94,6 +94,9 @@ export default defineNuxtConfig({
         "Referrer-Policy": "strict-origin-when-cross-origin",
       },
     },
+    "/vms/**": { robots: "noindex, follow" },
+    "/en/vms/**": { robots: "noindex, follow" },
+    "/sv/vms/**": { robots: "noindex, follow" },
     "/config.json": {
       headers: {
         "cache-control": "no-cache",
