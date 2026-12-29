@@ -85,7 +85,8 @@ function pageCss() {
     }
   }).join("\n") + `
 :root { --spacing: 3px; --text-sm: 11px; --text-lg: 15px; --text-xl: 16px; --text-2xl: 18px; --text-3xl: 22px; --text-4xl: 26px }
-article { font-size: 13px }
+article, article p, article li { font-size: 13px }
+article :is(h2, h3) { break-after: avoid }
 footer [data-slot="container"] { margin-left: 64px; margin-right: 64px }`
 }
 
@@ -110,8 +111,8 @@ export async function downloadStatutesPdf(value: { adopted?: string, meeting?: s
       ? $i18n.t("statutes.filename.extraordinary", { date })
       : $i18n.t("statutes.filename.base", { date })
   const org = $i18n.t("footer.org", { number: "802551-0390" })
-  const caption = adoption ? `${org} · ${adoption}` : org
-  const { footerHost, sheet } = runWithContext(() => ({
+  const caption = adoption ? `${org}, ${adoption}` : org
+  const { footerHost, sheet } = await runWithContext(() => ({
     footerHost: mount(footerNode(caption)),
     sheet: openSheet(value, title, adoption),
   }))

@@ -1,16 +1,17 @@
 ---
 title: Redundancy on parts of our network
-description: We have released redundancy for our public IP addresses on the SELUD02 zone.
+description: We have introduced redundancy for our public IP addresses in the SELUD02 zone.
 date: "2025-04-26"
 author: Axel Olausson Holtenäs
 locale: en
 slug: selud02-redundancy
+cover: i-ph-network-fill
+timeline: We introduce redundancy for our public IP addresses at SELUD02.
 tags:
-  - news
   - hosting
 ---
 
-We are glad to say that we have just released redundancy for our public IP addresses on the SELUD02 zone.
+We are glad to say that we have just introduced redundancy for our public IP addresses in the SELUD02 zone.
 
 If you have machines with us, please change your gateway from `185.65.132.141` to `172.31.1.1` to take part in this.
 

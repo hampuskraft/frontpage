@@ -1,32 +1,33 @@
 <template>
-  <div class="flex w-fit max-w-full flex-wrap items-center gap-1 rounded-lg bg-elevated px-3 py-2">
-    <p class="me-1 text-sm text-muted">
+  <div>
+    <h2 class="sr-only">
       {{ $t("blog.share") }}
-    </p>
-    <UButton
-      :aria-label="copied ? $t('blog.copied') : $t('blog.share_copy')"
-      color="neutral"
-      :icon="copied ? 'i-mdi-check' : 'i-mdi-content-copy'"
-      size="sm"
-      square
-      :title="copied ? $t('blog.copied') : $t('blog.share_copy')"
-      variant="ghost"
-      @click="copyLink"
-    />
-    <UButton
-      v-for="item in shares"
-      :key="item.label"
-      :aria-label="item.label"
-      color="neutral"
-      :icon="item.icon"
-      rel="noopener noreferrer"
-      size="sm"
-      square
-      target="_blank"
-      :title="item.label"
-      :to="item.to"
-      variant="ghost"
-    />
+    </h2>
+    <div class="flex flex-wrap gap-2">
+      <UButton
+        :aria-label="$t('blog.share_copy')"
+        class="size-11 text-toned hover:text-highlighted"
+        color="neutral"
+        :icon="copied ? 'i-ph-check' : 'i-ph-copy'"
+        :title="copied ? $t('blog.copied') : $t('blog.share_copy')"
+        variant="soft"
+        @click="copyLink"
+      />
+      <UButton
+        v-for="item in shares"
+        :key="item.label"
+        :aria-label="item.label"
+        class="size-11 text-toned hover:text-highlighted"
+        color="neutral"
+        :icon="item.icon"
+        rel="noopener noreferrer"
+        target="_blank"
+        :title="item.label"
+        :to="item.to"
+        variant="soft"
+      />
+    </div>
+    <span class="sr-only" role="status">{{ copied ? $t("blog.copied") : "" }}</span>
   </div>
 </template>
 
@@ -47,9 +48,9 @@ const shares = computed(() => {
   const text = encodeURIComponent(props.title)
 
   return [
-    { label: t("blog.share_x"), icon: "i-fa6-brands:x-twitter", to: `https://x.com/intent/post?url=${url}&text=${text}` },
-    { label: t("blog.share_facebook"), icon: "i-fa6-brands:facebook", to: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
-    { label: t("blog.share_linkedin"), icon: "i-mdi-linkedin", to: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
+    { label: t("blog.share_x"), icon: "i-ph-x-logo", to: `https://x.com/intent/post?url=${url}&text=${text}` },
+    { label: t("blog.share_facebook"), icon: "i-ph-facebook-logo", to: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+    { label: t("blog.share_linkedin"), icon: "i-ph-linkedin-logo", to: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
   ]
 })
 

@@ -1,6 +1,15 @@
-export function flagIcon(code?: string) {
-  const key = code?.toLowerCase()
-  const country = key === "en" ? "us" : key === "sv" ? "se" : key
+const flags: Record<string, string> = {
+  en: "united-kingdom",
+  sv: "sweden",
+  se: "sweden",
+  no: "norway",
+  fi: "finland",
+  dk: "denmark",
+  us: "united-states",
+}
 
-  return country ? `i-flag:${country}-4x3` : ""
+export function flagIcon(code?: string) {
+  const country = flags[code?.toLowerCase() ?? ""]
+
+  return country ? `i-twemoji:flag-${country}` : ""
 }

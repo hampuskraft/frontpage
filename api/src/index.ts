@@ -315,7 +315,7 @@ createServer(async (request, response) => {
       from: smtpFrom,
       to: body.email,
       replyTo: "styrelsen@zyner.org",
-      subject: "Din medlemsansökan har tagits emot",
+      subject: "Din medlemsansökan har tagits emot / We have received your application",
       text: [
         `Hej ${name},`,
         "",
@@ -323,15 +323,16 @@ createServer(async (request, response) => {
         "",
         "Om du har frågor är du välkommen att svara på det här meddelandet.",
         "",
+        "Thank you for applying to become a member of Zyner. We have received your application.",
+        "",
+        "If you have any questions, you are welcome to reply to this email.",
+        "",
         "Med vänliga hälsningar,",
         "Zyner",
       ].join("\n"),
     });
   } catch {
     console.error("membership confirmation mail failed");
-    response.writeHead(502, headers);
-    response.end(JSON.stringify({ error: "application could not be sent" }));
-    return;
   }
 
   response.writeHead(204);

@@ -1,7 +1,204 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?inline") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 400 500;
+  size-adjust: 104.21%; ascent-override: 93.71%; descent-override: 24.74%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600 900;
+  size-adjust: 100.24%; ascent-override: 97.42%; descent-override: 25.72%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+  size-adjust: 104.81%; ascent-override: 93.18%; descent-override: 24.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback Android";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 106.34%; ascent-override: 91.83%; descent-override: 24.24%; line-gap-override: 0%;
+}
+
+@theme static {
+  --font-sans: "Schibsted Grotesk", "Schibsted Fallback", "Schibsted Fallback Android", sans-serif;
+
+  --color-zyner-50:  oklch(0.973 0.013 248);
+  --color-zyner-100: oklch(0.943 0.028 248);
+  --color-zyner-200: oklch(0.888 0.055 248);
+  --color-zyner-300: oklch(0.812 0.094 248);
+  --color-zyner-400: oklch(0.735 0.128 248);
+  --color-zyner-500: oklch(0.655 0.160 249);
+  --color-zyner-600: oklch(0.495 0.137 251);
+  --color-zyner-700: oklch(0.435 0.120 252);
+  --color-zyner-800: oklch(0.375 0.092 253);
+  --color-zyner-900: oklch(0.315 0.070 254);
+  --color-zyner-950: oklch(0.235 0.050 255);
+}
+
+:root {
+  --ui-container: 76rem;
+  --ui-header-height: 4rem;
+  --ui-radius: 0.3125rem;
+
+  --ui-primary: var(--ui-color-primary-600);
+  --ui-primary-hover: var(--ui-color-primary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-warning: var(--ui-color-warning-800);
+  --ui-error: var(--ui-color-error-700);
+  --ui-info: var(--ui-color-info-600);
+
+  --ui-bg: #fff;
+  --ui-bg-muted: var(--ui-color-neutral-50);
+  --ui-bg-elevated: var(--ui-color-neutral-100);
+  --ui-bg-accented: var(--ui-color-neutral-200);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-toned: var(--ui-color-neutral-700);
+  --ui-text: var(--ui-color-neutral-800);
+  --ui-text-highlighted: var(--ui-color-neutral-950);
+  --ui-text-inverted: #fff;
+  --ui-border: var(--ui-color-neutral-200);
+  --ui-border-muted: var(--ui-color-neutral-200);
+  --ui-border-accented: var(--ui-color-neutral-500);
+}
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-primary-hover: var(--ui-color-primary-300);
+  --ui-success: var(--ui-color-success-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
+  --ui-info: var(--ui-color-info-400);
+
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: #16213a;
+  --ui-bg-elevated: #202d46;
+  --ui-bg-accented: #2e3d59;
+  --ui-text-dimmed: #92a2ba;
+  --ui-text-muted: #a9b7ca;
+  --ui-text-toned: var(--ui-color-neutral-300);
+  --ui-text: var(--ui-color-neutral-200);
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-text-inverted: var(--ui-color-neutral-950);
+  --ui-border: #293853;
+  --ui-border-muted: #293853;
+  --ui-border-accented: #6b7c97;
+}
+
+@utility type-display {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+
+  @variant sm {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+
+  @variant lg {
+    font-size: 3.75rem;
+    line-height: 4rem;
+  }
+}
+
+@utility type-page {
+  font-size: 2rem;
+  line-height: 2.375rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+
+  @variant sm {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+@utility type-section {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  @variant sm {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+
+  @variant lg {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+@utility type-group {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility type-item {
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+
+@utility type-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6875rem;
+
+  @variant lg {
+    font-size: 1.1875rem;
+    line-height: 1.875rem;
+  }
+}
+
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+@utility article-text {
+  & > div > :first-child {
+    margin-top: 0;
+  }
+
+  & > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@utility text-link {
+  color: var(--ui-primary);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ui-primary-hover);
+  }
+}
+
 html {
+  scrollbar-gutter: stable;
   background-color: var(--ui-bg);
   color: var(--ui-text);
   color-scheme: light;
@@ -9,4 +206,78 @@ html {
 
 html.dark {
   color-scheme: dark;
+}
+
+:focus-visible:not([tabindex="-1"]) {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: var(--focus-offset, 2px);
+}
+
+:is(main, section, div, h1, h2, h3)[tabindex="-1"]:not([role]):focus {
+  outline: none;
+}
+
+button:not(:disabled),
+summary,
+select,
+:is([role="button"], [role^="menuitem"], [role="option"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"], [role="combobox"]):not([aria-disabled="true"], [data-disabled]) {
+  cursor: pointer;
+}
+
+:is(button, input, select, textarea):disabled,
+:is([aria-disabled="true"], [data-disabled]) {
+  cursor: not-allowed;
+}
+
+.field-group input:focus-visible {
+  outline: none;
+}
+
+:is([role^="menuitem"], [role="option"]):focus-visible {
+  outline: 2px solid var(--ui-primary);
+  outline-offset: -2px;
+}
+
+main :focus-visible:not([tabindex="-1"]) {
+  scroll-margin-block: 8rem 1rem;
+}
+
+@media (min-width: 64rem) {
+  main :focus-visible:not([tabindex="-1"]) {
+    scroll-margin-block-start: 5rem;
+  }
+}
+
+@media (forced-colors: active) {
+  span.iconify:not([class*="flag"]),
+  .bankgirot {
+    background-color: CanvasText !important;
+  }
+
+  :is(button, a)[data-slot="base"]:not(:focus-visible),
+  :is(input, textarea):not(:focus-visible) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  :is([role="radio"], [role="checkbox"], [role="menu"], [role="listbox"]) {
+    border: 1px solid;
+  }
+
+  [role="radio"][data-state="checked"] {
+    border-width: 6px;
+  }
+
+  [aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

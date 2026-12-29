@@ -10,9 +10,34 @@ export default defineContentConfig({
         author: z.string(),
         date: z.string(),
         locale: z.string(),
-        tags: z.array(z.string()).default([]),
+        tags: z.array(z.enum(["hosting", "membership", "mirror"])).max(3).default([]),
+        timeline: z.string().optional(),
         slug: z.string(),
-        sitemap: defineSitemapSchema({ z }),
+        cover: z.string().optional(),
+        sitemap: defineSitemapSchema({
+          z,
+          name: "blog",
+          onUrl(url) {
+            url.loc = url.loc.replace(/^\/en\//, "/")
+          },
+        }),
+      }),
+    }),
+    help: defineCollection({
+      type: "page",
+      source: "*/help/*.md",
+      schema: z.object({
+        locale: z.string(),
+        slug: z.string(),
+        category: z.enum(["membership", "payment", "resources", "association"]),
+        order: z.number(),
+        sitemap: defineSitemapSchema({
+          z,
+          name: "help",
+          onUrl(url) {
+            url.loc = url.loc.replace(/^\/en\//, "/")
+          },
+        }),
       }),
     }),
     statutes: defineCollection({

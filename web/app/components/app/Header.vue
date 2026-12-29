@@ -1,76 +1,114 @@
 <template>
   <UHeader
+    :title="'Zyner'"
     :to="localePath('/')"
-    title="Zyner"
-    toggle-side="left"
+    toggle-side="right"
     :ui="{
-      title: 'items-center gap-3',
+      root: 'bg-default backdrop-blur-none',
+      title: 'items-center gap-2.5 font-semibold',
+      right: 'gap-2',
+      toggle: 'size-11 -me-3',
+      header: 'px-5 sm:px-6',
+      body: 'px-5 py-4 sm:px-6',
     }"
   >
     <template #title>
-      <img
-        alt="Zyner logo"
-        class="size-10 rounded-lg"
-        height="40"
-        width="40"
-        src="https://s3.zyner.org/brand/logo.svg"
-      >
-      <span class="hidden lg:inline">Zyner</span>
+      <AppLogo class="size-8" />
+      <span class="max-[359px]:sr-only">Zyner</span>
     </template>
 
-    <UNavigationMenu :external-icon="false" :items="items" />
+    <nav :aria-label="$t('nav.main')">
+      <ul class="flex items-center gap-8">
+        <li v-for="item in items" :key="item.to">
+          <ULink
+            :aria-current="item.active ? 'page' : undefined"
+            class="type-small flex h-10 items-center"
+            :class="item.active ? 'text-primary' : 'text-toned hover:text-highlighted'"
+            raw
+            :to="item.to"
+          >
+            {{ item.label }}
+          </ULink>
+        </li>
+      </ul>
+    </nav>
 
     <template #right>
-      <div class="flex items-center gap-2">
+      <UDropdownMenu
+        :content="{ align: 'end' }"
+        :external-icon="false"
+        :ui="{ content: 'min-w-52', label: 'px-2.5 py-2', item: 'min-h-10 items-center gap-3 px-2.5 text-[0.9375rem]' }"
+        :items="settingsItems"
+        :modal="false"
+      >
         <UButton
-          class="shrink-0"
-          icon="i-mdi-account-plus"
-          :label="$t('nav.join')"
-          size="sm"
-          :to="localePath('/join')"
+          :aria-label="$t('nav.settings')"
+          class="size-10 max-lg:hidden"
+          color="neutral"
+          icon="i-ph-gear-six"
+          variant="ghost"
         />
-        <UDropdownMenu
-          :content="{ align: 'end' }"
-          :external-icon="false"
-          :items="settingsItems"
-        >
-          <template #default="{ open }">
-            <UButton
-              :aria-label="$t('nav.settings')"
-              class="group"
-              color="neutral"
-              icon="i-mdi-cog"
-              size="sm"
-              square
-              :title="$t('nav.settings')"
-              :ui="{ leadingIcon: open ? 'origin-center transition-transform duration-300 ease-out rotate-180' : 'origin-center transition-transform duration-300 ease-out group-hover:rotate-180' }"
-              variant="outline"
-            />
-          </template>
 
-          <template #item-leading="{ item }">
-            <UIcon
-              v-if="item.flag"
-              class="block h-3 w-4 shrink-0"
-              :name="flagIcon(item.flag)"
-            />
-            <UIcon
-              v-else-if="item.icon"
-              class="size-5 shrink-0"
-              :name="item.icon"
-            />
-          </template>
-        </UDropdownMenu>
-      </div>
+        <template #item-leading="{ item }">
+          <UIcon v-if="'icon' in item" class="size-5 shrink-0" :name="item.icon" />
+        </template>
+      </UDropdownMenu>
+      <UButton class="h-10 px-4 py-0 text-[0.9375rem] leading-10 lg:w-42" :label="$t('nav.join')" :to="localePath('/join')" />
     </template>
 
     <template #body>
-      <UNavigationMenu
-        class="-mx-2.5"
-        :external-icon="false"
-        :items="menuItems"
-        orientation="vertical"
-      />
+      <nav :aria-label="$t('nav.main')">
+        <ul class="divide-y divide-default border-b border-default">
+          <li v-for="item in menuItems" :key="item.to">
+            <ULink
+              :aria-current="item.active ? 'page' : undefined"
+              class="flex h-12 items-center text-[1.0625rem]"
+              :class="item.active ? 'text-primary' : 'text-highlighted'"
+              raw
+              :to="item.to"
+            >
+              {{ item.label }}
+            </ULink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="mt-8 space-y-6">
+        <div aria-labelledby="menu-language" role="group">
+          <p id="menu-language" class="type-small font-semibold text-highlighted">
+            {{ $t("nav.language") }}
+          </p>
+          <div class="mt-2 grid grid-cols-2 gap-2">
+            <UButton
+              v-for="item in uiLocales"
+              :key="item.code"
+              :aria-pressed="locale === item.code"
+              class="h-11"
+              :color="locale === item.code ? 'primary' : 'neutral'"
+              :label="item.name"
+              variant="soft"
+              @click="changeLocale(item.code)"
+            />
+          </div>
+        </div>
+        <div aria-labelledby="menu-theme" role="group">
+          <p id="menu-theme" class="type-small font-semibold text-highlighted">
+            {{ $t("nav.theme") }}
+          </p>
+          <div class="mt-2 grid grid-cols-3 gap-2">
+            <UButton
+              v-for="theme in themes"
+              :key="theme.value"
+              :aria-pressed="colorMode.preference === theme.value"
+              class="h-11 px-2"
+              :color="colorMode.preference === theme.value ? 'primary' : 'neutral'"
+              :label="$t(theme.label)"
+              variant="soft"
+              @click="colorMode.preference = theme.value"
+            />
+          </div>
+        </div>
+      </div>
     </template>
   </UHeader>
 </template>
@@ -79,33 +117,42 @@
 import { en, sv } from "@nuxt/ui/locale"
 
 const route = useRoute()
-const { locale } = useI18n()
+const { locale, setLocaleCookie } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
 const uiLocales = [en, sv]
 
 const themes = [
-  { label: "nav.theme_system", icon: "i-mdi-monitor", value: "system" },
-  { label: "nav.theme_light", icon: "i-mdi-white-balance-sunny", value: "light" },
-  { label: "nav.theme_dark", icon: "i-mdi-weather-night", value: "dark" },
+  { label: "nav.theme_system", icon: "i-ph-monitor", value: "system" },
+  { label: "nav.theme_light", icon: "i-ph-sun", value: "light" },
+  { label: "nav.theme_dark", icon: "i-ph-moon", value: "dark" },
 ] as const
+
+function changeLocale(code: string) {
+  if (!route.name) {
+    setLocaleCookie(code as typeof locale.value)
+    const rest = route.fullPath.replace(/^\/(en|sv)(?=[/?#]|$)/, "").replace(/^\/+/, "")
+    void navigateTo(`${code === "sv" ? "/sv" : ""}/${rest}`, { external: true })
+    return
+  }
+
+  void navigateTo(localePath({
+    name: String(route.name),
+    params: route.params,
+    query: route.query,
+    hash: route.hash,
+  }, code as typeof locale.value))
+}
 
 const settingsItems = computed(() => [
   { type: "label" as const, label: $t("nav.language") },
   ...uiLocales.map(item => ({
     label: item.name,
-    flag: item.code,
+    icon: flagIcon(item.code),
     type: "checkbox" as const,
     checked: locale.value === item.code,
     onSelect: (event: Event) => event.preventDefault(),
-    onUpdateChecked: () => {
-      void navigateTo(localePath({
-        name: route.name,
-        params: route.params,
-        query: route.query,
-        hash: route.hash,
-      }, item.code))
-    },
+    onUpdateChecked: () => changeLocale(item.code),
   })),
   { type: "separator" as const },
   { type: "label" as const, label: $t("nav.theme") },
@@ -121,24 +168,23 @@ const settingsItems = computed(() => [
   })),
 ])
 
+function isActive(section: string) {
+  return new RegExp(`^${section}(-|_|$)`).test(String(route.name ?? ""))
+}
+
 const items = computed(() => {
   const blog = localePath("/blog")
 
   return [
-    { label: $t("nav.home"), icon: "i-mdi-home", to: localePath("/"), exact: true },
-    { label: $t("nav.timeline"), icon: "i-mdi-format-list-text", to: localePath("/timeline"), exact: true },
-    {
-      label: $t("nav.blog"),
-      icon: "i-mdi-newspaper",
-      to: blog,
-      active: route.path === blog || route.path.startsWith(`${blog}/`),
-    },
-    { label: $t("nav.about"), icon: "i-mdi-file-document", to: localePath("/statutes"), exact: true },
+    { label: $t("nav.timeline"), to: localePath("/timeline"), active: isActive("timeline") },
+    { label: $t("nav.blog"), to: blog, active: isActive("blog") },
+    { label: $t("nav.about"), to: localePath("/statutes"), active: isActive("statutes") },
+    { label: $t("nav.help"), to: localePath("/help"), active: isActive("help") },
   ]
 })
 
 const menuItems = computed(() => [
+  { label: $t("nav.home"), to: localePath("/"), active: isActive("index") },
   ...items.value,
-  { label: $t("nav.join"), icon: "i-mdi-account-plus", to: localePath("/join"), exact: true },
 ])
 </script>

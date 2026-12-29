@@ -5,33 +5,37 @@
     "blog": "Blogg",
     "about": "Stadgar",
     "join": "Bli medlem",
-    "vms": "Virtuella maskiner",
-    "language": "Byt språk",
+    "language": "Språk",
     "theme": "Tema",
     "theme_dark": "Mörkt",
     "theme_system": "System",
     "theme_light": "Ljust",
-    "settings": "Inställningar"
+    "settings": "Inställningar",
+    "skip": "Hoppa till innehållet",
+    "main": "Huvudmeny",
+    "help": "Hjälp"
   },
   "footer": {
-    "org": "Org.nr {number}"
+    "org": "Org.nr {number}",
+    "seat": "Säte i Lund",
+    "pages": "Föreningen",
+    "contact": "Kontakt",
+    "about": "En ideell förening för IT-entusiaster."
   },
   "vms": {
-    "intro": "Starta, stoppa och öppna konsolen för varje maskin.",
+    "intro": "Starta och stoppa dina maskiner eller öppna konsolen.",
     "running": "Igång",
     "stopped": "Stoppad",
     "cpu": "Processor",
     "cpu_value": "{count} trådar",
     "memory": "Minne",
-    "memory_value": "{count} GB",
-    "disk": "Disk",
     "disk_value": "{count} GB",
     "details": "Detaljer",
     "network": "Nätverk",
     "storage": "Lagring",
     "usage": "Användning",
     "iso": "ISO",
-    "iso_none": "Ingen ISO monterad",
+    "iso_none": "Ingen ISO",
     "eject": "Mata ut",
     "back": "Alla virtuella maskiner",
     "start": "Starta",
@@ -39,217 +43,217 @@
     "restart": "Starta om",
     "console": "Konsol",
     "open": "Öppna {name}",
-    "summary": "Starta eller stoppa den här maskinen, öppna konsolen och montera en ISO.",
-    "console_placeholder": "Platshållare för konsolen",
+    "summary": "Starta eller stoppa maskinen, öppna konsolen eller montera en ISO.",
+    "console_placeholder": "Konsolen går inte att använda än.",
     "console_stopped": "Starta den virtuella maskinen för att använda konsolen.",
-    "missing": "Den virtuella maskinen finns inte."
+    "missing": "Maskinen finns inte."
   },
   "pages": {
-    "index": {
-      "title": "En förening för IT-entusiaster",
-      "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin."
-    },
-    "timeline": {
-      "title": "Tidslinje",
-      "description": "Hur föreningen har tagit form sedan den grundades."
-    },
-    "blog": {
-      "title": "Blogg",
-      "description": "Inlägg från föreningen."
-    },
-    "join": {
-      "title": "Bli medlem",
-      "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN."
-    },
+    "index": { "title": "En förening för IT-entusiaster", "description": "Zyner är en ideell förening där medlemmar lär sig IT tillsammans, på föreningens egna servrar och med fri mjukvara." },
+    "timeline": { "title": "Tidslinje", "description": "Det här har hänt i Zyner sedan föreningen grundades 2025." },
+    "blog": { "title": "Blogg", "description": "Nyheter om föreningens servrar, nätverk och medlemskap." },
+    "join": { "title": "Bli medlem", "description": "Bli medlem i Zyner för 100 kr i månaden. Du stödjer föreningen, kan vara med på aktiviteter och får använda en egen virtuell maskin och föreningens tjänster." },
     "statutes": {
       "title": "Stadgar"
     },
-    "statutes-edit": {
-      "title": "Föreslå ändring",
-      "description": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md."
-    },
-    "vms": {
-      "title": "Virtuella maskiner",
-      "description": "Starta, stoppa och hantera dina virtuella maskiner."
-    },
-    "vms-id": {
-      "title": "Virtuell maskin",
-      "description": "Konsol, ISO och ström för den virtuella maskinen."
+    "vms": { "title": "Virtuella maskiner", "description": "Starta, stoppa och hantera dina virtuella maskiner." },
+    "vms-id": { "title": "Virtuell maskin", "description": "Starta, stoppa och öppna konsolen för en virtuell maskin." },
+    "help": {
+      "title": "Hjälp",
+      "description": "Svar på vanliga frågor om medlemskap, betalning, servrar och föreningen Zyner."
     }
   },
   "blog": {
-    "back": "Alla inlägg",
     "latest": "Senaste inläggen",
     "empty": "Inga inlägg ännu.",
-    "empty_tag": "Inga inlägg med den taggen.",
-    "missing": "Det inlägget finns inte.",
+    "missing": "Inlägget finns inte.",
     "tags_all": "Alla",
     "tags": {
-      "hosting": "Hosting",
+      "hosting": "Infrastruktur",
       "membership": "Medlemskap",
-      "mirror": "Spegel",
-      "news": "Nyhet"
+      "mirror": "Spegel"
     },
     "share": "Dela",
     "copied": "Kopierad",
     "share_copy": "Kopiera länk",
     "share_x": "Dela på X",
     "share_facebook": "Dela på Facebook",
-    "share_linkedin": "Dela på LinkedIn"
+    "share_linkedin": "Dela på LinkedIn",
+    "more": "Fler inlägg",
+    "topics": "Ämnen",
+    "rss": "RSS-flöde",
+    "reading_time": "{minutes} min lästid",
+    "read_more": "Läs fler inlägg i bloggen",
+    "pages": "Sidor i bloggen",
+    "page": "Sida {page} av {pages}",
+    "page_title": "{title}, sida {page}",
+    "previous": "Föregående",
+    "next": "Nästa"
+  },
+  "error_page": {
+    "missing": "Sidan finns inte",
+    "missing_help": "Adressen kan vara fel, eller så har sidan tagits bort.",
+    "failed": "Något gick fel",
+    "failed_help": "Sidan kunde inte visas. Försök igen om en stund.",
+    "code": "Felkod {code}",
+    "home": "Till startsidan"
   },
   "statutes": {
     "title": "Stadgar",
     "download": "Ladda ner PDF",
+    "contents": "På denna sida",
     "propose": "Föreslå ändring",
-    "propose_title": "Föreslå ändring",
-    "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md.",
-    "copy": "Kopiera Markdown",
-    "copied": "Kopierad",
-    "reset": "Återställ publicerad text",
+    "propose_title": "Föreslå en ändring",
     "adopted": {
-      "ordinary": "Antagna vid ordinarie årsmötet {date}.",
-      "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+      "ordinary": "Antagna vid årsmötet {date}.",
+      "extraordinary": "Antagna vid extra årsmöte {date}."
     },
     "filename": {
       "base": "zyner-stadgar-{date}.pdf",
       "ordinary": "zyner-stadgar-{date}-ordinarie-årsmöte.pdf",
-      "extraordinary": "zyner-stadgar-{date}-extrainsatt-årsmöte.pdf"
-    }
+      "extraordinary": "zyner-stadgar-{date}-extra-årsmöte.pdf"
+    },
+    "propose_text": "Skicka en motion till styrelsen i god tid före årsmötet, helst innan kallelsen skickas ut. Du får lägga förslag om du har betalat dina avgifter och varit medlem i minst tre månader före mötet (§ 13). Hur stadgarna ändras står i § 7.",
+    "propose_github": "Du kan också visa ändringen på GitHub. Det ersätter inte motionen.",
+    "propose_email": "Mejla styrelsen",
+    "propose_subject": "Motion till årsmötet",
+    "propose_edit": "Redigera på GitHub",
+    "search": "Sök i stadgarna",
+    "language": ""
   },
   "hero": {
     "title": "En förening för IT-entusiaster",
-    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",
-    "points": {
-      "community": "Gratis gemenskap för privatpersoner och andra ideella föreningar",
-      "infra": "Egen infrastruktur som vi driver och övervakar",
-      "oss": "Öppen källkod och fri mjukvara"
-    },
+    "subtitle": "Vi är en ideell förening där medlemmar lär sig IT tillsammans, på föreningens egna servrar och med fri mjukvara.",
     "btn_join": "Bli medlem",
     "founded": "Föreningen grundades 2025.",
     "timeline": "Se tidslinjen",
     "btn_community": "Gå med i gemenskapen",
-    "bridge": "Bryggad",
     "community": {
       "discord": "Discord",
-      "fluxer": "Fluxer"
+      "fluxer": "Fluxer",
+      "title": "Välj plattform",
+      "text": "Fluxer och Discord är sammankopplade, så du kan välja den du föredrar."
+    }
+  },
+  "membership": {
+    "title": "Medlemskap",
+    "price": "100 kr",
+    "period": "i månaden",
+    "terms": "Medlemsavgift",
+    "payment": "Betalsätt",
+    "rights": {
+      "purpose": "Stöd en ideell förening",
+      "activities": "Var med på föreningens aktiviteter",
+      "vote": "Rösta och lägg förslag på årsmötet",
+      "board": "Kandidera till styrelsen"
     },
-    "image_alt": "Servrar som Zyner driver"
+    "resources": "Servrar och tjänster",
+    "resources_note": "Ingår i medlemskapet. Välj det du vill använda.",
+    "vm": "En egen virtuell maskin",
+    "all": "Se alla tjänster"
   },
-  "cta": {
-    "title": "Lär dig IT tillsammans",
-    "description": "Medlemskapet kostar 100 kr i månaden."
-  },
+  "cta": { "title": "Vill du vara med?", "description": "Både privatpersoner och ideella föreningar kan bli medlemmar. Gemenskapen på Fluxer och Discord är gratis." },
   "goals": {
-    "caption": "Mål",
-    "title": "Främja intresse för IT",
-    "intro": "Föreningen ska göra det lättare att lära sig IT, att göra det tillsammans och att använda fri mjukvara."
+    "title": "Det här gör vi",
+    "intro": "Zyner är till för alla som gillar IT, både nybörjare och erfarna."
   },
   "features": {
     "f1": {
-      "title": "Kompetens",
-      "subtitle": "Medlemmar ska kunna ta del av varandras kunskap."
+      "title": "Lär oss tillsammans",
+      "subtitle": "Fråga på Fluxer eller Discord. Är du ny hjälper vi gärna till."
     },
     "f2": {
-      "title": "Resurser",
-      "subtitle": "Tillgång till en egen virtuell maskin att lära sig på."
+      "title": "Provar själva",
+      "subtitle": "Medlemmar får en egen virtuell maskin att testa och lära sig på."
     },
     "f3": {
-      "title": "Tillsammans",
-      "subtitle": "Medlemmar ska kunna göra saker inom IT tillsammans."
+      "title": "Driver egna servrar",
+      "subtitle": "Vi sköter och övervakar våra servrar och vårt nät själva."
     },
     "f4": {
-      "title": "Fri mjukvara",
-      "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
+      "title": "Använder fri mjukvara",
+      "subtitle": "Våra tjänster bygger på den, och vi speglar Linuxdistributioner."
     }
   },
   "vm": {
-    "caption": "Virtuell maskin",
     "title": "En egen virtuell maskin",
-    "threads": { "value": "4", "label": "Trådar" },
-    "memory": { "value": "16 GB", "label": "RAM" },
-    "boot": { "value": "32 GB", "label": "Bootdisk" },
-    "data": { "value": "128 GB", "label": "Datadisk" },
-    "ipv4": { "value": "/32", "label": "Dedikerad IPv4" },
-    "ipv6": { "value": "/56", "label": "IPv6" },
-    "bgp": { "value": "BGP", "label": "Transit" },
-    "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
-    "btn_request": "Begär den virtuella maskinen",
-    "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
-    "specs": "Specifikationer",
-    "use": "Vad du kan köra",
+    "threads": { "value": "4 trådar", "label": "Processor", "help": "Maskinen kan arbeta med fyra saker samtidigt." },
+    "memory": { "value": "16 GB", "label": "Minne", "help": "Flera program kan vara igång samtidigt." },
+    "storage": { "value": "32 + 128 GB", "label": "Lagring", "help": "32 GB till systemet och 128 GB till dina filer." },
+    "boot": { "label": "Bootdisk" },
+    "data": { "label": "Datadisk" },
+    "ipv4": { "value": "1 adress (/32)", "label": "Dedikerad IPv4" },
+    "ipv6": { "value": "Eget /56-nät", "label": "IPv6" },
+    "bgp": { "value": "IPv4 och IPv6", "label": "Transit via BGP" },
+    "intro": "En virtuell maskin är en egen dator som körs hos oss. Den ingår i medlemskapet, och du väljer själv vad du kör på den.",
     "examples": {
-      "immich": { "title": "Bilder", "description": "Spara bilder och video och titta på dem senare." },
-      "nextcloud": { "title": "Filer", "description": "Spara filer, en kalender och kontakter på ett ställe." },
-      "ghost": { "title": "Blogg", "description": "Skriv inlägg och publicera dem på en webbplats." },
+      "immich": { "title": "Bilder", "description": "Spara bilder och video på ett ställe." },
+      "nextcloud": { "title": "Filer", "description": "Synka filer, kalender och kontakter." },
+      "ghost": { "title": "Blogg", "description": "Skriv inlägg och publicera dem på webben." },
       "bookstack": { "title": "Guider", "description": "Skriv guider och håll ordning på dem." },
-      "vikunja": { "title": "Uppgifter", "description": "Håll en lista över det du ska göra." },
-      "paperless": { "title": "Arkiv", "description": "Spara dokument och hitta dem senare." },
-      "ntfy": { "title": "Notiser", "description": "Skicka ett meddelande när något händer." },
-      "mealie": { "title": "Mat", "description": "Spara recept och planera vad du ska laga." }
+      "vikunja": { "title": "Att göra", "description": "Skriv listor och bocka av det som är klart." },
+      "paperless": { "title": "Dokument", "description": "Spara papper digitalt och sök i dem." },
+      "ntfy": { "title": "Notiser", "description": "Få en notis när något händer." },
+      "mealie": { "title": "Recept", "description": "Spara recept och planera veckans mat." }
     },
-    "more_examples": "Fler exempel finns på"
+    "more_examples": "Fler exempel finns på",
+    "examples_title": "Exempel på vad du kan köra"
   },
   "services": {
-    "caption": "Tjänster",
-    "title": "Tjänster för medlemmar",
-    "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
-    "our_service": "Vår tjänst",
-    "btn_request": "Begär ett konto",
-    "open": "Öppna {host}",
-    "idp": "Du behöver vara medlem för att begära tjänster.",
+    "title": "Tjänster vi driver själva",
+    "intro": "De bygger på fri mjukvara och ingår i medlemskapet.",
     "zipline_title": "Fildelning",
-    "zipline_summary": "Ladda upp en fil och skicka en länk.",
+    "zipline_summary": "Ladda upp en fil och dela länken.",
     "forgejo_title": "Kodlagring",
     "forgejo_summary": "Spara kod och dela den med andra.",
     "mailcow_title": "E-post",
-    "mailcow_summary": "Skicka och ta emot e-post.",
-    "vaultwarden_title": "Lösenord",
-    "vaultwarden_summary": "Spara dina lösenord på ett ställe."
+    "mailcow_summary": "E-post på vår egen server.",
+    "vaultwarden_title": "Lösenordshanterare",
+    "vaultwarden_summary": "Samla dina lösenord i ett valv.",
+    "request": "Vill du använda tjänsterna?",
+    "request_button": "Välj i ansökan"
   },
   "partners": {
-    "caption": "Våra partners",
     "title": "Tack till våra partners",
-    "intro": "Vi är tacksamma för varje partner som står med här.",
-    "show_all": "Visa alla ({count})",
-    "show_less": "Visa färre"
+    "become": "Bli partner",
+    "contact": "Kontakta oss"
   },
   "team": {
-    "caption": "Vårt team",
-    "title": "Möt Zyner-teamet",
-    "intro": "Här är personerna i Zyners team.",
-    "board": "Styrelsen",
-    "others": "Övriga teamet",
+    "title": "Vi som driver Zyner",
     "photo_alt": "Porträtt av {name}, {role}",
-    "photo_alt_name": "Porträtt av {name}"
+    "photo_alt_name": "Porträtt av {name}",
+    "roles": {
+      "vice-ordforande": "Vice ordförande"
+    },
+    "board": "Styrelsen",
+    "others": "Övriga teamet"
   },
   "timeline": {
-    "caption": "Historia",
     "title": "Tidslinje",
-    "intro": "Hur föreningen har tagit form sedan den grundades.",
-    "event1": "Vi håller det konstituerande årsmötet, grundar föreningen och antar stadgarna.",
-    "event2": "Vi ansöker om organisationsnummer hos Skatteverket (SKV8400)",
-    "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
-    "event4": "Föreningen skaffar ett telefonnummer",
+    "intro": "Det här har hänt sedan föreningen grundades 2025.",
+    "event1": "Vi grundar föreningen på ett konstituerande möte och antar stadgarna.",
+    "event2": "Vi ansöker om organisationsnummer hos Skatteverket.",
+    "registered": "Vi får organisationsnummer 802551-0390.",
+    "event4": "Vi skaffar ett telefonnummer.",
     "members": "Vi börjar ta emot medlemmar.",
-    "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
-    "statutes_annual": "Stadgarna antas vid årsmötet.",
-    "ripe": "Vi får egna IP-adresser från Resilans.",
-    "asn": "Vi får ett eget ASN, AS199656.",
-    "announced": "Vi annonserar för första gången med vårt ASN.",
-    "glitched": "Vi driver Glitcheds officiella Minecraft-server under eventet, tillsammans med Onlineföreningen SGC.",
+    "statutes_extraordinary": "Stadgarna antas på nytt vid ett extra årsmöte.",
+    "statutes_annual": "Stadgarna antas på nytt vid årsmötet.",
+    "asn": "Vi får ett eget AS-nummer, AS199656.",
+    "glitched": "Vi driver Glitcheds officiella Minecraft-server tillsammans med Onlineföreningen SGC.",
     "website": "Vi publicerar den nya webbplatsen.",
-    "seat": "Säte: {town}",
-    "year": "Verksamhetsår {year}"
+    "seat": "säte i {town}",
+    "post": "Läs inlägget",
+    "count": "1 händelse | {count} händelser",
+    "statutes": "Läs stadgarna"
   },
   "join": {
     "title": "Bli medlem",
-    "invoice": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
-    "form_caption": "Ansökan",
+    "intro": "Alla som stödjer föreningens syfte kan bli medlemmar, både privatpersoner och ideella föreningar.",
     "form_title": "Dina uppgifter",
     "email": "E-post",
-    "email_placeholder": "Din e-post",
+    "email_placeholder": "namn{'@'}example.org",
     "name": "Namn",
-    "name_placeholder": "Förnamn och efternamn",
+    "name_placeholder": "För- och efternamn eller förening",
     "phone": "Telefonnummer",
     "phone_se": "Sverige",
     "phone_no": "Norge",
@@ -257,66 +261,105 @@
     "phone_dk": "Danmark",
     "phone_us": "USA",
     "address": "Fakturaadress",
-    "address_placeholder": "Vanligtvis din hemadress",
+    "address_placeholder": "Storgatan 1",
     "postal": "Postnummer",
     "city": "Ort",
     "country": "Land",
     "details": "Uppgifter",
     "vm": "VM",
-    "vm_include": "Jag vill ha en VM",
     "services": "Tjänster",
     "review": "Granska",
     "review_step": "Kontrollera att uppgifterna stämmer innan du skickar ansökan.",
     "yes": "Ja",
     "no": "Nej",
     "username": "Användarnamn",
-    "username_hint": "Små bokstäver, siffror och bindestreck.",
-    "username_invalid": "Använd små bokstäver, siffror och bindestreck.",
+    "username_hint": "Börja med en bokstav. Använd bara små bokstäver a till z, siffror och bindestreck.",
     "ssh": "Publik SSH-nyckel",
-    "ssh_hint": "Den publika nyckeln, till exempel ssh-ed25519 AAAA…. Inte den privata.",
-    "ssh_invalid": "Klistra in en publik SSH-nyckel.",
-    "login": "Hur du loggar in",
+    "ssh_hint": "Klistra in innehållet i filen som slutar på .pub.",
+    "ssh_invalid": "Nyckeln ska börja med till exempel ssh-ed25519",
+    "login": "Så loggar du in",
     "login_ssh": "SSH-nyckel",
     "login_password": "Lösenord",
-    "password_notice": "Vi skapar ett lösenord åt dig.",
-    "more": "Vill du begära något av det här? Det ingår i medlemskapet.",
-    "vm_help": "En egen dator som du loggar in på.",
-    "vm_step": "Användarnamnet är det du loggar in som. Du väljer SSH-nyckel eller lösenord för att logga in. Operativsystemet är det som VM:en kör.",
+    "more": "Välj det du vill använda. Allt ingår i medlemskapet, och du kan gå vidare utan att välja något.",
+    "vm_help": "En egen server att lära sig på.",
+    "vm_step": "Den har 4 trådar, 16 GB minne och 160 GB lagring. Välj operativsystem och hur du vill logga in.",
     "mailcow_help": "Skicka och ta emot e-post.",
-    "idp_help": "Inloggning till Zipline, Forgejo och Vaultwarden.",
+    "idp_help": "Fildelning, kod och lösenord.",
     "distro": "Operativsystem",
-    "distro_custom": "Vilket operativsystem",
+    "distro_custom": "Vilket operativsystem?",
     "distros": {
       "debian13": "Debian 13",
-      "custom": "Annan"
+      "custom": "Annat",
+      "debian13_help": "Ett bra val om du är osäker.",
+      "custom_help": "Skriv vilket du vill ha."
     },
-    "idp": "IdP-konto",
     "next": "Nästa",
     "back": "Tillbaka",
-    "submit": "Skicka",
-    "required": "Obligatoriskt",
-    "email_invalid": "Ange en e-postadress",
-    "phone_invalid": "Ange ett telefonnummer",
+    "submit": "Skicka ansökan",
+    "email_invalid": "Skriv adressen som namn{'@'}example.org",
+    "phone_invalid": "Kontrollera numret och landskoden",
     "error": "Ansökan kunde inte skickas. Försök igen.",
-    "captcha_error": "Kontrollen är inte klar. Försök igen.",
-    "success": "Vi har tagit emot din ansökan.",
+    "captcha_error": "Säkerhetskontrollen är inte klar. Vänta en stund och försök igen.",
+    "success": "Tack, vi har tagit emot din ansökan. Du får en bekräftelse via e-post.",
     "statutes_before": "När du skickar ansökan godkänner du ",
     "statutes": "stadgarna",
-    "faq_caption": "Frågor",
     "faq_title": "Vanliga frågor",
     "faq": {
-      "cost_q": "Vad kostar medlemskapet?",
-      "cost_a": "Medlemskapet kostar 100 kr i månaden. Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN.",
-      "who_q": "Vem kan bli medlem?",
-      "who_a": "Privatpersoner och andra ideella föreningar.",
-      "included_q": "Vad ingår?",
-      "included_a": "En egen VM. Du kan också begära e-post och konto till tjänsterna i samma formulär.",
-      "address_q": "Vad är fakturaadressen?",
-      "address_a": "Vanligtvis din hemadress.",
-      "member_q": "Om jag redan är medlem, hur begär jag åtkomst till tjänster?",
-      "member_a": "Du mejlar ",
-      "contact_q": "Vem skriver jag till om jag har frågor?",
-      "contact_a": "Skriv till "
-    }
+      "included_q": "Vad ingår i medlemskapet?",
+      "included_a": "Du kan delta i aktiviteter och använda en egen virtuell maskin, e-post och konto till tjänsterna. Efter tre månader får du rösta på årsmötet.",
+      "pay_q": "Hur betalar jag?",
+      "pay_a": "Du får en faktura på 100 kr varje månad och betalar med Swish, bankgiro eller IBAN.",
+      "unpaid_q": "Vad händer om jag inte betalar?",
+      "unpaid_a": "Medlemskapet upphör 30 dagar efter förfallodatumet och du förlorar tillgången till din virtuella maskin, e-post och ditt konto. Vi skickar inget till inkasso.",
+      "leave_q": "Hur avslutar jag mitt medlemskap?",
+      "leave_a": "Mejla {email} och skriv att du vill avsluta det.",
+      "after_q": "Vad händer när jag har skickat ansökan?",
+      "after_a": "Du får ett mejl som bekräftar att vi har tagit emot den. Ansökan går till styrelsen."
+    },
+    "all_required": "Alla fält är obligatoriska.",
+    "country_placeholder": "Välj land",
+    "phone_code": "Landskod",
+    "step_done": "klart",
+    "step_of": "Steg {n} av {total}",
+    "email_required": "Fyll i din e-postadress",
+    "name_required": "Fyll i namn",
+    "phone_placeholder": "Utan landskod",
+    "phone_required": "Fyll i ditt telefonnummer",
+    "address_help": "Vanligtvis din hemadress",
+    "address_required": "Fyll i din fakturaadress",
+    "postal_required": "Fyll i postnummer",
+    "city_required": "Fyll i ort",
+    "vm_name": "Virtuell maskin",
+    "mailcow_name": "E-postkonto",
+    "idp_name": "Konto till tjänsterna",
+    "vm_title": "Din virtuella maskin",
+    "distro_custom_placeholder": "Ubuntu eller FreeBSD",
+    "distro_custom_required": "Fyll i ett operativsystem",
+    "username_required": "Fyll i ett användarnamn",
+    "login_ssh_help": "Du anger din publika nyckel.",
+    "login_password_help": "Vi skapar ett åt dig.",
+    "ssh_placeholder": "ssh-ed25519 AAAA… anna{'@'}dator",
+    "ssh_required": "Klistra in din publika nyckel",
+    "ssh_private": "Det där är den privata nyckeln. Klistra in innehållet i filen som slutar på .pub.",
+    "ssh_find": "Så hittar du din nyckel",
+    "new_tab": "(öppnas i en ny flik)",
+    "faq_more": "Läs mer",
+    "faq_all": "Alla frågor och svar",
+    "country_help": "Annat land? Mejla styrelsen{'@'}zyner.org",
+    "no_script": "Ansökan kräver JavaScript. Du kan också mejla styrelsen{'@'}zyner.org för att ansöka."
+  },
+  "help": {
+    "search": "Sök i hjälpen",
+    "empty": "Inga träffar. Prova ett annat ord.",
+    "topics": {
+      "membership": "Medlemskap",
+      "payment": "Avgift och betalning",
+      "resources": "Servrar och tjänster",
+      "association": "Föreningen"
+    },
+    "menu": "Frågor i hjälpen",
+    "more": "Fler frågor",
+    "all": "Alla frågor",
+    "contact": "Hittar du inte svaret? Mejla"
   }
 }

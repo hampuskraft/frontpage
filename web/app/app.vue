@@ -2,7 +2,7 @@
 import { en, sv } from "@nuxt/ui/locale"
 
 const { locale } = useI18n()
-const head = useLocaleHead()
+const head = useLocaleHead({ seo: { canonicalQueries: ["tag", "page"] } })
 const uiLocale = computed(() => locale.value === "en" ? en : sv)
 
 useHead(() => ({
@@ -10,7 +10,7 @@ useHead(() => ({
     lang: head.value.htmlAttrs.lang,
     dir: head.value.htmlAttrs.dir,
   },
-  link: [...(head.value.link ?? [])],
+  link: head.value.link ?? [],
   meta: [
     { name: "googlebot", content: "notranslate" },
     ...(head.value.meta ?? []),
@@ -19,7 +19,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
+  <UApp :locale="uiLocale" :scroll-body="false">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

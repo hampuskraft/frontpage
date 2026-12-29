@@ -1,145 +1,126 @@
 <template>
-  <UPage>
-    <UPageHeader
-      :description="$t('vms.intro')"
-      :title="$t('pages.vms.title')"
-    />
+  <div>
+    <AppPageHeader :description="$t('vms.intro')" :title="$t('pages.vms.title')" />
 
-    <UPageBody>
-      <ul class="grid gap-4 lg:grid-cols-2">
-        <UPageCard
+    <AppPageBody>
+      <ul class="grid gap-y-10 lg:grid-cols-2 lg:gap-x-12">
+        <li
           v-for="vm in vms"
           :key="vm.id"
-          as="li"
-          class="cursor-pointer ring-1 ring-primary/30 transition-colors hover:bg-elevated hover:ring-primary/60"
-          :ui="{
-            container: 'gap-y-3 p-4 sm:p-4',
-            wrapper: 'w-full items-stretch',
-            title: 'flex w-full items-center justify-between gap-2',
-            description: 'mt-3 w-full',
-            footer: 'relative z-10 w-full pt-3',
-          }"
-          variant="soft"
+          class="group relative border-default max-lg:not-first:border-t max-lg:not-first:pt-10"
         >
-          <NuxtLinkLocale
-            class="absolute inset-0 z-0 rounded-lg"
-            :aria-label="$t('vms.open', { name: vm.name })"
-            :to="`/vms/${vm.id}`"
-          />
+          <h2 class="flex min-h-7 items-center gap-3">
+            <NuxtLinkLocale
+              class="type-group text-highlighted after:absolute after:inset-0"
+              :aria-label="$t('vms.open', { name: vm.name })"
+              :to="`/vms/${vm.id}`"
+            >
+              {{ vm.name }}
+            </NuxtLinkLocale>
+            <UBadge
+              class="text-sm text-highlighted"
+              :color="vm.status === 'running' ? 'success' : 'neutral'"
+              variant="soft"
+            >
+              {{ $t(vm.status === "running" ? "vms.running" : "vms.stopped") }}
+            </UBadge>
+            <UIcon class="ms-auto size-5 shrink-0 text-muted transition-colors duration-200 ease-out group-hover:text-highlighted" name="i-ph-caret-right" />
+          </h2>
 
-          <template #title>
-            <span class="flex items-center gap-2">
-              <span>{{ vm.name }}</span>
-              <UBadge
-                :color="vm.status === 'running' ? 'success' : 'neutral'"
-                size="sm"
-                variant="subtle"
-              >
-                {{ $t(vm.status === "running" ? "vms.running" : "vms.stopped") }}
-              </UBadge>
-            </span>
-            <UIcon
-              class="size-5 shrink-0 text-primary"
-              name="i-mdi-chevron-right"
-            />
-          </template>
-
-          <template #description>
-            <dl class="space-y-1 text-sm">
-              <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-muted">IPv4</dt>
-                <dd class="font-mono">{{ vm.ipv4 }}</dd>
-              </div>
-              <div class="flex items-baseline justify-between gap-3">
-                <dt class="text-muted">IPv6</dt>
-                <dd class="text-end font-mono">{{ vm.ipv6 }}</dd>
-              </div>
-              <div
-                v-for="disk in vm.disks"
-                :key="disk.labelKey"
-                class="flex items-baseline justify-between gap-3"
-              >
-                <dt class="text-muted">{{ $t(disk.labelKey) }}</dt>
-                <dd>{{ $t("vms.disk_value", { count: disk.gb }) }}</dd>
-              </div>
-              <div v-if="vm.iso" class="flex items-baseline justify-between gap-3">
-                <dt class="text-muted">{{ $t("vms.iso") }}</dt>
-                <dd>{{ isoLabel(vm.iso) }}</dd>
-              </div>
-            </dl>
-
-            <div class="mt-3 space-y-2">
-              <div>
-                <div class="mb-1 flex justify-between gap-3 text-xs text-muted">
-                  <span>{{ $t("vms.cpu") }}</span>
-                  <span>{{ $t("vms.cpu_value", { count: vm.cpu }) }} · {{ cpuPercent(vm) }}%</span>
-                </div>
-                <UProgress
-                  color="primary"
-                  :max="100"
-                  :model-value="cpuPercent(vm)"
-                  size="sm"
-                />
-              </div>
-              <div>
-                <div class="mb-1 flex justify-between gap-3 text-xs text-muted">
-                  <span>{{ $t("vms.memory") }}</span>
-                  <span>{{ memoryUsed(vm) }} / {{ vm.memoryGb }} GB</span>
-                </div>
-                <UProgress
-                  color="neutral"
-                  :max="vm.memoryGb"
-                  :model-value="memoryUsed(vm)"
-                  size="sm"
-                />
-              </div>
+          <dl class="type-small mt-4 space-y-1">
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="text-muted">IPv4</dt>
+              <dd class="font-mono">{{ vm.ipv4 }}</dd>
             </div>
-          </template>
+            <div class="flex items-baseline justify-between gap-3">
+              <dt class="text-muted">IPv6</dt>
+              <dd class="text-end font-mono">{{ vm.ipv6 }}</dd>
+            </div>
+            <div
+              v-for="disk in vm.disks"
+              :key="disk.labelKey"
+              class="flex items-baseline justify-between gap-3"
+            >
+              <dt class="text-muted">{{ $t(disk.labelKey) }}</dt>
+              <dd class="tabular-nums">{{ $t("vms.disk_value", { count: disk.gb }) }}</dd>
+            </div>
+            <div v-if="vm.iso" class="flex items-baseline justify-between gap-3">
+              <dt class="text-muted">{{ $t("vms.iso") }}</dt>
+              <dd>{{ isoLabel(vm.iso) }}</dd>
+            </div>
+          </dl>
 
-          <template #footer>
-            <div class="grid grid-cols-3 gap-2">
-              <UButton
-                v-if="vm.status === 'stopped'"
-                class="col-span-2 justify-center"
+          <div class="mt-4 space-y-3">
+            <div>
+              <div class="type-small mb-1 flex justify-between gap-3 text-muted">
+                <span>{{ $t("vms.cpu") }}</span>
+                <span class="tabular-nums">{{ $t("vms.cpu_value", { count: vm.cpu }) }} ({{ cpuPercent(vm) }}%)</span>
+              </div>
+              <UProgress
+                :get-value-label="() => `${$t('vms.cpu')} ${cpuPercent(vm)}%`"
                 color="primary"
-                icon="i-mdi-play"
-                :label="$t('vms.start')"
-                variant="soft"
-                @click="start(vm.id)"
-              />
-              <template v-else>
-                <UButton
-                  class="justify-center"
-                  color="error"
-                  icon="i-mdi-stop"
-                  :label="$t('vms.stop')"
-                  variant="soft"
-                  @click="stop(vm.id)"
-                />
-                <UButton
-                  class="justify-center"
-                  color="warning"
-                  icon="i-mdi-restart"
-                  :label="$t('vms.restart')"
-                  :loading="restartingId === vm.id"
-                  variant="soft"
-                  @click="onRestart(vm.id)"
-                />
-              </template>
-              <UButton
-                class="justify-center"
-                color="info"
-                icon="i-mdi-console"
-                :label="$t('vms.console')"
-                :to="localePath(`/vms/${vm.id}`)"
-                variant="soft"
+                :max="100"
+                :model-value="cpuPercent(vm)"
+                size="sm"
               />
             </div>
-          </template>
-        </UPageCard>
+            <div>
+              <div class="type-small mb-1 flex justify-between gap-3 text-muted">
+                <span>{{ $t("vms.memory") }}</span>
+                <span>{{ $n(memoryUsed(vm)) }} / {{ vm.memoryGb }} GB</span>
+              </div>
+              <UProgress
+                :get-value-label="() => `${$t('vms.memory')} ${$n(memoryUsed(vm))} / ${vm.memoryGb} GB`"
+                color="primary"
+                :max="vm.memoryGb"
+                :model-value="memoryUsed(vm)"
+                size="sm"
+              />
+            </div>
+          </div>
+
+          <div :aria-label="vm.name" class="relative z-10 mt-6 grid grid-cols-2 gap-3 sm:flex" role="group">
+            <UButton
+              class="max-sm:col-span-2"
+              :color="vm.status === 'running' ? 'primary' : 'neutral'"
+              icon="i-ph-terminal-window"
+              :label="$t('vms.console')"
+              size="lg"
+              :to="localePath(`/vms/${vm.id}`)"
+              :variant="vm.status === 'running' ? 'solid' : 'soft'"
+            />
+            <UButton
+              v-if="vm.status === 'stopped'"
+              class="max-sm:col-span-2"
+              icon="i-ph-play"
+              :label="$t('vms.start')"
+              size="lg"
+              @click="keepFocus($event, () => start(vm.id))"
+            />
+            <template v-else>
+              <UButton
+                color="neutral"
+                icon="i-ph-arrow-clockwise"
+                :label="$t('vms.restart')"
+                :loading="restartingId === vm.id"
+                size="lg"
+                variant="soft"
+                @click="onRestart($event, vm.id)"
+              />
+              <UButton
+                color="neutral"
+                icon="i-ph-stop"
+                :label="$t('vms.stop')"
+                size="lg"
+                variant="soft"
+                @click="keepFocus($event, () => stop(vm.id))"
+              />
+            </template>
+          </div>
+        </li>
       </ul>
-    </UPageBody>
-  </UPage>
+    </AppPageBody>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -172,31 +153,22 @@ function isoLabel(iso: string) {
   return vmIsos.find(item => item.value === iso)?.label ?? iso
 }
 
-function onRestart(id: string) {
+function onRestart(event: MouseEvent, id: string) {
   if (restartingId.value) {
     return
   }
 
+  const group = (event.currentTarget as HTMLElement).parentElement
   restartingId.value = id
   restart(id)
   restartTimer = setTimeout(() => {
     restartingId.value = null
+    void focusFirstButton(group)
   }, 700)
 }
+
 const title = computed(() => $t("pages.vms.title"))
 const description = computed(() => $t("pages.vms.description"))
 
-useSeoMeta({
-  description,
-  ogDescription: description,
-  ogTitle: title,
-  twitterDescription: description,
-})
-
-defineOgImage("Page", {
-  title: title.value,
-  description: description.value,
-}, {
-  alt: title.value,
-})
+usePageSeo({ title, description, cover: "i-ph-terminal-window-fill" })
 </script>

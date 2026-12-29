@@ -1,69 +1,55 @@
 <template>
-  <UPage v-if="post">
-    <UPageHeader
-      :description="post.description"
-      :title="post.title"
-      :ui="{ headline: 'mb-4' }"
-    >
-      <template #headline>
-        <UButton
-          class="p-0"
-          color="neutral"
-          icon="i-mdi-arrow-left"
-          :label="$t('blog.back')"
-          size="sm"
-          :to="localePath('/blog')"
-          variant="link"
-        />
-      </template>
+  <div v-if="post">
+    <UContainer>
+      <article class="mx-auto max-w-[42rem] pt-10 pb-12 lg:pt-16 lg:pb-16">
+        <header class="flex flex-col items-center text-center">
+          <h1 class="type-page text-balance text-highlighted">
+            {{ keepHyphens(post.title) }}
+          </h1>
+          <p class="type-lead mt-4 text-balance text-toned">
+            {{ keepHyphens(post.description) }}
+          </p>
+          <BlogByline class="mt-6 text-start" :author="post.author" :date="post.date" :minutes="minutes" />
+        </header>
 
-      <div class="mt-6 flex items-center gap-3">
-        <UAvatar
-          v-if="authorAvatar"
-          :alt="authorAvatar.alt"
-          class="size-10"
-          :src="authorAvatar.src"
-        />
-        <div class="min-w-0">
-          <p class="text-sm font-semibold text-highlighted">
-            {{ post.author }}
-          </p>
-          <p class="mt-1 text-sm text-muted">
-            {{ published }}
-          </p>
+        <BlogCover class="mt-8 lg:mt-10" :subject="post.cover" />
+
+        <nav v-if="toc.length > 2" aria-labelledby="post-contents" class="mt-8 border-b border-default pb-6 lg:mt-10">
+          <h2 id="post-contents" class="type-item text-highlighted">
+            {{ $t("statutes.contents") }}
+          </h2>
+          <ol class="mt-2">
+            <li v-for="link in toc" :key="link.id">
+              <a class="flex min-h-10 items-center text-toned transition-colors hover:text-primary" :href="`#${link.id}`">{{ link.text }}</a>
+            </li>
+          </ol>
+        </nav>
+
+        <div class="article-text mt-8 lg:mt-10" :lang="language">
+          <ContentRenderer :value="post" />
         </div>
-      </div>
-    </UPageHeader>
 
-    <UPageBody>
-      <article :lang="language">
-        <ContentRenderer :value="post" />
+        <footer class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-default pt-6 lg:mt-12">
+          <BlogTopics :topics="post.tags" />
+          <BlogShare :title="post.title" />
+        </footer>
       </article>
+    </UContainer>
 
-      <div class="mt-8 flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
-        <BlogShare :title="post.title" />
-        <div v-if="post.tags?.length" class="flex max-w-full flex-wrap gap-2 md:ms-auto md:justify-end">
-          <NuxtLink
-            v-for="name in post.tags"
-            :key="name"
-            :to="localePath({ path: '/blog', query: { tag: name } })"
-          >
-            <UBadge color="primary" icon="i-lucide-hash" size="lg" variant="soft" :label="$t(`blog.tags.${name}`)" />
-          </NuxtLink>
-        </div>
-      </div>
+    <HomeSection v-if="related.length" id="more-posts" :title="$t('blog.more')">
+      <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <li v-for="item in related" :key="item.slug" class="md:max-lg:last:hidden">
+          <BlogCard heading="h3" :post="item" />
+        </li>
+      </ol>
 
-      <UContentSurround class="mt-8" :surround="surround" />
-    </UPageBody>
-
-    <template #right>
-      <UContentToc
-        highlight
-        highlight-variant="circuit"
-        :links="post.body?.toc?.links ?? []"
-      />
-    </template>
-  </UPage>
+      <template #actions>
+        <ULink class="type-body inline-flex min-h-11 items-center font-medium text-link" raw :to="localePath('/blog')">
+          {{ $t("blog.read_more") }}
+        </ULink>
+      </template>
+    </HomeSection>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -82,7 +68,15 @@ const { data: post } = await useAsyncData(
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
     .where("slug", "=", slug.value)
-    .first(),
+    .first()
+    .then((found) => {
+      const body = found?.body as { value?: unknown[] } | undefined
+      if (body?.value) {
+        body.value = body.value.map(joinHyphens)
+      }
+
+      return found
+    }),
 )
 
 if (!post.value) {
@@ -93,72 +87,57 @@ if (!post.value) {
   })
 }
 
-const { data: neighbors } = await useAsyncData(
-  () => `blog-neighbors-${locale.value}`,
+const { data: latest } = await useAsyncData(
+  () => `blog-latest-${locale.value}`,
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
-    .select("title", "description", "slug", "date")
-    .order("date", "ASC")
+    .select("title", "description", "slug", "date", "author", "cover")
+    .order("date", "DESC")
+    .limit(4)
     .all(),
 )
 
-const published = computed(() => {
-  const date = post.value?.date
-  if (!date) {
-    return ""
+const related = computed(() => (latest.value ?? []).filter(item => item.slug !== slug.value).slice(0, 3))
+
+function textOf(node: unknown): string {
+  if (typeof node === "string") {
+    return node
   }
 
-  const [year, month, day] = date.split("-").map(Number)
-  if (!year || !month || !day) {
-    return date
-  }
+  return Array.isArray(node) ? node.slice(2).map(textOf).join(" ") : ""
+}
 
-  return new Intl.DateTimeFormat(localeProperties.value.language, { dateStyle: "long" }).format(new Date(year, month - 1, day))
+const minutes = computed(() => {
+  const nodes: unknown[] = (post.value?.body as { value?: unknown[] } | undefined)?.value ?? []
+  const words = nodes.map(textOf).join(" ").split(/\s+/).filter(Boolean).length
+
+  return Math.max(1, Math.round(words / 200))
 })
 
-const surround = computed(() => {
-  const list = neighbors.value ?? []
-  const index = list.findIndex(item => item.slug === slug.value)
-  const earlier = index > 0 ? list[index - 1] : undefined
-  const later = index >= 0 ? list[index + 1] : undefined
-
-  return [
-    earlier
-      ? { title: earlier.title, description: earlier.description, path: localePath(`/blog/${earlier.slug}`) }
-      : undefined,
-    later
-      ? { title: later.title, description: later.description, path: localePath(`/blog/${later.slug}`) }
-      : undefined,
-  ]
-})
+const toc = computed(() => post.value?.body?.toc?.links ?? [])
 
 const title = computed(() => post.value?.title ?? "")
 const description = computed(() => post.value?.description ?? "")
-const language = computed(() => locale.value === "sv" ? "sv-SE" : "en-US")
+const language = computed(() => localeProperties.value.language)
+
+const cover = usePageSeo({ title, description, cover: () => post.value?.cover })
 
 const authorAvatar = computed(() => avatarFor(config.value.users, post.value?.author))
 
 useSeoMeta({
-  title,
-  description,
-  ogDescription: description,
-  ogTitle: title,
-  twitterDescription: description,
-})
-
-defineOgImage("Page", {
-  title: title.value,
-  description: description.value,
-}, {
-  alt: title.value,
+  ogType: "article",
+  articleAuthor: () => post.value?.author ? [post.value.author] : undefined,
+  articlePublishedTime: () => post.value?.date,
 })
 
 useSchemaOrg([
   defineArticle({
+    "@type": "BlogPosting",
     headline: title.value,
     description: description.value,
+    image: cover,
     author: {
-      image: authorAvatar.value?.src,
+      image: authorAvatar.value?.original,
       name: post.value?.author,
     },
     datePublished: post.value?.date,

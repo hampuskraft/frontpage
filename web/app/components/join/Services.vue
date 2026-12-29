@@ -1,39 +1,38 @@
 <template>
-  <div class="mt-6 space-y-3">
-    <UButton
+  <div class="mt-8 grid gap-3 lg:grid-cols-3 lg:gap-4" role="group">
+    <UCheckbox
       v-for="option in options"
       :key="option.key"
-      :aria-pressed="values[option.key] ? 'true' : 'false'"
-      block
-      :color="values[option.key] ? 'primary' : 'neutral'"
-      type="button"
-      :variant="values[option.key] ? 'soft' : 'outline'"
-      @click="toggle(option.key)"
+      v-model="values[option.key]"
+      indicator="end"
+      size="xl"
+      :ui="{ root: choiceCard, base: 'outline-none!', wrapper: 'me-3' }"
+      variant="card"
     >
-      <span class="flex w-full items-start gap-3 text-start">
-        <span class="min-w-0 flex-1">
-          <span class="block font-medium">{{ option.title }}</span>
-          <span class="mt-0.5 block text-sm font-normal opacity-80">{{ option.help }}</span>
+      <template #label>
+        <span class="flex items-center gap-4 lg:flex-col lg:items-start">
+          <span
+            class="flex size-10 shrink-0 items-center justify-center rounded-md transition-colors duration-200"
+            :class="values[option.key] ? 'bg-primary text-inverted' : 'bg-elevated text-primary'"
+          >
+            <UIcon class="size-6" :name="option.icon" />
+          </span>
+          <span class="min-w-0">
+            <span class="type-item block text-highlighted">{{ option.title }}</span>
+            <span class="type-small block font-normal text-pretty text-toned">{{ option.help }}</span>
+          </span>
         </span>
-        <UIcon
-          v-if="values[option.key]"
-          class="mt-0.5 size-5 shrink-0"
-          name="i-mdi-check"
-        />
-      </span>
-    </UButton>
+      </template>
+    </UCheckbox>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { JoinValues, ServiceKey, ServiceOption } from "./types"
+import { choiceCard } from "./types"
+import type { JoinValues, ServiceOption } from "./types"
 
-const props = defineProps<{
+defineProps<{
   options: ServiceOption[]
   values: JoinValues
 }>()
-
-function toggle(key: ServiceKey) {
-  props.values[key] = !props.values[key]
-}
 </script>

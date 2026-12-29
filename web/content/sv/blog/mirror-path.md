@@ -5,8 +5,9 @@ date: "2026-08-24"
 author: Axel Olausson Holtenäs
 locale: sv
 slug: mirror-path
+cover: i-ph-folder-fill
+timeline: Vi flyttar speglarna från /mirror/ till roten.
 tags:
-  - news
   - mirror
 ---
 
@@ -17,7 +18,7 @@ Vi flyttar alla speglar. `/mirror` avvecklas.
 | **Tidigare** | `mirror.zyner.org/mirror/archlinux` |
 | **Ny** | `mirror.zyner.org/archlinux` |
 
-Vi kan numera nås över följande protokoll:
+Speglarna nås nu via följande protokoll:
 
 | Protokoll | Adress |
 | --- | --- |
@@ -26,9 +27,9 @@ Vi kan numera nås över följande protokoll:
 | rsync | [rsync://mirror.zyner.org](rsync://mirror.zyner.org) |
 
 ::note
-Båda sökvägarna fungerar för närvarande. Den tidigare sökvägen garanteras inte framöver, och vi ber er därför att uppdatera sökvägen på era maskiner.
+Båda sökvägarna fungerar för närvarande, men vi kan inte garantera att den tidigare fortsätter att fungera. Uppdatera därför sökvägen på dina maskiner.
 ::
 
-Ändringen genomförs eftersom vissa distributioner, däribland Debian, förutsätter sökvägen `/debian`. Prefixet `/mirror` saknar därmed funktion. Placering i roten ger därtill en tydligare överblick över tillgängliga speglar.
+Vi gör ändringen eftersom vissa distributioner, däribland Debian, förutsätter sökvägen `/debian`. Då fyller prefixet `/mirror` ingen funktion. I roten blir det också lättare att se vilka speglar som finns.
 
 Nya speglar kan efterfrågas via e-post till [ops@zyner.org](mailto:ops@zyner.org).

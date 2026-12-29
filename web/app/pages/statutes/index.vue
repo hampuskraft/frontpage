@@ -1,91 +1,134 @@
 <template>
-  <UPageHeader
-    :description="adoption"
-    :title="$t('statutes.title')"
-    :ui="{
-      container: 'grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4',
-      wrapper: 'contents!',
-      title: 'col-start-1 row-start-1 self-center',
-      description: 'col-span-2 row-start-2 mt-0! text-wrap max-lg:text-sm lg:col-span-1 lg:col-start-1',
-      links: 'col-start-2 row-start-1 justify-end self-center lg:row-span-2 lg:row-start-1 lg:justify-center',
-    }"
-  >
-    <template #links>
+  <div>
+    <AppPageHeader :description="keepHyphens(`${adoption} ${$t('statutes.language')}`.trim())" :title="$t('statutes.title')">
       <UButton
-        class="lg:hidden"
-        :aria-label="$t('statutes.download')"
-        color="neutral"
-        icon="i-mdi-file-pdf-box"
-        :loading="downloading"
-        square
-        variant="outline"
-        @click="downloadPdf"
-      />
-      <UButton
-        class="max-lg:hidden"
-        icon="i-mdi-file-pdf-box"
+        class="max-sm:w-full"
+        icon="i-ph-file-pdf"
         :label="$t('statutes.download')"
         :loading="downloading"
+        size="lg"
         @click="downloadPdf"
       />
       <UButton
-        class="lg:hidden"
-        :aria-label="$t('statutes.propose')"
+        class="max-sm:w-full"
         color="neutral"
-        icon="i-mdi-pencil"
-        square
-        :to="localePath('/statutes/edit')"
-        variant="outline"
-      />
-      <UButton
-        class="max-lg:hidden"
         :label="$t('statutes.propose')"
-        :to="localePath('/statutes/edit')"
-        variant="outline"
+        external
+        size="lg"
+        to="#propose"
+        variant="soft"
       />
-      <UContentSearchButton class="lg:hidden" variant="outline" />
-    </template>
-  </UPageHeader>
+    </AppPageHeader>
 
-  <UPage>
-    <UPageBody>
-      <article lang="sv-SE">
-        <ContentRenderer v-if="document" :value="document" />
+    <AppPageBody class="max-lg:block max-lg:[&>:first-child]:contents max-lg:[&>:first-child>div]:contents">
+      <template #aside>
+        <UContentSearchButton
+          block
+          class="mb-4 h-11 justify-start text-[0.9375rem] focus-visible:-outline-offset-2!"
+          :collapsed="false"
+          :label="$t('statutes.search')"
+        />
+        <UContentToc
+          v-model:open="contentsOpen"
+          :aria-label="$t('statutes.contents')"
+          :links="document?.body?.toc?.links ?? []"
+          :title="$t('statutes.contents')"
+          :ui="{
+            root: '-mx-5 mb-8 bg-default px-5 backdrop-blur-none sm:-mx-6 sm:px-6 lg:static lg:mx-0 lg:mb-0 lg:max-h-[calc(100dvh-var(--ui-header-height)-8.25rem)] lg:px-0 max-lg:overflow-visible',
+            container: 'border-solid py-0 sm:py-0 lg:py-0',
+            trigger: 'mt-0 min-h-12 flex-none py-0 text-[0.9375rem] focus-visible:-outline-offset-2! lg:min-h-10',
+            content: 'max-lg:absolute max-lg:inset-x-0 max-lg:top-full max-lg:max-h-[calc(100dvh-var(--ui-header-height)-3rem)] max-lg:overflow-y-auto max-lg:border-b max-lg:border-default max-lg:bg-default max-lg:px-5 max-lg:py-2 sm:max-lg:px-6',
+            link: 'min-h-8 py-1.5 leading-5 focus-visible:-outline-offset-2! max-lg:min-h-11',
+          }"
+          @move="contentsOpen = false"
+        >
+          <template #link="{ link }">
+            <span
+              class="transition-colors group-hover:text-highlighted"
+              :class="[link.id === currentHeading ? 'text-primary' : 'text-toned', { 'font-semibold': link.depth === 2 }]"
+              lang="sv-SE"
+            >{{ link.text }}</span>
+          </template>
+        </UContentToc>
+      </template>
+
+      <article class="statutes-text article-text" lang="sv-SE">
+        <ContentRenderer v-if="readable" :value="readable" />
       </article>
-    </UPageBody>
 
-    <template #right>
-      <UContentToc
-        highlight
-        highlight-variant="circuit"
-        :links="document?.body?.toc?.links ?? []"
-        :ui="{ top: 'mb-4 max-lg:hidden' }"
+      <section
+        id="propose"
+        aria-labelledby="propose-title"
+        class="mt-16 max-w-[42rem] scroll-mt-[calc(var(--ui-header-height)+4.5rem)] rounded-lg border border-default bg-muted p-6 sm:p-8 lg:scroll-mt-[calc(var(--ui-header-height)+2rem)]"
+        tabindex="-1"
       >
-        <template #top>
-          <UContentSearchButton block class="max-lg:hidden" :collapsed="false" />
-        </template>
-      </UContentToc>
-    </template>
-  </UPage>
+        <h2 id="propose-title" class="type-group text-highlighted">{{ $t("statutes.propose_title") }}</h2>
+        <p class="type-body mt-3 text-pretty text-toned">{{ $t("statutes.propose_text") }}</p>
+        <p class="type-body mt-3 text-pretty text-toned">{{ $t("statutes.propose_github") }}</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <UButton
+            class="max-sm:w-full"
+            icon="i-ph-envelope-simple"
+            :label="$t('statutes.propose_email')"
+            size="lg"
+            :to="`mailto:styrelsen@zyner.org?subject=${encodeURIComponent($t('statutes.propose_subject'))}`"
+          />
+          <UButton
+            class="max-sm:w-full"
+            color="neutral"
+            icon="i-simple-icons-github"
+            :label="$t('statutes.propose_edit')"
+            size="lg"
+            target="_blank"
+            to="https://github.com/zynerorg/frontpage/edit/main/web/content/sv/statutes.md"
+            variant="subtle"
+          />
+        </div>
+      </section>
+    </AppPageBody>
 
-  <ClientOnly>
+    <ClientOnly>
       <UContentSearch
         :color-mode="false"
         :content="{ onCloseAutoFocus: onSearchClose }"
         :fuse="{ resultLimit: 40 }"
         :groups="groups"
-      />
+        :placeholder="$t('statutes.search')"
+        :title="$t('statutes.search')"
+      >
+        <template #item-label="{ item, ui }">
+          <span class="[&>span+span]:ms-1" lang="sv-SE">
+            <span v-if="item.prefix" :class="ui.itemLabelPrefix()">{{ item.prefix }}</span>
+            <span v-if="item.labelHtml" :class="ui.itemLabelBase()" v-html="item.labelHtml" />
+            <span v-else :class="ui.itemLabelBase()">{{ item.label }}</span>
+            <span v-if="item.suffixHtml" :class="ui.itemLabelSuffix()" v-html="item.suffixHtml" />
+            <span v-else :class="ui.itemLabelSuffix()">{{ item.suffix }}</span>
+          </span>
+        </template>
+      </UContentSearch>
     </ClientOnly>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
+const { locale } = useI18n()
 const localePath = useLocalePath()
 const downloading = ref(false)
+const contentsOpen = ref(false)
 
 const { data: document } = await useAsyncData("statutes-document", () =>
   queryCollection("statutes").first(),
+)
+
+const readable = computed(() => {
+  const source = document.value
+  return source && { ...source, body: { ...source.body, value: (source.body.value as unknown[]).map(joinHyphens) } }
+})
+
+const currentHeading = useCurrentHeading(() =>
+  (document.value?.body?.toc?.links ?? []).flatMap(link => [link.id, ...(link.children ?? []).map(child => child.id)]),
 )
 
 const adoption = computed(() => {
@@ -95,12 +138,18 @@ const adoption = computed(() => {
     return ""
   }
 
-  return $t(`statutes.adopted.${meeting}`, { date: adopted })
+  const date = locale.value === "en"
+    ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(adopted))
+    : adopted
+
+  return $t(`statutes.adopted.${meeting}`, { date })
 })
 
 const { data: sections } = await useAsyncData("statutes-search", () =>
   queryCollectionSearchSections("statutes"),
 )
+
+let chosen = false
 
 const groups = computed(() => [{
   id: "statutes",
@@ -114,7 +163,11 @@ const groups = computed(() => [{
         suffix: section.content,
         prefix: prefix.length ? `${prefix.join(" > ")} >` : undefined,
         to: section.id.replace(/^\/statutes/, localePath("/statutes")),
-        icon: "i-lucide-hash",
+        icon: "i-ph-hash",
+        active: false,
+        onSelect: () => {
+          chosen = true
+        },
       }
     }),
 }])
@@ -122,6 +175,11 @@ const groups = computed(() => [{
 const route = useRoute()
 
 function onSearchClose(event: Event) {
+  if (!chosen) {
+    return
+  }
+
+  chosen = false
   event.preventDefault()
   const id = decodeURIComponent(route.hash.slice(1))
   if (!id) {
@@ -137,19 +195,7 @@ function onSearchClose(event: Event) {
 
 const title = computed(() => $t("pages.statutes.title"))
 
-useSeoMeta({
-  description: adoption,
-  ogDescription: adoption,
-  ogTitle: title,
-  twitterDescription: adoption,
-})
-
-defineOgImage("Page", {
-  title: title.value,
-  description: adoption.value,
-}, {
-  alt: title.value,
-})
+usePageSeo({ title, description: adoption, cover: "§" })
 
 useSchemaOrg([
   defineArticle({
@@ -159,16 +205,44 @@ useSchemaOrg([
   }),
 ])
 
-async function downloadPdf() {
+async function downloadPdf(event: MouseEvent) {
   if (downloading.value || !document.value) {
     return
   }
 
+  const button = event.currentTarget as HTMLElement
   downloading.value = true
   try {
     await downloadStatutesPdf(document.value, adoption.value)
   } finally {
     downloading.value = false
+    await nextTick()
+    button.focus({ preventScroll: true })
   }
 }
 </script>
+
+<style scoped>
+.statutes-text :deep(h2:not(:first-child)) {
+  border-top: 1px solid var(--ui-border);
+  padding-top: 2.5rem;
+}
+
+.statutes-text :deep(:is(h2, p, ul, ol)) {
+  max-width: 42rem;
+}
+
+@media (max-width: 359px) {
+  .statutes-text :deep(h2) {
+    font-size: 1.375rem;
+  }
+}
+
+.statutes-text :deep(ol) {
+  padding-inline-start: 2.25rem;
+}
+
+.statutes-text :deep(li)::marker {
+  font-variant-numeric: normal;
+}
+</style>

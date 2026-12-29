@@ -1,129 +1,69 @@
 <template>
-  <UPage>
-    <UPageHeader
-      :description="$t('pages.blog.description')"
-      :title="$t('pages.blog.title')"
-    />
+  <div>
+    <AppPageHeader :description="$t('pages.blog.description')" :title="$t('pages.blog.title')" />
 
-    <UPageBody>
-      <div v-if="tags.length" class="mb-8 flex flex-wrap gap-2">
-        <UButton
-          size="xs"
-          :color="tag ? 'neutral' : 'primary'"
-          icon="i-mdi-format-list-text"
-          :label="$t('blog.tags_all')"
-          :to="localePath('/blog')"
-          :variant="tag ? 'outline' : 'soft'"
-        />
-        <UButton
-          v-for="name in tags"
-          :key="name"
-          size="xs"
-          :color="tag === name ? 'primary' : 'neutral'"
-          icon="i-lucide-hash"
-          :label="$t(`blog.tags.${name}`)"
-          :to="localePath({ path: '/blog', query: { tag: name } })"
-          :variant="tag === name ? 'soft' : 'outline'"
-        />
+    <AppPageBody>
+      <div id="posts" ref="list" class="scroll-mt-[calc(var(--ui-header-height)+1.5rem)]" tabindex="-1">
+        <BlogFilter class="mb-8 lg:mb-10" :tag="tag" :topics="topics" :total="posts?.length ?? 0" />
+
+        <ol v-if="visible.length" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <li v-for="(post, index) in visible" :key="post.slug">
+            <BlogCard :post="post" />
+          </li>
+        </ol>
+        <p v-else class="type-body text-toned">
+          {{ $t("blog.empty") }}
+        </p>
+
+        <BlogPager v-if="pages > 1" class="mt-10 lg:mt-12" :page="page" :pages="pages" :tag="tag" @change="list?.focus({ preventScroll: true })" />
       </div>
-
-      <UBlogPosts v-if="visible.length" class="gap-4 lg:gap-y-4" orientation="vertical">
-        <UBlogPost
-          v-for="post in visible"
-          :key="post.slug"
-          variant="soft"
-          :description="post.description"
-          :title="post.title"
-          :to="localePath(`/blog/${post.slug}`)"
-        >
-          <template #authors>
-            <div class="flex w-full flex-col items-start gap-2">
-              <UUser :avatar="avatarFor(config.users, post.author)" :name="post.author">
-                <template #description>
-                  <time :datetime="post.date">{{ published(post.date) }}</time>
-                </template>
-              </UUser>
-              <div v-if="post.tags?.length" class="flex flex-wrap gap-2">
-                <NuxtLink
-                  v-for="name in post.tags"
-                  :key="name"
-                  class="relative z-10"
-                  :to="localePath({ path: '/blog', query: { tag: name } })"
-                >
-                  <UBadge color="neutral" icon="i-lucide-hash" variant="subtle" :label="$t(`blog.tags.${name}`)" />
-                </NuxtLink>
-              </div>
-            </div>
-          </template>
-        </UBlogPost>
-      </UBlogPosts>
-
-      <UEmpty
-        v-else-if="posts"
-        :description="tag ? $t('blog.empty_tag') : $t('blog.empty')"
-        icon="i-mdi-newspaper"
-        :title="$t('pages.blog.title')"
-      />
-    </UPageBody>
-  </UPage>
+    </AppPageBody>
+  </div>
 </template>
 
 <script setup lang="ts">
-const { locale, localeProperties } = useI18n()
-const localePath = useLocalePath()
-const route = useRoute()
-const { config } = await useWebConfig()
+const perPage = 12
 
-const tag = computed(() => typeof route.query.tag === "string" ? route.query.tag : "")
+const { locale } = useI18n()
+const route = useRoute()
+const list = useTemplateRef("list")
+
+const tag = computed(() => String(route.query.tag ?? ""))
+const page = computed(() => Number(route.query.page ?? 1))
 
 const { data: posts } = await useAsyncData(
   () => `blog-${locale.value}`,
   () => queryCollection("blog")
     .where("locale", "=", locale.value)
-    .select("title", "description", "date", "slug", "tags", "author")
+    .select("title", "description", "date", "slug", "tags", "author", "cover")
     .order("date", "DESC")
     .all(),
-  { watch: [locale] },
 )
 
-function published(date: string) {
-  const [year, month, day] = date.split("-").map(Number)
-  if (!year || !month || !day) {
-    return date
+const matches = computed(() => {
+  const all = posts.value ?? []
+  return tag.value ? all.filter(post => post.tags?.some(name => name === tag.value)) : all
+})
+const pages = computed(() => Math.max(1, Math.ceil(matches.value.length / perPage)))
+const visible = computed(() => matches.value.slice((page.value - 1) * perPage, page.value * perPage))
+const topics = computed(() => {
+  const counts = new Map<string, number>()
+  for (const name of (posts.value ?? []).flatMap(post => post.tags ?? [])) {
+    counts.set(name, (counts.get(name) ?? 0) + 1)
   }
 
-  const language = localeProperties.value.language || locale.value
-  return new Intl.DateTimeFormat(language, { dateStyle: "long" }).format(new Date(year, month - 1, day))
+  return [...counts].map(([name, count]) => ({ name, count }))
+})
+
+if ((tag.value && !matches.value.length) || !Number.isInteger(page.value) || page.value < 1 || page.value > pages.value) {
+  throw createError({ statusCode: 404, fatal: true })
 }
 
-const tags = computed(() => {
-  const names = (posts.value ?? []).flatMap(post => post.tags ?? [])
-  return [...new Set(names)].sort()
+const title = computed(() => {
+  const name = tag.value ? $t(`blog.tags.${tag.value}`) : $t("pages.blog.title")
+  return page.value > 1 ? $t("blog.page_title", { title: name, page: page.value }) : name
 })
-
-const visible = computed(() => {
-  const list = posts.value ?? []
-  if (!tag.value) {
-    return list
-  }
-
-  return list.filter(post => post.tags?.includes(tag.value))
-})
-
-const title = computed(() => $t("pages.blog.title"))
 const description = computed(() => $t("pages.blog.description"))
 
-useSeoMeta({
-  description,
-  ogDescription: description,
-  ogTitle: title,
-  twitterDescription: description,
-})
-
-defineOgImage("Page", {
-  title: title.value,
-  description: description.value,
-}, {
-  alt: title.value,
-})
+usePageSeo({ title, description, cover: "i-ph-article-fill" })
 </script>
