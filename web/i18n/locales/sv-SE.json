@@ -216,11 +216,12 @@
     "show_less": "Visa färre"
   },
   "team": {
-    "caption": "Vårt team",
-    "title": "Möt Zyner-teamet",
-    "intro": "Här är personerna i Zyners team.",
+    "title": "Vi som driver Zyner",
     "photo_alt": "Porträtt av {name}, {role}",
     "photo_alt_name": "Porträtt av {name}",
+    "roles": {
+      "vice-ordforande": "Vice ordförande"
+    },
     "board": "Styrelsen",
     "others": "Övriga teamet"
   },

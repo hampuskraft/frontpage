@@ -216,13 +216,25 @@
     "show_less": "Show fewer"
   },
   "team": {
-    "caption": "Our team",
-    "title": "Meet the Zyner team",
-    "intro": "Here are the people on the Zyner team.",
+    "title": "The people who run Zyner",
     "photo_alt": "Portrait of {name}, {role}",
     "photo_alt_name": "Portrait of {name}",
+    "roles": {
+      "ordforande": "Chair",
+      "vice-ordforande": "Vice chair",
+      "kassor": "Treasurer",
+      "sekreterare": "Secretary",
+      "styrelseledamot": "Board member",
+      "grundare": "Founder",
+      "driftledare": "Operations lead",
+      "drifttekniker": "Operations technician",
+      "utvecklingsledare": "Development lead",
+      "utvecklare": "Developer",
+      "moderator": "Moderator",
+      "kommunikator": "Communications"
+    },
     "board": "The board",
-    "others": "Rest of the team"
+    "others": "The rest of the team"
   },
   "timeline": {
     "title": "Timeline",
