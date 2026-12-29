@@ -48,7 +48,7 @@
   "pages": {
     "index": { "title": "An association for IT enthusiasts", "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine." },
     "timeline": { "title": "Timeline", "description": "How the association has taken shape since it was founded." },
-    "blog": { "title": "Blog", "description": "Posts from the association." },
+    "blog": { "title": "Blog", "description": "News about the association's servers, network and membership." },
     "join": { "title": "Become a member", "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN." },
     "statutes": {
       "title": "Statutes"
@@ -64,11 +64,10 @@
     "back": "All posts",
     "latest": "Latest posts",
     "empty": "No posts yet.",
-    "empty_tag": "No posts with that tag.",
     "missing": "That post does not exist.",
     "tags_all": "All",
     "tags": {
-      "hosting": "Hosting",
+      "hosting": "Infrastructure",
       "membership": "Membership",
       "mirror": "Mirror",
       "news": "News"
@@ -79,8 +78,14 @@
     "share_x": "Share on X",
     "share_facebook": "Share on Facebook",
     "share_linkedin": "Share on LinkedIn",
+    "topics": "Topics",
     "rss": "RSS feed",
-    "reading_time": "{minutes} min read"
+    "reading_time": "{minutes} min read",
+    "pages": "Blog pages",
+    "page": "Page {page} of {pages}",
+    "page_title": "{title}, page {page}",
+    "previous": "Previous",
+    "next": "Next"
   },
   "statutes": {
     "title": "Statutes",
