@@ -12,6 +12,28 @@ pnpm dev
 
 The dev server listens on port 3000. `pnpm build` writes the static site to `web/.output/public`.
 
+### Writing
+
+Blog posts are Markdown files in `web/content/sv/blog` and `web/content/en/blog`. Use the same file name and `slug` in both languages. Add a `timeline` text to the front matter to show the post on the timeline as well.
+
+Help articles are in `web/content/*/help`, and the statutes are in `web/content/sv/statutes.md`. All other text is in `web/i18n/locales`.
+
+### Images
+
+Covers are generated, so there is nothing to draw. Set `cover` in the post to a [Phosphor](https://phosphoricons.com) icon, a short text or your own picture in `web/public`:
+
+```yaml
+cover: i-ph-cpu-fill
+cover: /24
+cover: /my-picture.svg
+```
+
+A post without `cover` gets the logo. The same picture is used on the site and in the share image, which [Takumi](https://takumi.kane.tw) renders with the title and description. Change the share image in `web/app/components/OgImage/Cover.takumi.vue`, the shape in `web/app/components/CoverArt.vue` and the background in `web/app/utils/cover.ts`. The share images need `NUXT_APP_SECRET` in production, with at least 32 characters.
+
+### Styling
+
+The site uses [Nuxt UI](https://ui.nuxt.com) components. Change shared defaults, such as button sizes, form fields and article text, in `web/app/app.config.ts` instead of on each component. Colours and text sizes (`type-page`, `type-body` and so on) are in `web/app/assets/css/main.css`. Icons come from [Phosphor](https://phosphoricons.com). Write the full name, such as `i-ph-cpu-fill`, and the build finds it.
+
 ## api
 
 ```bash
