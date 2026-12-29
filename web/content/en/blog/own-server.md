@@ -5,6 +5,7 @@ date: "2026-12-03"
 author: Axel Olausson Holtenäs
 locale: en
 slug: own-server
+cover: i-ph-hard-drives-fill
 tags:
   - membership
 ---

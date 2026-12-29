@@ -5,8 +5,9 @@ date: "2026-03-20"
 author: Axel Olausson Holtenäs
 locale: sv
 slug: ipv4-block
+cover: /24
+timeline: Vi får egna IP-adresser från Resilans.
 tags:
-  - news
   - hosting
 ---
 

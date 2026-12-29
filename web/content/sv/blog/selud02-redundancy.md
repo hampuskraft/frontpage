@@ -5,8 +5,9 @@ date: "2025-04-26"
 author: Axel Olausson Holtenäs
 locale: sv
 slug: selud02-redundancy
+cover: i-ph-network-fill
+timeline: Vi inför redundans för våra publika IP-adresser på SELUD02.
 tags:
-  - news
   - hosting
 ---
 

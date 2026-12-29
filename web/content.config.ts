@@ -10,8 +10,10 @@ export default defineContentConfig({
         author: z.string(),
         date: z.string(),
         locale: z.string(),
-        tags: z.array(z.string()).default([]),
+        tags: z.array(z.enum(["hosting", "membership", "mirror"])).max(3).default([]),
+        timeline: z.string().optional(),
         slug: z.string(),
+        cover: z.string().optional(),
         sitemap: defineSitemapSchema({
           z,
           name: "blog",

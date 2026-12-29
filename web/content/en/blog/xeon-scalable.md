@@ -5,8 +5,9 @@ date: "2026-09-20"
 author: Axel Olausson Holtenäs
 locale: en
 slug: xeon-scalable
+cover: i-ph-cpu-fill
+timeline: We start moving members from Xeon E5 to Xeon Scalable.
 tags:
-  - news
   - hosting
 ---
 

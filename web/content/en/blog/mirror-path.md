@@ -5,8 +5,9 @@ date: "2026-08-24"
 author: Axel Olausson Holtenäs
 locale: en
 slug: mirror-path
+cover: i-ph-folder-fill
+timeline: We move the mirrors from /mirror/ to the root.
 tags:
-  - news
   - mirror
 ---
 

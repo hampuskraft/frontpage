@@ -5,8 +5,9 @@ date: "2026-08-24"
 author: Axel Olausson Holtenäs
 locale: sv
 slug: mirror-path
+cover: i-ph-folder-fill
+timeline: Vi flyttar speglarna från /mirror/ till roten.
 tags:
-  - news
   - mirror
 ---
 
