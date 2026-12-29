@@ -146,26 +146,25 @@
   },
   "cta": { "title": "Lär dig IT tillsammans", "description": "Medlemskapet kostar 100 kr i månaden." },
   "goals": {
-    "caption": "Mål",
-    "title": "Främja intresse för IT",
-    "intro": "Föreningen ska göra det lättare att lära sig IT, att göra det tillsammans och att använda fri mjukvara."
+    "title": "Det här gör vi",
+    "intro": "Zyner är till för alla som gillar IT, både nybörjare och erfarna."
   },
   "features": {
     "f1": {
-      "title": "Kompetens",
-      "subtitle": "Medlemmar ska kunna ta del av varandras kunskap."
+      "title": "Lär oss tillsammans",
+      "subtitle": "Fråga på Fluxer eller Discord. Är du ny hjälper vi gärna till."
     },
     "f2": {
-      "title": "Resurser",
-      "subtitle": "Tillgång till en egen virtuell maskin att lära sig på."
+      "title": "Provar själva",
+      "subtitle": "Medlemmar får en egen virtuell maskin att testa och lära sig på."
     },
     "f3": {
-      "title": "Tillsammans",
-      "subtitle": "Medlemmar ska kunna göra saker inom IT tillsammans."
+      "title": "Driver egna servrar",
+      "subtitle": "Vi sköter och övervakar våra servrar och vårt nät själva."
     },
     "f4": {
-      "title": "Fri mjukvara",
-      "subtitle": "Öppen källkod och fri mjukvara ska användas och främjas."
+      "title": "Använder fri mjukvara",
+      "subtitle": "Våra tjänster bygger på den, och vi speglar Linuxdistributioner."
     }
   },
   "vm": {

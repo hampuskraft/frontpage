@@ -146,26 +146,25 @@
   },
   "cta": { "title": "Learn IT together", "description": "Membership is 100 SEK per month." },
   "goals": {
-    "caption": "Goals",
-    "title": "Promote interest in IT",
-    "intro": "The association should make it easier to learn IT, to do it together, and to use free software."
+    "title": "What we do",
+    "intro": "Zyner is for everyone who enjoys IT, whether you are new or experienced."
   },
   "features": {
     "f1": {
-      "title": "Competence",
-      "subtitle": "Members should be able to draw on each other's knowledge."
+      "title": "Learn together",
+      "subtitle": "Ask on Fluxer or Discord. If you are new, we are happy to help."
     },
     "f2": {
-      "title": "Resources",
-      "subtitle": "Access to your own virtual machine to learn on."
+      "title": "Try things out",
+      "subtitle": "Members get their own virtual machine to test and learn on."
     },
     "f3": {
-      "title": "Together",
-      "subtitle": "Members should be able to do things in IT together."
+      "title": "Run our own servers",
+      "subtitle": "We look after and monitor our servers and network ourselves."
     },
     "f4": {
-      "title": "Free software",
-      "subtitle": "Open source and free software should be used and promoted."
+      "title": "Use free software",
+      "subtitle": "Our services are built on it, and we mirror Linux distributions."
     }
   },
   "vm": {
