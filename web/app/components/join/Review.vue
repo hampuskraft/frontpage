@@ -1,25 +1,24 @@
 <template>
-  <div class="mt-6 space-y-6">
-    <UCard
-      v-for="group in groups"
-      :key="group.title"
-      :title="group.title"
-    >
-      <dl class="grid grid-cols-6 gap-x-6 gap-y-3">
+  <div class="mt-8 space-y-10">
+    <section v-for="group in groups" :key="group.title">
+      <h3 class="type-item text-highlighted">
+        {{ group.title }}
+      </h3>
+      <dl class="mt-3 divide-y divide-default border-y border-default">
         <div
           v-for="row in group.rows"
           :key="row.label"
-          :class="spanClass(row.cols)"
+          class="grid gap-x-6 py-3 sm:grid-cols-[13rem_minmax(0,1fr)] lg:grid-cols-3 lg:gap-x-12"
         >
-          <dt class="text-sm text-muted">
+          <dt class="type-body text-muted">
             {{ row.label }}
           </dt>
-          <dd class="mt-0.5 wrap-break-word whitespace-pre-wrap">
+          <dd class="type-body min-w-0 lg:col-span-2 wrap-anywhere whitespace-pre-wrap text-highlighted">
             {{ row.value }}
           </dd>
         </div>
       </dl>
-    </UCard>
+    </section>
   </div>
 </template>
 
@@ -29,16 +28,4 @@ import type { ReviewGroup } from "./types"
 defineProps<{
   groups: ReviewGroup[]
 }>()
-
-function spanClass(cols: number) {
-  if (cols === 6) {
-    return "col-span-6 sm:col-span-3"
-  }
-
-  if (cols === 4) {
-    return "col-span-6 sm:col-span-2"
-  }
-
-  return "col-span-6"
-}
 </script>
