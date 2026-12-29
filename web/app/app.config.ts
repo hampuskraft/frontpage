@@ -55,6 +55,43 @@ export default defineAppConfig({
       upload: "i-ph-upload-simple",
       warning: "i-ph-warning",
     },
+    container: {
+      base: "px-5 sm:px-6 lg:px-8",
+    },
+    button: {
+      slots: {
+        base: "justify-center rounded-md font-semibold",
+      },
+      variants: {
+        size: {
+          lg: {
+            base: "h-11 px-4 text-[0.9375rem]",
+          },
+          xl: {
+            base: "h-12 px-5 text-base",
+            leadingIcon: "size-5",
+            trailingIcon: "size-5",
+          },
+        },
+      },
+      compoundVariants: [
+        {
+          color: "primary" as const,
+          variant: "solid" as const,
+          class: "hover:bg-(--ui-primary-hover) active:bg-(--ui-primary-hover)",
+        },
+        {
+          color: "neutral" as const,
+          variant: "soft" as const,
+          class: "bg-elevated text-highlighted hover:bg-accented active:bg-accented",
+        },
+        {
+          color: "neutral" as const,
+          variant: "subtle" as const,
+          class: "bg-accented text-highlighted ring-0 hover:bg-accented/75 active:bg-accented/75",
+        },
+      ],
+    },
     prose: {
       h2: {
         slots: {
