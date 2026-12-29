@@ -12,7 +12,13 @@ export default defineContentConfig({
         locale: z.string(),
         tags: z.array(z.string()).default([]),
         slug: z.string(),
-        sitemap: defineSitemapSchema({ z }),
+        sitemap: defineSitemapSchema({
+          z,
+          name: "blog",
+          onUrl(url) {
+            url.loc = url.loc.replace(/^\/en\//, "/")
+          },
+        }),
       }),
     }),
     statutes: defineCollection({
