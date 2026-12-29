@@ -53,10 +53,6 @@
     "statutes": {
       "title": "Stadgar"
     },
-    "statutes-edit": {
-      "title": "Föreslå ändring",
-      "description": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md."
-    },
     "vms": { "title": "Virtuella maskiner", "description": "Starta, stoppa och hantera dina virtuella maskiner." },
     "vms-id": { "title": "Virtuell maskin", "description": "Konsol, ISO och ström för den virtuella maskinen." }
   },
@@ -94,11 +90,7 @@
     "download": "Ladda ner PDF",
     "contents": "På denna sida",
     "propose": "Föreslå ändring",
-    "propose_title": "Föreslå ändring",
-    "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md.",
-    "copy": "Kopiera Markdown",
-    "copied": "Kopierad",
-    "reset": "Återställ publicerad text",
+    "propose_title": "Föreslå en ändring",
     "adopted": {
       "ordinary": "Antagna vid årsmötet {date}.",
       "extraordinary": "Antagna vid extra årsmöte {date}."

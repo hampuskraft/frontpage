@@ -113,6 +113,9 @@ export default defineNuxtConfig({
     "/vms/**": { robots: "noindex, follow" },
     "/en/vms/**": { robots: "noindex, follow" },
     "/sv/vms/**": { robots: "noindex, follow" },
+    "/statutes/edit": { redirect: "/statutes#propose" },
+    "/en/statutes/edit": { redirect: "/en/statutes#propose" },
+    "/sv/statutes/edit": { redirect: "/sv/statutes#propose" },
     "/config.json": {
       headers: {
         "cache-control": "no-cache",

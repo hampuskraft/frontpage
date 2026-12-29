@@ -53,10 +53,6 @@
     "statutes": {
       "title": "Statutes"
     },
-    "statutes-edit": {
-      "title": "Suggest a change",
-      "description": "Edit the text, then copy the Markdown into a pull request for web/content/sv/statutes.md."
-    },
     "vms": { "title": "Virtual machines", "description": "Start, stop, and manage your virtual machines." },
     "vms-id": { "title": "Virtual machine", "description": "Console, ISO, and power for the virtual machine." }
   },
@@ -95,10 +91,6 @@
     "contents": "On this page",
     "propose": "Suggest a change",
     "propose_title": "Suggest a change",
-    "propose_help": "Edit the text, then copy the Markdown into a pull request for web/content/sv/statutes.md.",
-    "copy": "Copy Markdown",
-    "copied": "Copied",
-    "reset": "Restore published text",
     "adopted": {
       "ordinary": "Adopted at the annual meeting on {date}.",
       "extraordinary": "Adopted at an extraordinary general meeting on {date}."

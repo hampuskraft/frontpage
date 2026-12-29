@@ -20,7 +20,6 @@
     "@iconify-json/simple-icons": "^1.2.107",
     "@iconify-json/thesvg-color": "^1.2.40",
     "@iconify-json/twemoji": "^1.2.5",
-    "@milkdown/crepe": "^7.26.0",
     "@nuxt/content": "^3.17.1",
     "@nuxt/ui": "^4.13.3",
     "@nuxtjs/i18n": "^10.8.0",
