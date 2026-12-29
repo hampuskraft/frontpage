@@ -58,6 +58,32 @@ export default defineAppConfig({
     container: {
       base: "px-5 sm:px-6 lg:px-8",
     },
+    commandPalette: {
+      slots: {
+        itemLabelPrefix: "max-sm:hidden",
+        input: "field-group",
+        group: "p-2 sm:p-3",
+      },
+      variants: {
+        size: {
+          md: {
+            input: "[&>input]:h-16 [&>input]:ps-13 [&>input]:pe-16 [&>input]:text-base sm:[&>input]:ps-14 *:data-[slot=leading]:ps-5 sm:*:data-[slot=leading]:ps-6 *:data-[slot=trailing]:pe-3 sm:*:data-[slot=trailing]:pe-4",
+            label: "px-3 pt-3 pb-2 text-sm",
+            item: "gap-3 px-3 py-3 text-[0.9375rem] leading-6",
+            empty: "px-6 py-10 text-[0.9375rem]",
+          },
+        },
+      },
+    },
+    contentSearch: {
+      variants: {
+        fullscreen: {
+          false: {
+            modal: "sm:h-[36rem]",
+          },
+        },
+      },
+    },
     button: {
       slots: {
         base: "justify-center rounded-md font-semibold",
