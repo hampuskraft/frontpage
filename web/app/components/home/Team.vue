@@ -58,7 +58,7 @@
 <script setup lang="ts">
 import type { User as Member } from "~/composables/web-config"
 
-const { t, te } = useI18n()
+const { locale, t, te } = useI18n()
 const { config } = await useWebConfig()
 
 const roles = computed(() => config.value.roles)
@@ -94,7 +94,7 @@ function primaryRole(member: Member) {
   }
 
   const key = `team.roles.${role.id}`
-  return te(key) ? t(key) : role.name
+  return locale.value !== "sv" && te(key) ? t(key) : role.name
 }
 
 function roleWeight(member: Member) {
