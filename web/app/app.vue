@@ -1,17 +1,7 @@
 <script setup lang="ts">
-const head = useLocaleHead({ seo: { canonicalQueries: ["tag", "page"] } })
-
-useHead(() => ({
-  htmlAttrs: {
-    lang: head.value.htmlAttrs.lang,
-    dir: head.value.htmlAttrs.dir,
-  },
-  link: head.value.link ?? [],
-  meta: [
-    { name: "googlebot", content: "notranslate" },
-    ...(head.value.meta ?? []),
-  ],
-}))
+useHead({
+  meta: [{ name: "googlebot", content: "notranslate" }],
+})
 </script>
 
 <template>

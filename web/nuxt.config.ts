@@ -180,6 +180,9 @@ export default defineNuxtConfig({
     defaultLocale: "en",
     locales: [...locales],
     strategy: "prefix_and_default",
+    experimental: {
+      strictSeo: { canonicalQueries: ["tag", "page"] },
+    },
   },
   colorMode: {
     classSuffix: "",
