@@ -246,3 +246,28 @@ main :focus-visible:not([tabindex="-1"]) {
     scroll-margin-block-start: 5rem;
   }
 }
+
+@media (forced-colors: active) {
+  span.iconify:not([class*="flag"]),
+  .bankgirot {
+    background-color: CanvasText !important;
+  }
+
+  :is(button, a)[data-slot="base"]:not(:focus-visible),
+  :is(input, textarea):not(:focus-visible) {
+    outline: 1px solid;
+    outline-offset: -1px;
+  }
+
+  :is([role="radio"], [role="checkbox"], [role="menu"], [role="listbox"]) {
+    border: 1px solid;
+  }
+
+  [role="radio"][data-state="checked"] {
+    border-width: 6px;
+  }
+
+  [aria-pressed="true"] {
+    border: 2px solid Highlight;
+  }
+}
