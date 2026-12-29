@@ -208,11 +208,9 @@
     "request_button": "Choose in the application"
   },
   "partners": {
-    "caption": "Our partners",
     "title": "Thank you to our partners",
-    "intro": "We are grateful for every partner listed here.",
-    "show_all": "Show all ({count})",
-    "show_less": "Show fewer"
+    "become": "Become a partner",
+    "contact": "Contact us"
   },
   "team": {
     "title": "The people who run Zyner",

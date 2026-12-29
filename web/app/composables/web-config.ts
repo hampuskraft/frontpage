@@ -4,6 +4,7 @@ export type Partner = {
   icon?: string
   link?: string | null
   popular?: boolean
+  tile?: "dark" | "light"
 }
 
 export type Role = {

@@ -208,11 +208,9 @@
     "request_button": "Välj i ansökan"
   },
   "partners": {
-    "caption": "Våra partners",
     "title": "Tack till våra partners",
-    "intro": "Vi är tacksamma för varje partner som står med här.",
-    "show_all": "Visa alla ({count})",
-    "show_less": "Visa färre"
+    "become": "Bli partner",
+    "contact": "Kontakta oss"
   },
   "team": {
     "title": "Vi som driver Zyner",
