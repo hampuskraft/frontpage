@@ -118,7 +118,6 @@
     "founded": "The association was founded in 2025.",
     "timeline": "See the timeline",
     "btn_community": "Join the community",
-    "bridge": "Bridged",
     "community": {
       "discord": "Discord",
       "fluxer": "Fluxer",
@@ -143,7 +142,7 @@
     "vm": "Your own virtual machine",
     "all": "See all services"
   },
-  "cta": { "title": "Learn IT together", "description": "Membership is 100 SEK per month." },
+  "cta": { "title": "Would you like to join?", "description": "Both individuals and non-profit associations can become members. The community on Fluxer and Discord is free." },
   "goals": {
     "title": "What we do",
     "intro": "Zyner is for everyone who enjoys IT, whether you are new or experienced."

@@ -118,7 +118,6 @@
     "founded": "Föreningen grundades 2025.",
     "timeline": "Se tidslinjen",
     "btn_community": "Gå med i gemenskapen",
-    "bridge": "Bryggad",
     "community": {
       "discord": "Discord",
       "fluxer": "Fluxer",
@@ -143,7 +142,7 @@
     "vm": "En egen virtuell maskin",
     "all": "Se alla tjänster"
   },
-  "cta": { "title": "Lär dig IT tillsammans", "description": "Medlemskapet kostar 100 kr i månaden." },
+  "cta": { "title": "Vill du vara med?", "description": "Både privatpersoner och ideella föreningar kan bli medlemmar. Gemenskapen på Fluxer och Discord är gratis." },
   "goals": {
     "title": "Det här gör vi",
     "intro": "Zyner är till för alla som gillar IT, både nybörjare och erfarna."
