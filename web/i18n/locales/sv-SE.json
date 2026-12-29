@@ -100,14 +100,21 @@
     "copied": "Kopierad",
     "reset": "Återställ publicerad text",
     "adopted": {
-      "ordinary": "Antagna vid ordinarie årsmötet {date}.",
-      "extraordinary": "Antagna vid extrainsatt årsmötet {date}."
+      "ordinary": "Antagna vid årsmötet {date}.",
+      "extraordinary": "Antagna vid extra årsmöte {date}."
     },
     "filename": {
       "base": "zyner-stadgar-{date}.pdf",
       "ordinary": "zyner-stadgar-{date}-ordinarie-årsmöte.pdf",
       "extraordinary": "zyner-stadgar-{date}-extra-årsmöte.pdf"
-    }
+    },
+    "propose_text": "Skicka en motion till styrelsen i god tid före årsmötet, helst innan kallelsen skickas ut. Du får lägga förslag om du har betalat dina avgifter och varit medlem i minst tre månader före mötet (§ 13). Hur stadgarna ändras står i § 7.",
+    "propose_github": "Du kan också visa ändringen på GitHub. Det ersätter inte motionen.",
+    "propose_email": "Mejla styrelsen",
+    "propose_subject": "Motion till årsmötet",
+    "propose_edit": "Redigera på GitHub",
+    "search": "Sök i stadgarna",
+    "language": ""
   },
   "hero": {
     "title": "En förening för IT-entusiaster",

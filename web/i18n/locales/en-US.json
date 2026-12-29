@@ -100,14 +100,21 @@
     "copied": "Copied",
     "reset": "Restore published text",
     "adopted": {
-      "ordinary": "Adopted at the ordinary annual meeting on {date}.",
-      "extraordinary": "Adopted at the extraordinary annual meeting on {date}."
+      "ordinary": "Adopted at the annual meeting on {date}.",
+      "extraordinary": "Adopted at an extraordinary general meeting on {date}."
     },
     "filename": {
       "base": "zyner-statutes-{date}.pdf",
       "ordinary": "zyner-statutes-{date}-ordinary-annual-meeting.pdf",
       "extraordinary": "zyner-statutes-{date}-extraordinary-general-meeting.pdf"
-    }
+    },
+    "propose_text": "Send a motion to the board in good time before the annual meeting, preferably before the notice is sent. You may make proposals if you have paid your fees and been a member for at least three months before the meeting (§ 13). § 7 sets out how the statutes are changed.",
+    "propose_github": "You can also show the change on GitHub. This does not replace the motion.",
+    "propose_email": "Email the board",
+    "propose_subject": "Motion for the annual meeting",
+    "propose_edit": "Edit on GitHub",
+    "search": "Search the statutes",
+    "language": "The text is in Swedish."
   },
   "hero": {
     "title": "An association for IT enthusiasts",
