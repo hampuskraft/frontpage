@@ -64,7 +64,7 @@
     "back": "Alla inlägg",
     "latest": "Senaste inläggen",
     "empty": "Inga inlägg ännu.",
-    "missing": "Det inlägget finns inte.",
+    "missing": "Inlägget finns inte.",
     "tags_all": "Alla",
     "tags": {
       "hosting": "Infrastruktur",
@@ -78,9 +78,11 @@
     "share_x": "Dela på X",
     "share_facebook": "Dela på Facebook",
     "share_linkedin": "Dela på LinkedIn",
+    "more": "Fler inlägg",
     "topics": "Ämnen",
     "rss": "RSS-flöde",
     "reading_time": "{minutes} min lästid",
+    "read_more": "Läs fler inlägg i bloggen",
     "pages": "Sidor i bloggen",
     "page": "Sida {page} av {pages}",
     "page_title": "{title}, sida {page}",
@@ -90,6 +92,7 @@
   "statutes": {
     "title": "Stadgar",
     "download": "Ladda ner PDF",
+    "contents": "På denna sida",
     "propose": "Föreslå ändring",
     "propose_title": "Föreslå ändring",
     "propose_help": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md.",
