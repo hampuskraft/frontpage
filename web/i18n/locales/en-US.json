@@ -17,7 +17,11 @@
     "help": "Help"
   },
   "footer": {
-    "org": "Org. no. {number}"
+    "org": "Org. no. {number}",
+    "seat": "Based in Lund",
+    "pages": "The association",
+    "contact": "Contact",
+    "about": "A non-profit association for IT enthusiasts."
   },
   "vms": {
     "intro": "Start and stop your machines, or open the console.",

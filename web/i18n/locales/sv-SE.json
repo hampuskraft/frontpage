@@ -17,7 +17,11 @@
     "help": "Hjälp"
   },
   "footer": {
-    "org": "Org.nr {number}"
+    "org": "Org.nr {number}",
+    "seat": "Säte i Lund",
+    "pages": "Föreningen",
+    "contact": "Kontakt",
+    "about": "En ideell förening för IT-entusiaster."
   },
   "vms": {
     "intro": "Starta och stoppa dina maskiner eller öppna konsolen.",
