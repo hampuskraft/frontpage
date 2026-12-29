@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app"
-import { en, sv } from "@nuxt/ui/locale"
 
 const props = defineProps<{
   error: NuxtError
@@ -8,8 +7,7 @@ const props = defineProps<{
 
 const route = useRoute()
 const localePath = useLocalePath()
-const { locale, localeProperties } = useI18n()
-const uiLocale = computed(() => locale.value === "en" ? en : sv)
+const { localeProperties } = useI18n()
 
 const missing = computed(() => props.error.statusCode === 404)
 const missingPost = computed(() => missing.value && String(route.name ?? "").startsWith("blog-slug"))
@@ -39,7 +37,7 @@ const links = computed(() => [
 </script>
 
 <template>
-  <UApp :locale="uiLocale" :scroll-body="false">
+  <UApp :scroll-body="false">
     <NuxtLayout>
       <AppPageHeader :description="description" :title="title">
         <UButton external size="xl" :label="$t('error_page.home')" :to="localePath('/')" />

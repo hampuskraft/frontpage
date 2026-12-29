@@ -24,21 +24,13 @@
 <script setup lang="ts">
 const perPage = 12
 
-const { locale } = useI18n()
 const route = useRoute()
 const list = useTemplateRef("list")
 
 const tag = computed(() => String(route.query.tag ?? ""))
 const page = computed(() => Number(route.query.page ?? 1))
 
-const { data: posts } = await useAsyncData(
-  () => `blog-${locale.value}`,
-  () => queryCollection("blog")
-    .where("locale", "=", locale.value)
-    .select("title", "description", "date", "slug", "tags", "author", "cover")
-    .order("date", "DESC")
-    .all(),
-)
+const { data: posts } = await useBlogPosts()
 
 const matches = computed(() => {
   const all = posts.value ?? []

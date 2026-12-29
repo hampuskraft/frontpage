@@ -3,14 +3,18 @@
     <UContainer>
       <article class="mx-auto max-w-[42rem] pt-10 pb-12 lg:pt-16 lg:pb-16">
         <header class="flex flex-col items-center text-center">
-          <h1 class="type-page text-balance text-highlighted">
-            {{ keepHyphens(post.title) }}
-          </h1>
-          <p class="type-lead mt-4 text-balance text-toned">
-            {{ keepHyphens(post.description) }}
-          </p>
+          <div :lang="foreignLanguage(post.locale)">
+            <h1 class="type-page text-balance text-highlighted">
+              {{ keepHyphens(post.title) }}
+            </h1>
+            <p class="type-lead mt-4 text-balance text-toned">
+              {{ keepHyphens(post.description) }}
+            </p>
+          </div>
           <BlogByline class="mt-6 text-start" :author="post.author" :date="post.date" :minutes="minutes" />
         </header>
+
+        <AppLanguageNotice class="mt-8" :language="post.locale" />
 
         <BlogCover class="mt-8 lg:mt-10" :subject="post.cover" />
 
@@ -25,7 +29,7 @@
           </ol>
         </nav>
 
-        <div class="article-text mt-8 lg:mt-10" :lang="language">
+        <div class="article-text mt-8 lg:mt-10" :lang="foreignLanguage(post.locale)">
           <ContentRenderer :value="post" />
         </div>
 
@@ -53,8 +57,10 @@
 </template>
 
 <script setup lang="ts">
-const { locale, localeProperties } = useI18n()
+const { locale, defaultLocale } = useI18n()
 const localePath = useLocalePath()
+const { languageTag, foreignLanguage } = useLanguages()
+const setAvailableLanguages = useAvailableLanguages()
 const route = useRoute()
 const { config } = await useWebConfig()
 
@@ -63,21 +69,22 @@ const slug = computed(() => {
   return typeof value === "string" ? value : ""
 })
 
-const { data: post } = await useAsyncData(
+const { data } = await useAsyncData(
   () => `blog-post-${locale.value}-${slug.value}`,
-  () => queryCollection("blog")
-    .where("locale", "=", locale.value)
-    .where("slug", "=", slug.value)
-    .first()
-    .then((found) => {
-      const body = found?.body as { value?: unknown[] } | undefined
-      if (body?.value) {
-        body.value = body.value.map(joinHyphens)
-      }
+  async () => {
+    const found = pickTranslation(
+      await queryCollection("blog").where("slug", "=", slug.value).all(),
+      [locale.value, defaultLocale],
+    )
+    const body = found?.item.body as { value?: unknown[] } | undefined
+    if (body?.value) {
+      body.value = body.value.map(joinHyphens)
+    }
 
-      return found
-    }),
+    return found
+  },
 )
+const post = computed(() => data.value?.item)
 
 if (!post.value) {
   throw createError({
@@ -87,15 +94,9 @@ if (!post.value) {
   })
 }
 
-const { data: latest } = await useAsyncData(
-  () => `blog-latest-${locale.value}`,
-  () => queryCollection("blog")
-    .where("locale", "=", locale.value)
-    .select("title", "description", "slug", "date", "author", "cover")
-    .order("date", "DESC")
-    .limit(4)
-    .all(),
-)
+setAvailableLanguages(post.value.locale, data.value?.languages ?? [])
+
+const { data: latest } = await useBlogPosts()
 
 const related = computed(() => (latest.value ?? []).filter(item => item.slug !== slug.value).slice(0, 3))
 
@@ -118,7 +119,7 @@ const toc = computed(() => post.value?.body?.toc?.links ?? [])
 
 const title = computed(() => post.value?.title ?? "")
 const description = computed(() => post.value?.description ?? "")
-const language = computed(() => localeProperties.value.language)
+const language = computed(() => languageTag(post.value?.locale ?? locale.value))
 
 const cover = usePageSeo({ title, description, cover: () => post.value?.cover })
 

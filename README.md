@@ -18,6 +18,16 @@ Blog posts are Markdown files in `web/content/sv/blog` and `web/content/en/blog`
 
 Help articles are in `web/content/*/help`, and the statutes are in `web/content/sv/statutes.md`. All other text is in `web/i18n/locales`.
 
+### Languages
+
+The languages are listed at the top of `web/nuxt.config.ts`. To add one:
+
+1. Add a line to the list. `code` is used in addresses (`/de/blog`) and `language` is the full tag for dates and search engines (`de-DE`).
+2. Add the file to `web/i18n/locales`. Texts that are missing are shown in English.
+3. Add posts and help articles in `web/content/de` with `locale: de`. Use the same `slug` as in the other languages.
+
+A post or help article that is not translated is shown in English, or in another language if there is no English version, with a note about it. The statutes are only in Swedish.
+
 ### Images
 
 Covers are generated, so there is nothing to draw. Set `cover` in the post to a [Phosphor](https://phosphoricons.com) icon, a short text or your own picture in `web/public`:

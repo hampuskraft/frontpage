@@ -80,7 +80,7 @@
           </p>
           <div class="mt-2 grid grid-cols-2 gap-2">
             <UButton
-              v-for="item in uiLocales"
+              v-for="item in locales"
               :key="item.code"
               :aria-pressed="locale === item.code"
               class="h-11"
@@ -114,13 +114,10 @@
 </template>
 
 <script setup lang="ts">
-import { en, sv } from "@nuxt/ui/locale"
-
 const route = useRoute()
-const { locale, setLocaleCookie } = useI18n()
+const { locale, locales, defaultLocale, setLocaleCookie } = useI18n()
 const localePath = useLocalePath()
 const colorMode = useColorMode()
-const uiLocales = [en, sv]
 
 const themes = [
   { label: "nav.theme_system", icon: "i-ph-monitor", value: "system" },
@@ -131,8 +128,9 @@ const themes = [
 function changeLocale(code: string) {
   if (!route.name) {
     setLocaleCookie(code as typeof locale.value)
-    const rest = route.fullPath.replace(/^\/(en|sv)(?=[/?#]|$)/, "").replace(/^\/+/, "")
-    void navigateTo(`${code === "sv" ? "/sv" : ""}/${rest}`, { external: true })
+    const prefix = new RegExp(`^/(${locales.value.map(item => item.code).join("|")})(?=[/?#]|$)`)
+    const rest = route.fullPath.replace(prefix, "").replace(/^\/+/, "")
+    void navigateTo(`${code === defaultLocale ? "" : `/${code}`}/${rest}`, { external: true })
     return
   }
 
@@ -146,9 +144,9 @@ function changeLocale(code: string) {
 
 const settingsItems = computed(() => [
   { type: "label" as const, label: $t("nav.language") },
-  ...uiLocales.map(item => ({
+  ...locales.value.map(item => ({
     label: item.name,
-    icon: flagIcon(item.code),
+    icon: `i-twemoji:flag-${item.flag}`,
     type: "checkbox" as const,
     checked: locale.value === item.code,
     onSelect: (event: Event) => event.preventDefault(),

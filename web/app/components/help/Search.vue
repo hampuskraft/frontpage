@@ -28,11 +28,12 @@ import { useHelpArticles } from "./articles"
 
 const { locale } = useI18n()
 
+const topics = await useHelpArticles()
 const { data: sections } = await useAsyncData(
   () => `help-search-${locale.value}`,
-  () => queryCollectionSearchSections("help").where("locale", "=", locale.value),
+  () => queryCollectionSearchSections("help")
+    .where("path", "IN", topics.value.flatMap(topic => topic.articles.map(article => article.path))),
 )
-const topics = await useHelpArticles()
 
 const groups = computed(() => topics.value.map(topic => ({
   id: topic.id,

@@ -1,16 +1,18 @@
 export const helpTopics = ["membership", "payment", "resources", "association"] as const
 
 export async function useHelpArticles() {
-  const { locale, t } = useI18n()
+  const { locale, t, defaultLocale } = useI18n()
   const localePath = useLocalePath()
 
   const { data } = await useAsyncData(
     () => `help-articles-${locale.value}`,
-    () => queryCollection("help")
-      .where("locale", "=", locale.value)
-      .order("order", "ASC")
-      .select("title", "description", "slug", "category", "path")
-      .all(),
+    async () => pickTranslations(
+      await queryCollection("help")
+        .order("order", "ASC")
+        .select("title", "description", "slug", "locale", "category", "path")
+        .all(),
+      [locale.value, defaultLocale],
+    ),
   )
 
   return computed(() => helpTopics.map(topic => ({

@@ -28,7 +28,8 @@
       </template>
 
       <div class="max-w-[42rem]">
-        <article class="article-text">
+        <AppLanguageNotice class="mb-8" :language="article.locale" />
+        <article class="article-text" :lang="foreignLanguage(article.locale)">
           <ContentRenderer :value="article" />
         </article>
 
@@ -54,23 +55,28 @@
 <script setup lang="ts">
 import { useHelpArticles } from "~/components/help/articles"
 
-const { locale } = useI18n()
+const { locale, defaultLocale } = useI18n()
 const localePath = useLocalePath()
+const { foreignLanguage } = useLanguages()
+const setAvailableLanguages = useAvailableLanguages()
 const route = useRoute()
 
 const slug = String(route.params.slug)
 
-const { data: article } = await useAsyncData(
+const { data } = await useAsyncData(
   () => `help-${locale.value}-${slug}`,
-  () => queryCollection("help")
-    .where("locale", "=", locale.value)
-    .where("slug", "=", slug)
-    .first(),
+  async () => pickTranslation(
+    await queryCollection("help").where("slug", "=", slug).all(),
+    [locale.value, defaultLocale],
+  ),
 )
+const article = computed(() => data.value?.item)
 
 if (!article.value) {
   throw createError({ statusCode: 404, statusMessage: "Not Found", fatal: true })
 }
+
+setAvailableLanguages(article.value.locale, data.value?.languages ?? [])
 
 const topics = await useHelpArticles()
 const related = computed(() => topics.value

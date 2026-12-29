@@ -1,16 +1,7 @@
 import type { H3Event } from "h3"
 import { queryCollection } from "@nuxt/content/server"
-import en from "../../i18n/locales/en-US.json"
-import sv from "../../i18n/locales/sv-SE.json"
-
-type Locale = "en" | "sv"
 
 type Node = string | [tag: string | null, props?: Record<string, unknown>, ...children: Node[]]
-
-const feeds = {
-  en: { messages: en, language: "en-GB", path: "/blog" },
-  sv: { messages: sv, language: "sv-SE", path: "/sv/blog" },
-} as const
 
 const keptTags = new Set([
   "a", "blockquote", "br", "code", "del", "em", "h2", "h3", "h4", "hr", "img", "li", "ol", "p", "pre",
@@ -68,12 +59,18 @@ function element(name: string, value: string) {
   return `<${name}>${escapeXml(value)}</${name}>`
 }
 
-export async function sendBlogFeed(event: H3Event, locale: Locale) {
-  const { messages, language, path } = feeds[locale]
+export async function sendBlogFeed(event: H3Event) {
+  const { locales, defaultLocale } = useRuntimeConfig(event).public.i18n
+  const locale = getRouterParam(event, "locale") ?? defaultLocale
+  const language = locales.find(item => typeof item === "object" && item.code === locale)
+  if (typeof language !== "object") {
+    throw createError({ statusCode: 404 })
+  }
+
+  const t = await useTranslation(event)
   const site = getSiteConfig(event).url
-  const blogUrl = new URL(path, site).href
-  const title = `${messages.pages.blog.title} - Zyner`
-  const labels: Record<string, string> = messages.blog.tags
+  const blogUrl = new URL(locale === defaultLocale ? "/blog" : `/${locale}/blog`, site).href
+  const title = `${t("pages.blog.title")} - Zyner`
 
   const posts = await queryCollection(event, "blog")
     .where("locale", "=", locale)
@@ -91,7 +88,7 @@ export async function sendBlogFeed(event: H3Event, locale: Locale) {
       `      <guid isPermaLink="true">${escapeXml(url)}</guid>`,
       `      ${element("pubDate", rfc822(post.date))}`,
       `      ${element("dc:creator", post.author)}`,
-      ...(post.tags ?? []).map(tag => `      ${element("category", labels[tag] ?? tag)}`),
+      ...(post.tags ?? []).map(tag => `      ${element("category", t(`blog.tags.${tag}`))}`),
       `      ${element("description", post.description)}`,
       `      ${element("content:encoded", nodes.map(node => toHtml(node, url)).join("\n"))}`,
       "    </item>",
@@ -108,8 +105,8 @@ export async function sendBlogFeed(event: H3Event, locale: Locale) {
     "  <channel>",
     `    ${element("title", title)}`,
     `    ${element("link", blogUrl)}`,
-    `    ${element("description", messages.pages.blog.description)}`,
-    `    ${element("language", language)}`,
+    `    ${element("description", t("pages.blog.description"))}`,
+    `    ${element("language", language.language ?? locale)}`,
     ...(newest ? [`    ${element("lastBuildDate", rfc822(newest.date))}`] : []),
     `    <atom:link href="${escapeXml(`${blogUrl}/rss.xml`)}" rel="self" type="application/rss+xml"/>`,
     ...items,

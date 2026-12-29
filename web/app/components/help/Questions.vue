@@ -6,7 +6,7 @@
         raw
         :to="article.to"
       >
-        <span class="type-body text-pretty text-highlighted">{{ keepHyphens(article.title) }}</span>
+        <span class="type-body text-pretty text-highlighted" :lang="foreignLanguage(article.locale)">{{ keepHyphens(article.title) }}</span>
         <UIcon class="size-4 shrink-0 text-muted transition-colors duration-200 ease-out group-hover:text-highlighted" name="i-ph-caret-right" />
       </ULink>
     </li>
@@ -14,5 +14,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ articles: { title: string, to: string }[] }>()
+defineProps<{ articles: { title: string, locale: string, to: string }[] }>()
+
+const { foreignLanguage } = useLanguages()
 </script>
