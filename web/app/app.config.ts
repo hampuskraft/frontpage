@@ -92,6 +92,38 @@ export default defineAppConfig({
         },
       ],
     },
+    formField: {
+      slots: {
+        label: "type-small font-semibold",
+        help: "type-small mt-1.5 text-pretty",
+        error: "type-small mt-1.5 text-pretty",
+      },
+      defaultVariants: {
+        size: "xl" as const,
+      },
+    },
+    input: {
+      variants: {
+        size: {
+          xl: {
+            base: "h-11",
+          },
+        },
+      },
+    },
+    select: {
+      slots: {
+        item: "items-center",
+      },
+      variants: {
+        size: {
+          xl: {
+            base: "h-11",
+            trailingIcon: "size-5",
+          },
+        },
+      },
+    },
     prose: {
       h2: {
         slots: {
