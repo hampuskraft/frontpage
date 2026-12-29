@@ -61,7 +61,6 @@
     }
   },
   "blog": {
-    "back": "All posts",
     "latest": "Latest posts",
     "empty": "No posts yet.",
     "missing": "That post does not exist.",

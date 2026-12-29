@@ -61,7 +61,6 @@
     }
   },
   "blog": {
-    "back": "Alla inlägg",
     "latest": "Senaste inläggen",
     "empty": "Inga inlägg ännu.",
     "missing": "Inlägget finns inte.",
