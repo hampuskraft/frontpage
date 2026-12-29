@@ -154,7 +154,7 @@ export default defineNuxtConfig({
     baseUrl: "https://zyner.org",
     defaultLocale: "en",
     locales: [
-      { code: "en", language: "en-US", file: "en-US.json" },
+      { code: "en", language: "en-GB", file: "en-US.json" },
       { code: "sv", language: "sv-SE", file: "sv-SE.json" },
     ],
     strategy: "prefix_and_default",
