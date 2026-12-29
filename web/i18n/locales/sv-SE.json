@@ -195,21 +195,20 @@
     "more_examples": "Fler exempel finns på"
   },
   "services": {
-    "caption": "Tjänster",
-    "title": "Tjänster för medlemmar",
-    "intro": "Utöver den egna virtuella maskinen ingår de här tjänsterna i medlemskapet.",
+    "title": "Tjänster vi driver själva",
+    "intro": "De bygger på fri mjukvara och ingår i medlemskapet.",
     "our_service": "Vår tjänst",
-    "btn_request": "Begär ett konto",
-    "open": "Öppna {host}",
     "idp": "Du behöver vara medlem för att begära tjänster.",
     "zipline_title": "Fildelning",
-    "zipline_summary": "Ladda upp en fil och skicka en länk.",
+    "zipline_summary": "Ladda upp en fil och dela länken.",
     "forgejo_title": "Kodlagring",
     "forgejo_summary": "Spara kod och dela den med andra.",
     "mailcow_title": "E-post",
-    "mailcow_summary": "Skicka och ta emot e-post.",
-    "vaultwarden_title": "Lösenord",
-    "vaultwarden_summary": "Spara dina lösenord på ett ställe."
+    "mailcow_summary": "E-post på vår egen server.",
+    "vaultwarden_title": "Lösenordshanterare",
+    "vaultwarden_summary": "Samla dina lösenord i ett valv.",
+    "request": "Vill du använda tjänsterna?",
+    "request_button": "Välj i ansökan"
   },
   "partners": {
     "caption": "Våra partners",

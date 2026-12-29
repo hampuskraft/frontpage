@@ -195,21 +195,20 @@
     "more_examples": "More examples are on"
   },
   "services": {
-    "caption": "Services",
-    "title": "Services for members",
-    "intro": "Besides your own virtual machine, these services are included in the membership.",
+    "title": "Services we run ourselves",
+    "intro": "They are built on free software and included in the membership.",
     "our_service": "Our service",
-    "btn_request": "Request an account",
-    "open": "Open {host}",
     "idp": "You need to be a member to request services.",
     "zipline_title": "File sharing",
-    "zipline_summary": "Upload a file and send a link.",
+    "zipline_summary": "Upload a file and share the link.",
     "forgejo_title": "Code hosting",
     "forgejo_summary": "Keep code and share it with others.",
     "mailcow_title": "Email",
-    "mailcow_summary": "Send and receive email.",
-    "vaultwarden_title": "Passwords",
-    "vaultwarden_summary": "Keep your passwords in one place."
+    "mailcow_summary": "Email on our own server.",
+    "vaultwarden_title": "Password manager",
+    "vaultwarden_summary": "Keep your passwords in one vault.",
+    "request": "Would you like to use them?",
+    "request_button": "Choose in the application"
   },
   "partners": {
     "caption": "Our partners",
