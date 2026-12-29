@@ -194,10 +194,5 @@ export default defineAppConfig({
         },
       },
     },
-    pageSection: {
-      slots: {
-        container: "py-8 sm:py-12 lg:py-16",
-      },
-    },
   },
 })
