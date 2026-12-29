@@ -1,8 +1,12 @@
 export default defineAppConfig({
   ui: {
     colors: {
-      primary: "blue",
+      primary: "zyner",
       neutral: "slate",
+      info: "zyner",
+      success: "green",
+      warning: "amber",
+      error: "red",
     },
     pageSection: {
       slots: {

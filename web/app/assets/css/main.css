@@ -35,6 +35,63 @@
 
 @theme static {
   --font-sans: "Schibsted Grotesk", "Schibsted Fallback", "Schibsted Fallback Android", sans-serif;
+
+  --color-zyner-50:  oklch(0.973 0.013 248);
+  --color-zyner-100: oklch(0.943 0.028 248);
+  --color-zyner-200: oklch(0.888 0.055 248);
+  --color-zyner-300: oklch(0.812 0.094 248);
+  --color-zyner-400: oklch(0.735 0.128 248);
+  --color-zyner-500: oklch(0.655 0.160 249);
+  --color-zyner-600: oklch(0.495 0.137 251);
+  --color-zyner-700: oklch(0.435 0.120 252);
+  --color-zyner-800: oklch(0.375 0.092 253);
+  --color-zyner-900: oklch(0.315 0.070 254);
+  --color-zyner-950: oklch(0.235 0.050 255);
+}
+
+:root {
+  --ui-primary: var(--ui-color-primary-600);
+  --ui-primary-hover: var(--ui-color-primary-700);
+  --ui-success: var(--ui-color-success-700);
+  --ui-warning: var(--ui-color-warning-800);
+  --ui-error: var(--ui-color-error-700);
+  --ui-info: var(--ui-color-info-600);
+
+  --ui-bg: #fff;
+  --ui-bg-muted: var(--ui-color-neutral-50);
+  --ui-bg-elevated: var(--ui-color-neutral-100);
+  --ui-bg-accented: var(--ui-color-neutral-200);
+  --ui-text-dimmed: var(--ui-color-neutral-500);
+  --ui-text-muted: var(--ui-color-neutral-600);
+  --ui-text-toned: var(--ui-color-neutral-700);
+  --ui-text: var(--ui-color-neutral-800);
+  --ui-text-highlighted: var(--ui-color-neutral-950);
+  --ui-text-inverted: #fff;
+  --ui-border: var(--ui-color-neutral-200);
+  --ui-border-muted: var(--ui-color-neutral-200);
+  --ui-border-accented: var(--ui-color-neutral-500);
+}
+.dark {
+  --ui-primary: var(--ui-color-primary-400);
+  --ui-primary-hover: var(--ui-color-primary-300);
+  --ui-success: var(--ui-color-success-400);
+  --ui-warning: var(--ui-color-warning-400);
+  --ui-error: var(--ui-color-error-400);
+  --ui-info: var(--ui-color-info-400);
+
+  --ui-bg: var(--ui-color-neutral-900);
+  --ui-bg-muted: #16213a;
+  --ui-bg-elevated: #202d46;
+  --ui-bg-accented: #2e3d59;
+  --ui-text-dimmed: #92a2ba;
+  --ui-text-muted: #a9b7ca;
+  --ui-text-toned: var(--ui-color-neutral-300);
+  --ui-text: var(--ui-color-neutral-200);
+  --ui-text-highlighted: var(--ui-color-neutral-50);
+  --ui-text-inverted: var(--ui-color-neutral-950);
+  --ui-border: #293853;
+  --ui-border-muted: #293853;
+  --ui-border-accented: #6b7c97;
 }
 
 html {
