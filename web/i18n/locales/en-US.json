@@ -113,13 +113,8 @@
     "language": "The text is in Swedish."
   },
   "hero": {
-    "title": "An association for IT enthusiasts",
-    "subtitle": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine.",
-    "points": {
-      "community": "A free community for individuals and other non-profit associations",
-      "infra": "Our own infrastructure, operated and monitored by us",
-      "oss": "Open source and free software"
-    },
+    "title": "An association for IT enthusiasts",
+    "subtitle": "We are a non-profit association where members learn IT together, on the association's own servers and with free software.",
     "btn_join": "Become a member",
     "founded": "The association was founded in 2025.",
     "timeline": "See the timeline",
@@ -130,8 +125,7 @@
       "fluxer": "Fluxer",
       "title": "Choose a platform",
       "text": "Fluxer and Discord are connected, so you can choose the one you prefer."
-    },
-    "image_alt": "Servers operated by Zyner"
+    }
   },
   "membership": {
     "price": "100 SEK",

@@ -114,12 +114,7 @@
   },
   "hero": {
     "title": "En förening för IT-entusiaster",
-    "subtitle": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin.",
-    "points": {
-      "community": "Gratis gemenskap för privatpersoner och andra ideella föreningar",
-      "infra": "Egen infrastruktur som vi driver och övervakar",
-      "oss": "Öppen källkod och fri mjukvara"
-    },
+    "subtitle": "Vi är en ideell förening där medlemmar lär sig IT tillsammans, på föreningens egna servrar och med fri mjukvara.",
     "btn_join": "Bli medlem",
     "founded": "Föreningen grundades 2025.",
     "timeline": "Se tidslinjen",
@@ -130,8 +125,7 @@
       "fluxer": "Fluxer",
       "title": "Välj plattform",
       "text": "Fluxer och Discord är sammankopplade, så du kan välja den du föredrar."
-    },
-    "image_alt": "Servrar som Zyner driver"
+    }
   },
   "membership": {
     "price": "100 kr",
