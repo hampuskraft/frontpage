@@ -23,6 +23,23 @@ export default defineContentConfig({
         }),
       }),
     }),
+    help: defineCollection({
+      type: "page",
+      source: "*/help/*.md",
+      schema: z.object({
+        locale: z.string(),
+        slug: z.string(),
+        category: z.enum(["membership", "payment", "resources", "association"]),
+        order: z.number(),
+        sitemap: defineSitemapSchema({
+          z,
+          name: "help",
+          onUrl(url) {
+            url.loc = url.loc.replace(/^\/en\//, "/")
+          },
+        }),
+      }),
+    }),
     statutes: defineCollection({
       type: "page",
       source: {
