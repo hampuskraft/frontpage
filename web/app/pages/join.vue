@@ -376,8 +376,7 @@ const review = computed(() => {
 
 onMounted(async () => {
   await import("altcha")
-  await import("altcha/i18n/en")
-  await import("altcha/i18n/sv")
+  await import("altcha/i18n/all")
 })
 
 watch(() => values.vm, (on) => {

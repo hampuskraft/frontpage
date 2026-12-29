@@ -1,5 +1,10 @@
 import { fileURLToPath } from "node:url"
 
+const locales = [
+  { code: "en", language: "en-GB", name: "English", flag: "united-kingdom", file: "en-US.json" },
+  { code: "sv", language: "sv-SE", name: "Svenska", flag: "sweden", file: "sv-SE.json" },
+] as const
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ["@nuxt/devtools", "@nuxt/ui", "@nuxtjs/i18n", "@nuxtjs/seo", "@nuxt/content"],
@@ -110,12 +115,10 @@ export default defineNuxtConfig({
         "Referrer-Policy": "strict-origin-when-cross-origin",
       },
     },
-    "/vms/**": { robots: "noindex, follow" },
-    "/en/vms/**": { robots: "noindex, follow" },
-    "/sv/vms/**": { robots: "noindex, follow" },
-    "/statutes/edit": { redirect: "/statutes#propose" },
-    "/en/statutes/edit": { redirect: "/en/statutes#propose" },
-    "/sv/statutes/edit": { redirect: "/sv/statutes#propose" },
+    ...Object.fromEntries(["", ...locales.map(({ code }) => `/${code}`)].flatMap(prefix => [
+      [`${prefix}/vms/**`, { robots: "noindex, follow" }],
+      [`${prefix}/statutes/edit`, { redirect: `${prefix}/statutes#propose` }],
+    ])),
     "/config.json": {
       headers: {
         "cache-control": "no-cache",
@@ -175,10 +178,7 @@ export default defineNuxtConfig({
   i18n: {
     baseUrl: "https://zyner.org",
     defaultLocale: "en",
-    locales: [
-      { code: "en", language: "en-GB", file: "en-US.json" },
-      { code: "sv", language: "sv-SE", file: "sv-SE.json" },
-    ],
+    locales: [...locales],
     strategy: "prefix_and_default",
   },
   colorMode: {
@@ -199,12 +199,14 @@ export default defineNuxtConfig({
         globInclude: ["app/**/*.{ts,vue}", "content/**/*.md"],
       },
       icons: [
-        "twemoji:flag-denmark",
-        "twemoji:flag-finland",
-        "twemoji:flag-norway",
-        "twemoji:flag-sweden",
-        "twemoji:flag-united-kingdom",
-        "twemoji:flag-united-states",
+        ...new Set([
+          ...locales.map(({ flag }) => flag),
+          "denmark",
+          "finland",
+          "norway",
+          "sweden",
+          "united-states",
+        ].map(flag => `twemoji:flag-${flag}`)),
       ],
     },
   },

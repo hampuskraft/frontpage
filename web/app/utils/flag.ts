@@ -1,6 +1,4 @@
 const flags: Record<string, string> = {
-  en: "united-kingdom",
-  sv: "sweden",
   se: "sweden",
   no: "norway",
   fi: "finland",

@@ -113,7 +113,7 @@
 <script setup lang="ts">
 import { downloadStatutesPdf } from "~/utils/statutes-pdf"
 
-const { locale } = useI18n()
+const { locale, localeProperties } = useI18n()
 const localePath = useLocalePath()
 const downloading = ref(false)
 const contentsOpen = ref(false)
@@ -138,9 +138,9 @@ const adoption = computed(() => {
     return ""
   }
 
-  const date = locale.value === "en"
-    ? new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(adopted))
-    : adopted
+  const date = locale.value === "sv"
+    ? adopted
+    : new Intl.DateTimeFormat(localeProperties.value.language, { dateStyle: "long", timeZone: "UTC" }).format(new Date(adopted))
 
   return $t(`statutes.adopted.${meeting}`, { date })
 })
