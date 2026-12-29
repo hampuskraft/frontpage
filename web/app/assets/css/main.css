@@ -1,6 +1,42 @@
 @import "tailwindcss";
 @import "@nuxt/ui";
 
+@font-face {
+  font-family: "Schibsted Grotesk";
+  src: url("@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2?inline") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo");
+  font-weight: 400 500;
+  size-adjust: 104.21%; ascent-override: 93.71%; descent-override: 24.74%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold");
+  font-weight: 600 900;
+  size-adjust: 100.24%; ascent-override: 97.42%; descent-override: 25.72%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback Android";
+  src: local("Roboto"), local("Roboto-Regular");
+  font-weight: 400 500;
+  size-adjust: 104.81%; ascent-override: 93.18%; descent-override: 24.6%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Schibsted Fallback Android";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 600 900;
+  size-adjust: 106.34%; ascent-override: 91.83%; descent-override: 24.24%; line-gap-override: 0%;
+}
+
+@theme static {
+  --font-sans: "Schibsted Grotesk", "Schibsted Fallback", "Schibsted Fallback Android", sans-serif;
+}
+
 html {
   background-color: var(--ui-bg);
   color: var(--ui-text);
