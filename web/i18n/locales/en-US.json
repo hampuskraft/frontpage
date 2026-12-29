@@ -47,7 +47,7 @@
   },
   "pages": {
     "index": { "title": "An association for IT enthusiasts", "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine." },
-    "timeline": { "title": "Timeline", "description": "How the association has taken shape since it was founded." },
+    "timeline": { "title": "Timeline", "description": "What has happened at Zyner since the association was founded in 2025." },
     "blog": { "title": "Blog", "description": "News about the association's servers, network and membership." },
     "join": { "title": "Become a member", "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN." },
     "statutes": {
@@ -213,23 +213,22 @@
     "others": "Rest of the team"
   },
   "timeline": {
-    "caption": "History",
     "title": "Timeline",
-    "intro": "How the association has taken shape since it was founded.",
-    "event1": "We hold the constituent meeting, establish the association, and adopt the statutes.",
-    "event2": "We apply to the Tax Authority for an organization number (SKV8400)",
-    "registered": "The association is registered as 802551-0390.",
-    "event4": "The association gets a phone number",
+    "intro": "What has happened since the association was founded in 2025.",
+    "event1": "We establish the association at an inaugural meeting and adopt the statutes.",
+    "event2": "We apply to the Swedish Tax Agency for an organisation number.",
+    "registered": "We receive our organisation number, 802551-0390.",
+    "event4": "We get a phone number.",
     "members": "We start accepting members.",
-    "statutes_extraordinary": "The statutes are adopted at an extraordinary annual meeting.",
-    "statutes_annual": "The statutes are adopted at the annual meeting.",
-    "ripe": "We receive our own IP addresses from Resilans.",
-    "asn": "We are assigned our own ASN, AS199656.",
-    "announced": "We announce with our ASN for the first time.",
-    "glitched": "We run Glitched's official Minecraft server during the event, together with Onlineföreningen SGC.",
+    "statutes_extraordinary": "The statutes are adopted again at an extraordinary general meeting.",
+    "statutes_annual": "The statutes are adopted again at the annual meeting.",
+    "asn": "We are assigned our own AS number, AS199656.",
+    "glitched": "We run Glitched's official Minecraft server together with Onlineföreningen SGC.",
     "website": "We publish the new website.",
-    "seat": "Seat: {town}",
-    "year": "Operating year {year}"
+    "seat": "registered office in {town}",
+    "post": "Read the post",
+    "count": "1 event | {count} events",
+    "statutes": "Read the statutes"
   },
   "join": {
     "title": "Become a member",

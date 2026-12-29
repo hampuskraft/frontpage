@@ -1,194 +1,219 @@
 <template>
-  <UPage>
-    <UPageHeader
-      :description="$t('timeline.intro')"
-      :headline="$t('timeline.caption')"
-      :title="$t('timeline.title')"
-    />
+  <div>
+    <AppPageHeader :description="$t('timeline.intro')" :title="$t('timeline.title')" />
 
-    <UPageBody>
-      <div class="space-y-6">
-        <UCard
-          v-for="group in years"
+    <AppPageBody>
+      <div class="relative">
+        <div aria-hidden="true" class="absolute inset-y-9 left-5 w-px -translate-x-1/2 bg-(--ui-border-accented) lg:left-1/2" />
+
+        <details
+          v-for="(group, index) in years"
+          :id="`year-${group.year}`"
           :key="group.year"
-          variant="soft"
+          class="group relative scroll-mt-[calc(var(--ui-header-height)+1.5rem)]"
+          data-allow-mismatch="attribute"
+          :open="index < 2"
         >
-          <template #header>
-            <h2
-              :id="`year-${group.year}`"
-              class="scroll-mt-[calc(var(--ui-header-height)+1.5rem)] text-2xl font-bold text-highlighted"
-            >
-              {{ $t("timeline.year", { year: group.year }) }}
+          <summary class="group/year relative grid min-h-18 list-none content-center rounded-lg ps-14 lg:grid-cols-2 lg:items-center lg:gap-x-24 lg:ps-0 [&::-webkit-details-marker]:hidden">
+            <span class="absolute top-1/2 left-0 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-inverted text-inverted lg:left-1/2 lg:-translate-x-1/2">
+              <UIcon class="size-5 group-open:rotate-180" name="i-ph-caret-down" />
+            </span>
+            <h2 class="type-group text-highlighted lg:text-end">
+              {{ group.year }}
             </h2>
-          </template>
+            <p class="type-small text-toned underline-offset-3 group-hover/year:underline">
+              {{ $t("timeline.count", group.items.length) }}
+            </p>
+          </summary>
 
-          <UTimeline :items="group.items" />
-        </UCard>
+          <ol class="space-y-8 pt-6 pb-10 lg:pt-8 lg:pb-12">
+            <li
+              v-for="item in group.items"
+              :id="item.id"
+              :key="item.id"
+              class="relative grid scroll-mt-[calc(var(--ui-header-height)+1.5rem)] gap-y-3 ps-14 sm:max-lg:grid-cols-[minmax(0,1fr)_12rem] sm:max-lg:gap-x-6 lg:grid-cols-2 lg:items-center lg:gap-x-24 lg:ps-0"
+            >
+              <span class="absolute top-0 left-0 flex size-10 items-center justify-center rounded-full border border-accented bg-default text-toned lg:top-1/2 lg:left-1/2 lg:-translate-1/2">
+                <UIcon class="size-5" :name="item.icon" />
+              </span>
+
+              <div class="max-lg:flex max-lg:min-h-10 max-lg:flex-col max-lg:justify-center max-lg:self-start" :class="item.end ? 'lg:order-last' : 'lg:text-end'">
+                <h3 class="type-item text-balance text-highlighted">
+                  {{ keepHyphens(item.text) }}
+                </h3>
+                <p class="type-small mt-1 text-muted">
+                  <time class="tabular-nums" :datetime="item.date">{{ formatDate(item.date) }}</time><template v-if="item.seat">, {{ $t("timeline.seat", { town: item.seat }) }}</template>
+                </p>
+                <ULink
+                  v-if="item.to"
+                  :aria-label="`${item.label}: ${item.text}`"
+                  class="type-small inline-flex min-h-11 items-center self-start font-medium text-link"
+                  raw
+                  :to="item.to"
+                >
+                  {{ item.label }}
+                </ULink>
+              </div>
+
+              <BlogCover v-if="item.image" class="max-w-48 max-sm:hidden" :class="{ 'lg:justify-self-end': item.end }" :subject="item.image" />
+              <div v-else class="max-lg:hidden" />
+            </li>
+          </ol>
+        </details>
       </div>
-    </UPageBody>
-
-    <template #right>
-      <UContentToc
-        highlight
-        highlight-variant="circuit"
-        :links="yearLinks"
-      />
-    </template>
-  </UPage>
+    </AppPageBody>
+  </div>
 </template>
 
 <script setup lang="ts">
 type TimelineItem = {
   id: string
-  date: Date
+  date: string
   text: string
   icon: string
   seat?: string
+  image?: string
+  to?: string
+  label?: string
 }
 
-const { localeProperties } = useI18n()
+const { locale, localeProperties } = useI18n()
+const localePath = useLocalePath()
+const route = useRoute()
 const title = computed(() => $t("pages.timeline.title"))
 const description = computed(() => $t("pages.timeline.description"))
 
-useSeoMeta({
-  description,
-  ogDescription: description,
-  ogTitle: title,
-  twitterDescription: description,
-})
+usePageSeo({ title, description, cover: "i-ph-clock-counter-clockwise-fill" })
 
-defineOgImage("Page", {
-  title: title.value,
-  description: description.value,
-}, {
-  alt: title.value,
-})
+const { data: posts } = await useAsyncData(
+  () => `timeline-${locale.value}`,
+  () => queryCollection("blog")
+    .where("locale", "=", locale.value)
+    .where("timeline", "IS NOT NULL")
+    .select("slug", "date", "timeline", "cover")
+    .all(),
+)
 
-const items = computed<TimelineItem[]>(() => [
+const milestones = computed<TimelineItem[]>(() => [
   {
     id: "founded",
-    date: new Date(2025, 1, 8),
+    date: "2025-02-08",
     text: $t("timeline.event1"),
-    icon: "i-mdi-flag",
+    icon: "i-ph-flag",
+    image: "2025",
     seat: "Eslöv",
   },
   {
     id: "org-application",
-    date: new Date(2025, 1, 17),
+    date: "2025-02-17",
     text: $t("timeline.event2"),
-    icon: "i-mdi-file-send-outline",
+    icon: "i-ph-paper-plane-tilt",
   },
   {
     id: "registered",
-    date: new Date(2025, 2, 21),
+    date: "2025-03-21",
     text: $t("timeline.registered"),
-    icon: "i-mdi-check-decagram",
+    icon: "i-ph-seal-check",
+    image: "i-ph-seal-check-fill",
   },
   {
     id: "phone",
-    date: new Date(2025, 6, 1),
+    date: "2025-07-01",
     text: $t("timeline.event4"),
-    icon: "i-mdi-phone",
+    icon: "i-ph-phone",
   },
   {
     id: "members",
-    date: new Date(2025, 9, 27),
+    date: "2025-10-27",
     text: $t("timeline.members"),
-    icon: "i-mdi-account-plus",
+    icon: "i-ph-user-plus",
+    image: "i-ph-identification-card-fill",
   },
   {
     id: "statutes-2025-11-10",
-    date: new Date(2025, 10, 10),
+    date: "2025-11-10",
     text: $t("timeline.statutes_extraordinary"),
-    icon: "i-mdi-file-document",
+    icon: "i-ph-file-text",
     seat: "Eslöv",
   },
   {
     id: "statutes-2026-03-14",
-    date: new Date(2026, 2, 14),
+    date: "2026-03-14",
     text: $t("timeline.statutes_annual"),
-    icon: "i-mdi-file-document",
+    icon: "i-ph-file-text",
     seat: "Västerås",
   },
   {
-    id: "ripe",
-    date: new Date(2026, 2, 20),
-    text: $t("timeline.ripe"),
-    icon: "i-mdi-ip-network",
-  },
-  {
     id: "asn",
-    date: new Date(2026, 2, 27),
+    date: "2026-03-27",
     text: $t("timeline.asn"),
-    icon: "i-mdi-lan",
-  },
-  {
-    id: "announced",
-    date: new Date(2026, 2, 28),
-    text: $t("timeline.announced"),
-    icon: "i-mdi-broadcast",
+    icon: "i-ph-tree-structure",
   },
   {
     id: "glitched",
-    date: new Date(2026, 5, 12),
+    date: "2026-06-12",
     text: $t("timeline.glitched"),
-    icon: "i-mdi-minecraft",
+    icon: "i-ph-cube",
+    image: "i-ph-game-controller-fill",
   },
   {
     id: "statutes-2026-09-07",
-    date: new Date(2026, 8, 7),
+    date: "2026-09-07",
     text: $t("timeline.statutes_extraordinary"),
-    icon: "i-mdi-file-document",
+    icon: "i-ph-file-text",
     seat: "Lund",
+    to: localePath("/statutes"),
+    label: $t("timeline.statutes"),
   },
   {
     id: "website",
-    date: new Date(2026, 11, 16),
+    date: "2026-12-16",
     text: $t("timeline.website"),
-    icon: "i-mdi-web",
+    icon: "i-ph-globe",
+    image: "i-ph-browser-fill",
   },
 ])
 
 const years = computed(() => {
-  const byYear = new Map<number, TimelineItem[]>()
+  const items: TimelineItem[] = (posts.value ?? []).map(post => ({
+    id: post.slug,
+    date: post.date,
+    text: post.timeline ?? "",
+    icon: "i-ph-newspaper",
+    image: post.cover,
+    to: localePath(`/blog/${post.slug}`),
+    label: $t("timeline.post"),
+  }))
 
-  for (const item of items.value) {
-    const year = item.date.getFullYear()
-    const list = byYear.get(year) ?? []
-    list.push(item)
-    byYear.set(year, list)
+  let end = false
+  let pictureEnd = false
+  const groups: { year: string, items: (TimelineItem & { end: boolean })[] }[] = []
+
+  for (const item of [...milestones.value, ...items].sort((a, b) => b.date.localeCompare(a.date))) {
+    const year = item.date.slice(0, 4)
+    if (groups.at(-1)?.year !== year) {
+      groups.push({ year, items: [] })
+    }
+
+    end = item.image ? !pictureEnd : !end
+    pictureEnd = item.image ? end : pictureEnd
+    groups.at(-1)!.items.push({ ...item, end })
   }
 
-  return [...byYear.keys()]
-    .sort((a, b) => b - a)
-    .map(year => ({
-      year,
-      items: byYear.get(year)!.toSorted((a, b) => b.date.getTime() - a.date.getTime()).map(item => ({
-        date: formatDate(item.date),
-        title: item.text,
-        icon: item.icon,
-        description: item.seat ? $t("timeline.seat", { town: item.seat }) : undefined,
-      })),
-    }))
+  return groups
 })
 
-const yearLinks = computed(() =>
-  years.value.map(group => ({
-    id: `year-${group.year}`,
-    text: $t("timeline.year", { year: group.year }),
-  })),
-)
-
-const nuxtApp = useNuxtApp()
-
-onMounted(() => {
-  nuxtApp.hooks.callHook("page:loading:end")
-})
-
-function formatDate(date: Date) {
-  const day = date.getDate()
-  const month = new Intl.DateTimeFormat(localeProperties.value.language, { month: "long" }).format(date)
-
-  return `${day} ${month}`
+function formatDate(date: string) {
+  return new Intl.DateTimeFormat(localeProperties.value.language, { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(date))
 }
+
+function openTarget() {
+  const details = document.getElementById(route.hash.slice(1))?.closest("details")
+  if (details) {
+    details.open = true
+  }
+}
+
+onMounted(openTarget)
+watch(() => route.hash, openTarget)
 </script>

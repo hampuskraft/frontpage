@@ -47,7 +47,7 @@
   },
   "pages": {
     "index": { "title": "En förening för IT-entusiaster", "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin." },
-    "timeline": { "title": "Tidslinje", "description": "Hur föreningen har tagit form sedan den grundades." },
+    "timeline": { "title": "Tidslinje", "description": "Det här har hänt i Zyner sedan föreningen grundades 2025." },
     "blog": { "title": "Blogg", "description": "Nyheter om föreningens servrar, nätverk och medlemskap." },
     "join": { "title": "Bli medlem", "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN." },
     "statutes": {
@@ -213,23 +213,22 @@
     "others": "Övriga teamet"
   },
   "timeline": {
-    "caption": "Historia",
     "title": "Tidslinje",
-    "intro": "Hur föreningen har tagit form sedan den grundades.",
-    "event1": "Vi håller det konstituerande årsmötet, grundar föreningen och antar stadgarna.",
-    "event2": "Vi ansöker om organisationsnummer hos Skatteverket (SKV8400)",
-    "registered": "Föreningen registreras med organisationsnummer 802551-0390.",
-    "event4": "Föreningen skaffar ett telefonnummer",
+    "intro": "Det här har hänt sedan föreningen grundades 2025.",
+    "event1": "Vi grundar föreningen på ett konstituerande möte och antar stadgarna.",
+    "event2": "Vi ansöker om organisationsnummer hos Skatteverket.",
+    "registered": "Vi får organisationsnummer 802551-0390.",
+    "event4": "Vi skaffar ett telefonnummer.",
     "members": "Vi börjar ta emot medlemmar.",
-    "statutes_extraordinary": "Stadgarna antas vid ett extrainsatt årsmöte.",
-    "statutes_annual": "Stadgarna antas vid årsmötet.",
-    "ripe": "Vi får egna IP-adresser från Resilans.",
-    "asn": "Vi får ett eget ASN, AS199656.",
-    "announced": "Vi annonserar för första gången med vårt ASN.",
-    "glitched": "Vi driver Glitcheds officiella Minecraft-server under eventet, tillsammans med Onlineföreningen SGC.",
+    "statutes_extraordinary": "Stadgarna antas på nytt vid ett extra årsmöte.",
+    "statutes_annual": "Stadgarna antas på nytt vid årsmötet.",
+    "asn": "Vi får ett eget AS-nummer, AS199656.",
+    "glitched": "Vi driver Glitcheds officiella Minecraft-server tillsammans med Onlineföreningen SGC.",
     "website": "Vi publicerar den nya webbplatsen.",
-    "seat": "Säte: {town}",
-    "year": "Verksamhetsår {year}"
+    "seat": "säte i {town}",
+    "post": "Läs inlägget",
+    "count": "1 händelse | {count} händelser",
+    "statutes": "Läs stadgarna"
   },
   "join": {
     "title": "Bli medlem",
