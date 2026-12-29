@@ -168,31 +168,29 @@
     }
   },
   "vm": {
-    "caption": "Virtual machine",
     "title": "Your own virtual machine",
-    "threads": { "value": "4", "label": "Threads" },
-    "memory": { "value": "16 GB", "label": "RAM" },
+    "threads": { "value": "4 threads", "label": "Processor", "help": "The machine can work on four things at once." },
+    "memory": { "value": "16 GB", "label": "Memory", "help": "Several programs can run at the same time." },
+    "storage": { "value": "32 + 128 GB", "label": "Storage", "help": "32 GB for the system and 128 GB for your files." },
     "boot": { "value": "32 GB", "label": "Boot disk" },
     "data": { "value": "128 GB", "label": "Data disk" },
-    "ipv4": { "value": "/32", "label": "Dedicated IPv4" },
-    "ipv6": { "value": "/56", "label": "IPv6" },
-    "bgp": { "value": "BGP", "label": "Transit" },
-    "intro": "A virtual machine is your own computer running on our servers. You log in and run what you want, such as a website, storage, or another service.",
-    "btn_request": "Request the virtual machine",
+    "ipv4": { "value": "1 address (/32)", "label": "Dedicated IPv4" },
+    "ipv6": { "value": "Your own /56", "label": "IPv6" },
+    "bgp": { "value": "IPv4 and IPv6", "label": "Transit via BGP" },
+    "intro": "A virtual machine is your own computer, running on our servers. It is included in the membership, and you choose what to run on it.",
     "request": "You need to be a member to request the virtual machine.",
-    "specs": "Specs",
-    "use": "What you can host",
     "examples": {
-      "immich": { "title": "Photos", "description": "Save photos and videos, and look through them later." },
-      "nextcloud": { "title": "Files", "description": "Keep files, a calendar, and contacts in one place." },
-      "ghost": { "title": "Blog", "description": "Write posts and publish them on a site." },
-      "bookstack": { "title": "Guides", "description": "Write guides and keep them organized." },
-      "vikunja": { "title": "Tasks", "description": "Keep a list of what you need to do." },
-      "paperless": { "title": "Archive", "description": "Save documents and find them later." },
-      "ntfy": { "title": "Alerts", "description": "Send a message when something happens." },
-      "mealie": { "title": "Meals", "description": "Save recipes and plan what to cook." }
+      "immich": { "title": "Photos", "description": "Keep photos and videos in one place." },
+      "nextcloud": { "title": "Files", "description": "Sync files, calendars and contacts." },
+      "ghost": { "title": "Blog", "description": "Write posts and publish them on the web." },
+      "bookstack": { "title": "Guides", "description": "Write guides and keep them organised." },
+      "vikunja": { "title": "To-do", "description": "Write lists and tick off what is done." },
+      "paperless": { "title": "Documents", "description": "Save papers digitally and search them." },
+      "ntfy": { "title": "Notifications", "description": "Get a notification when something happens." },
+      "mealie": { "title": "Recipes", "description": "Save recipes and plan the week's meals." }
     },
-    "more_examples": "More examples are on"
+    "more_examples": "See more examples on",
+    "examples_title": "Examples of what you can run"
   },
   "services": {
     "title": "Services we run ourselves",

@@ -168,31 +168,29 @@
     }
   },
   "vm": {
-    "caption": "Virtuell maskin",
     "title": "En egen virtuell maskin",
-    "threads": { "value": "4", "label": "Trådar" },
-    "memory": { "value": "16 GB", "label": "RAM" },
+    "threads": { "value": "4 trådar", "label": "Processor", "help": "Maskinen kan arbeta med fyra saker samtidigt." },
+    "memory": { "value": "16 GB", "label": "Minne", "help": "Flera program kan vara igång samtidigt." },
+    "storage": { "value": "32 + 128 GB", "label": "Lagring", "help": "32 GB till systemet och 128 GB till dina filer." },
     "boot": { "value": "32 GB", "label": "Bootdisk" },
     "data": { "value": "128 GB", "label": "Datadisk" },
-    "ipv4": { "value": "/32", "label": "Dedikerad IPv4" },
-    "ipv6": { "value": "/56", "label": "IPv6" },
-    "bgp": { "value": "BGP", "label": "Transit" },
-    "intro": "En virtuell maskin är en egen dator som körs hos oss. Du loggar in på den och kör det du vill, till exempel en webbplats, lagring eller en annan tjänst.",
-    "btn_request": "Begär den virtuella maskinen",
+    "ipv4": { "value": "1 adress (/32)", "label": "Dedikerad IPv4" },
+    "ipv6": { "value": "Eget /56-nät", "label": "IPv6" },
+    "bgp": { "value": "IPv4 och IPv6", "label": "Transit via BGP" },
+    "intro": "En virtuell maskin är en egen dator som körs hos oss. Den ingår i medlemskapet, och du väljer själv vad du kör på den.",
     "request": "Du behöver vara medlem för att begära den virtuella maskinen.",
-    "specs": "Specifikationer",
-    "use": "Vad du kan köra",
     "examples": {
-      "immich": { "title": "Bilder", "description": "Spara bilder och video och titta på dem senare." },
-      "nextcloud": { "title": "Filer", "description": "Spara filer, en kalender och kontakter på ett ställe." },
-      "ghost": { "title": "Blogg", "description": "Skriv inlägg och publicera dem på en webbplats." },
+      "immich": { "title": "Bilder", "description": "Spara bilder och video på ett ställe." },
+      "nextcloud": { "title": "Filer", "description": "Synka filer, kalender och kontakter." },
+      "ghost": { "title": "Blogg", "description": "Skriv inlägg och publicera dem på webben." },
       "bookstack": { "title": "Guider", "description": "Skriv guider och håll ordning på dem." },
-      "vikunja": { "title": "Uppgifter", "description": "Håll en lista över det du ska göra." },
-      "paperless": { "title": "Arkiv", "description": "Spara dokument och hitta dem senare." },
-      "ntfy": { "title": "Notiser", "description": "Skicka ett meddelande när något händer." },
-      "mealie": { "title": "Mat", "description": "Spara recept och planera vad du ska laga." }
+      "vikunja": { "title": "Att göra", "description": "Skriv listor och bocka av det som är klart." },
+      "paperless": { "title": "Dokument", "description": "Spara papper digitalt och sök i dem." },
+      "ntfy": { "title": "Notiser", "description": "Få en notis när något händer." },
+      "mealie": { "title": "Recept", "description": "Spara recept och planera veckans mat." }
     },
-    "more_examples": "Fler exempel finns på"
+    "more_examples": "Fler exempel finns på",
+    "examples_title": "Exempel på vad du kan köra"
   },
   "services": {
     "title": "Tjänster vi driver själva",
