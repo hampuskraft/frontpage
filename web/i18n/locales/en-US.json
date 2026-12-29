@@ -127,7 +127,9 @@
     "bridge": "Bridged",
     "community": {
       "discord": "Discord",
-      "fluxer": "Fluxer"
+      "fluxer": "Fluxer",
+      "title": "Choose a platform",
+      "text": "Fluxer and Discord are connected, so you can choose the one you prefer."
     },
     "image_alt": "Servers operated by Zyner"
   },

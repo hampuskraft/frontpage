@@ -127,7 +127,9 @@
     "bridge": "Bryggad",
     "community": {
       "discord": "Discord",
-      "fluxer": "Fluxer"
+      "fluxer": "Fluxer",
+      "title": "Välj plattform",
+      "text": "Fluxer och Discord är sammankopplade, så du kan välja den du föredrar."
     },
     "image_alt": "Servrar som Zyner driver"
   },
