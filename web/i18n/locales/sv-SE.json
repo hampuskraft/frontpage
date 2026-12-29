@@ -18,7 +18,7 @@
     "org": "Org.nr {number}"
   },
   "vms": {
-    "intro": "Starta, stoppa och öppna konsolen för varje maskin.",
+    "intro": "Starta och stoppa dina maskiner eller öppna konsolen.",
     "running": "Igång",
     "stopped": "Stoppad",
     "cpu": "Processor",
@@ -32,7 +32,7 @@
     "storage": "Lagring",
     "usage": "Användning",
     "iso": "ISO",
-    "iso_none": "Ingen ISO monterad",
+    "iso_none": "Ingen ISO",
     "eject": "Mata ut",
     "back": "Alla virtuella maskiner",
     "start": "Starta",
@@ -40,10 +40,10 @@
     "restart": "Starta om",
     "console": "Konsol",
     "open": "Öppna {name}",
-    "summary": "Starta eller stoppa den här maskinen, öppna konsolen och montera en ISO.",
-    "console_placeholder": "Platshållare för konsolen",
+    "summary": "Starta eller stoppa maskinen, öppna konsolen eller montera en ISO.",
+    "console_placeholder": "Konsolen går inte att använda än.",
     "console_stopped": "Starta den virtuella maskinen för att använda konsolen.",
-    "missing": "Den virtuella maskinen finns inte."
+    "missing": "Maskinen finns inte."
   },
   "pages": {
     "index": { "title": "En förening för IT-entusiaster", "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin." },
@@ -54,7 +54,7 @@
       "title": "Stadgar"
     },
     "vms": { "title": "Virtuella maskiner", "description": "Starta, stoppa och hantera dina virtuella maskiner." },
-    "vms-id": { "title": "Virtuell maskin", "description": "Konsol, ISO och ström för den virtuella maskinen." },
+    "vms-id": { "title": "Virtuell maskin", "description": "Starta, stoppa och öppna konsolen för en virtuell maskin." },
     "help": {
       "title": "Hjälp",
       "description": "Svar på vanliga frågor om medlemskap, betalning, servrar och föreningen Zyner."

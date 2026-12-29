@@ -18,7 +18,7 @@
     "org": "Org. no. {number}"
   },
   "vms": {
-    "intro": "Start, stop, and open the console for each machine.",
+    "intro": "Start and stop your machines, or open the console.",
     "running": "Running",
     "stopped": "Stopped",
     "cpu": "Processor",
@@ -32,7 +32,7 @@
     "storage": "Storage",
     "usage": "Usage",
     "iso": "ISO",
-    "iso_none": "No ISO mounted",
+    "iso_none": "No ISO",
     "eject": "Eject",
     "back": "All virtual machines",
     "start": "Start",
@@ -40,10 +40,10 @@
     "restart": "Restart",
     "console": "Console",
     "open": "Open {name}",
-    "summary": "Start or stop this machine, open the console, and mount an ISO.",
-    "console_placeholder": "Console placeholder",
+    "summary": "Start or stop the machine, open the console or mount an ISO.",
+    "console_placeholder": "The console is not available yet.",
     "console_stopped": "Start the virtual machine to use the console.",
-    "missing": "That virtual machine does not exist."
+    "missing": "This machine does not exist."
   },
   "pages": {
     "index": { "title": "An association for IT enthusiasts", "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine." },
@@ -53,8 +53,8 @@
     "statutes": {
       "title": "Statutes"
     },
-    "vms": { "title": "Virtual machines", "description": "Start, stop, and manage your virtual machines." },
-    "vms-id": { "title": "Virtual machine", "description": "Console, ISO, and power for the virtual machine." },
+    "vms": { "title": "Virtual machines", "description": "Start, stop and manage your virtual machines." },
+    "vms-id": { "title": "Virtual machine", "description": "Start, stop and open the console of a virtual machine." },
     "help": {
       "title": "Help",
       "description": "Answers to common questions about membership, payment, servers and Zyner as an association."
