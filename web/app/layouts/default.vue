@@ -1,8 +1,3 @@
-<script setup lang="ts">
-const route = useRoute()
-const contained = computed(() => route.meta.contained !== false)
-</script>
-
 <template>
   <div class="flex min-h-dvh flex-col">
     <a
@@ -11,10 +6,7 @@ const contained = computed(() => route.meta.contained !== false)
     >{{ $t("nav.skip") }}</a>
     <AppHeader />
     <UMain id="main" class="min-h-0! flex-1" tabindex="-1">
-      <UContainer v-if="contained">
-        <slot />
-      </UContainer>
-      <slot v-else />
+      <slot />
     </UMain>
     <AppFooter />
   </div>
