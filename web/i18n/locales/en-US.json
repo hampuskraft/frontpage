@@ -131,6 +131,9 @@
     },
     "image_alt": "Servers operated by Zyner"
   },
+  "membership": {
+    "payment": "Payment methods"
+  },
   "cta": { "title": "Learn IT together", "description": "Membership is 100 SEK per month." },
   "goals": {
     "caption": "Goals",

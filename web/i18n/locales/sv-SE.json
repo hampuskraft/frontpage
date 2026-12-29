@@ -131,6 +131,9 @@
     },
     "image_alt": "Servrar som Zyner driver"
   },
+  "membership": {
+    "payment": "Betalsätt"
+  },
   "cta": { "title": "Lär dig IT tillsammans", "description": "Medlemskapet kostar 100 kr i månaden." },
   "goals": {
     "caption": "Mål",
