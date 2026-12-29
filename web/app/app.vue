@@ -19,7 +19,7 @@ useHead(() => ({
 </script>
 
 <template>
-  <UApp :locale="uiLocale">
+  <UApp :locale="uiLocale" :scroll-body="false">
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
