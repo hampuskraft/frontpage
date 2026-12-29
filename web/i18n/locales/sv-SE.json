@@ -95,7 +95,7 @@
     "filename": {
       "base": "zyner-stadgar-{date}.pdf",
       "ordinary": "zyner-stadgar-{date}-ordinarie-årsmöte.pdf",
-      "extraordinary": "zyner-stadgar-{date}-extrainsatt-årsmöte.pdf"
+      "extraordinary": "zyner-stadgar-{date}-extra-årsmöte.pdf"
     }
   },
   "hero": {
