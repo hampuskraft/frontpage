@@ -79,7 +79,8 @@
     "share_x": "Share on X",
     "share_facebook": "Share on Facebook",
     "share_linkedin": "Share on LinkedIn",
-    "rss": "RSS feed"
+    "rss": "RSS feed",
+    "reading_time": "{minutes} min read"
   },
   "statutes": {
     "title": "Statutes",

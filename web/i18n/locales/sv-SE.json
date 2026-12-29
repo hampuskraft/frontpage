@@ -79,7 +79,8 @@
     "share_x": "Dela på X",
     "share_facebook": "Dela på Facebook",
     "share_linkedin": "Dela på LinkedIn",
-    "rss": "RSS-flöde"
+    "rss": "RSS-flöde",
+    "reading_time": "{minutes} min lästid"
   },
   "statutes": {
     "title": "Stadgar",
