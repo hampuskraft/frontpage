@@ -94,6 +94,85 @@
   --ui-border-accented: #6b7c97;
 }
 
+@utility type-display {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+
+  @variant sm {
+    font-size: 3rem;
+    line-height: 3.25rem;
+  }
+
+  @variant lg {
+    font-size: 3.75rem;
+    line-height: 4rem;
+  }
+}
+
+@utility type-page {
+  font-size: 2rem;
+  line-height: 2.375rem;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+
+  @variant sm {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+@utility type-section {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+
+  @variant sm {
+    font-size: 2rem;
+    line-height: 2.375rem;
+  }
+
+  @variant lg {
+    font-size: 2.5rem;
+    line-height: 2.875rem;
+  }
+}
+
+@utility type-group {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@utility type-item {
+  font-size: 1.0625rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+
+@utility type-lead {
+  font-size: 1.0625rem;
+  line-height: 1.6875rem;
+
+  @variant lg {
+    font-size: 1.1875rem;
+    line-height: 1.875rem;
+  }
+}
+
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+
+@utility type-small {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
 html {
   background-color: var(--ui-bg);
   color: var(--ui-text);
