@@ -45,22 +45,10 @@
     "missing": "Den virtuella maskinen finns inte."
   },
   "pages": {
-    "index": {
-      "title": "En förening för IT-entusiaster",
-      "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin."
-    },
-    "timeline": {
-      "title": "Tidslinje",
-      "description": "Hur föreningen har tagit form sedan den grundades."
-    },
-    "blog": {
-      "title": "Blogg",
-      "description": "Inlägg från föreningen."
-    },
-    "join": {
-      "title": "Bli medlem",
-      "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN."
-    },
+    "index": { "title": "En förening för IT-entusiaster", "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin." },
+    "timeline": { "title": "Tidslinje", "description": "Hur föreningen har tagit form sedan den grundades." },
+    "blog": { "title": "Blogg", "description": "Inlägg från föreningen." },
+    "join": { "title": "Bli medlem", "description": "Fakturan skickas varje månad och betalas med Swish, bankgiro eller IBAN." },
     "statutes": {
       "title": "Stadgar"
     },
@@ -68,14 +56,8 @@
       "title": "Föreslå ändring",
       "description": "Ändra texten och kopiera Markdown till en pull request för web/content/sv/statutes.md."
     },
-    "vms": {
-      "title": "Virtuella maskiner",
-      "description": "Starta, stoppa och hantera dina virtuella maskiner."
-    },
-    "vms-id": {
-      "title": "Virtuell maskin",
-      "description": "Konsol, ISO och ström för den virtuella maskinen."
-    }
+    "vms": { "title": "Virtuella maskiner", "description": "Starta, stoppa och hantera dina virtuella maskiner." },
+    "vms-id": { "title": "Virtuell maskin", "description": "Konsol, ISO och ström för den virtuella maskinen." }
   },
   "blog": {
     "back": "Alla inlägg",
@@ -135,10 +117,7 @@
     },
     "image_alt": "Servrar som Zyner driver"
   },
-  "cta": {
-    "title": "Lär dig IT tillsammans",
-    "description": "Medlemskapet kostar 100 kr i månaden."
-  },
+  "cta": { "title": "Lär dig IT tillsammans", "description": "Medlemskapet kostar 100 kr i månaden." },
   "goals": {
     "caption": "Mål",
     "title": "Främja intresse för IT",
@@ -217,10 +196,10 @@
     "caption": "Vårt team",
     "title": "Möt Zyner-teamet",
     "intro": "Här är personerna i Zyners team.",
-    "board": "Styrelsen",
-    "others": "Övriga teamet",
     "photo_alt": "Porträtt av {name}, {role}",
-    "photo_alt_name": "Porträtt av {name}"
+    "photo_alt_name": "Porträtt av {name}",
+    "board": "Styrelsen",
+    "others": "Övriga teamet"
   },
   "timeline": {
     "caption": "Historia",

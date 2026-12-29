@@ -45,22 +45,10 @@
     "missing": "That virtual machine does not exist."
   },
   "pages": {
-    "index": {
-      "title": "An association for IT enthusiasts",
-      "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine."
-    },
-    "timeline": {
-      "title": "Timeline",
-      "description": "How the association has taken shape since it was founded."
-    },
-    "blog": {
-      "title": "Blog",
-      "description": "Posts from the association."
-    },
-    "join": {
-      "title": "Become a member",
-      "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN."
-    },
+    "index": { "title": "An association for IT enthusiasts", "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine." },
+    "timeline": { "title": "Timeline", "description": "How the association has taken shape since it was founded." },
+    "blog": { "title": "Blog", "description": "Posts from the association." },
+    "join": { "title": "Become a member", "description": "The invoice is sent every month and is paid by Swish, bankgiro, or IBAN." },
     "statutes": {
       "title": "Statutes"
     },
@@ -68,14 +56,8 @@
       "title": "Suggest a change",
       "description": "Edit the text, then copy the Markdown into a pull request for web/content/sv/statutes.md."
     },
-    "vms": {
-      "title": "Virtual machines",
-      "description": "Start, stop, and manage your virtual machines."
-    },
-    "vms-id": {
-      "title": "Virtual machine",
-      "description": "Console, ISO, and power for the virtual machine."
-    }
+    "vms": { "title": "Virtual machines", "description": "Start, stop, and manage your virtual machines." },
+    "vms-id": { "title": "Virtual machine", "description": "Console, ISO, and power for the virtual machine." }
   },
   "blog": {
     "back": "All posts",
@@ -135,10 +117,7 @@
     },
     "image_alt": "Servers operated by Zyner"
   },
-  "cta": {
-    "title": "Learn IT together",
-    "description": "Membership is 100 SEK per month."
-  },
+  "cta": { "title": "Learn IT together", "description": "Membership is 100 SEK per month." },
   "goals": {
     "caption": "Goals",
     "title": "Promote interest in IT",
@@ -217,10 +196,10 @@
     "caption": "Our team",
     "title": "Meet the Zyner team",
     "intro": "Here are the people on the Zyner team.",
-    "board": "The board",
-    "others": "Rest of the team",
     "photo_alt": "Portrait of {name}, {role}",
-    "photo_alt_name": "Portrait of {name}"
+    "photo_alt_name": "Portrait of {name}",
+    "board": "The board",
+    "others": "Rest of the team"
   },
   "timeline": {
     "caption": "History",
