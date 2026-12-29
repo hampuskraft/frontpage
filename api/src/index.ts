@@ -329,9 +329,6 @@ createServer(async (request, response) => {
     });
   } catch {
     console.error("membership confirmation mail failed");
-    response.writeHead(502, headers);
-    response.end(JSON.stringify({ error: "application could not be sent" }));
-    return;
   }
 
   response.writeHead(204);
