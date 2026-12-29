@@ -90,6 +90,7 @@
     "previous": "Previous",
     "next": "Next"
   },
+  "fallback": { "notice": "This text has not been translated yet. It is shown in {language}.", "short": "in {language}" },
   "error_page": {
     "missing": "Page not found",
     "missing_help": "The address may be wrong, or the page may have been removed.",

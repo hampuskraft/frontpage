@@ -90,6 +90,7 @@
     "previous": "Föregående",
     "next": "Nästa"
   },
+  "fallback": { "notice": "Den här texten är inte översatt än. Den visas på {language}.", "short": "på {language}" },
   "error_page": {
     "missing": "Sidan finns inte",
     "missing_help": "Adressen kan vara fel, eller så har sidan tagits bort.",

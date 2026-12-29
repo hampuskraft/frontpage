@@ -11,7 +11,7 @@
         {{ author }}
       </p>
       <p class="text-muted">
-        <BlogDate :date="date" /><template v-if="minutes">, {{ $t("blog.reading_time", { minutes }) }}</template>
+        <BlogDate :date="date" /><template v-if="minutes">, {{ $t("blog.reading_time", { minutes }) }}</template><template v-if="language && language !== locale">, {{ $t("fallback.short", { language: languageName(language) }) }}</template>
       </p>
     </div>
   </div>
@@ -22,8 +22,11 @@ const props = defineProps<{
   author: string
   date: string
   minutes?: number
+  language?: string
 }>()
 
+const { locale } = useI18n()
+const { languageName } = useLanguages()
 const { config } = await useWebConfig()
 const avatar = computed(() => avatarFor(config.value.users, props.author))
 </script>

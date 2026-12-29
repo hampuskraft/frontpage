@@ -38,7 +38,7 @@
               </span>
 
               <div class="max-lg:flex max-lg:min-h-10 max-lg:flex-col max-lg:justify-center max-lg:self-start" :class="item.end ? 'lg:order-last' : 'lg:text-end'">
-                <h3 class="type-item text-balance text-highlighted">
+                <h3 class="type-item text-balance text-highlighted" :lang="item.language">
                   {{ keepHyphens(item.text) }}
                 </h3>
                 <p class="type-small mt-1 text-muted">
@@ -70,6 +70,7 @@ type TimelineItem = {
   id: string
   date: string
   text: string
+  language?: string
   icon: string
   seat?: string
   image?: string
@@ -77,8 +78,9 @@ type TimelineItem = {
   label?: string
 }
 
-const { locale, localeProperties } = useI18n()
+const { locale, localeProperties, defaultLocale } = useI18n()
 const localePath = useLocalePath()
+const { foreignLanguage } = useLanguages()
 const route = useRoute()
 const title = computed(() => $t("pages.timeline.title"))
 const description = computed(() => $t("pages.timeline.description"))
@@ -87,11 +89,13 @@ usePageSeo({ title, description, cover: "i-ph-clock-counter-clockwise-fill" })
 
 const { data: posts } = await useAsyncData(
   () => `timeline-${locale.value}`,
-  () => queryCollection("blog")
-    .where("locale", "=", locale.value)
-    .where("timeline", "IS NOT NULL")
-    .select("slug", "date", "timeline", "cover")
-    .all(),
+  async () => pickTranslations(
+    await queryCollection("blog")
+      .where("timeline", "IS NOT NULL")
+      .select("slug", "locale", "date", "timeline", "cover")
+      .all(),
+    [locale.value, defaultLocale],
+  ),
 )
 
 const milestones = computed<TimelineItem[]>(() => [
@@ -179,6 +183,7 @@ const years = computed(() => {
     id: post.slug,
     date: post.date,
     text: post.timeline ?? "",
+    language: foreignLanguage(post.locale),
     icon: "i-ph-newspaper",
     image: post.cover,
     to: localePath(`/blog/${post.slug}`),
