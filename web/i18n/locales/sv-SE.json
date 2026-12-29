@@ -52,7 +52,7 @@
     "missing": "Maskinen finns inte."
   },
   "pages": {
-    "index": { "title": "En förening för IT-entusiaster", "description": "Ideell förening. Medlemskapet kostar 100 kr i månaden och inkluderar en egen virtuell maskin." },
+    "index": { "title": "En förening för IT-entusiaster", "description": "Zyner är en ideell förening där medlemmar lär sig IT tillsammans, på föreningens egna servrar och med fri mjukvara." },
     "timeline": { "title": "Tidslinje", "description": "Det här har hänt i Zyner sedan föreningen grundades 2025." },
     "blog": { "title": "Blogg", "description": "Nyheter om föreningens servrar, nätverk och medlemskap." },
     "join": { "title": "Bli medlem", "description": "Bli medlem i Zyner för 100 kr i månaden. Du stödjer föreningen, kan vara med på aktiviteter och får använda en egen virtuell maskin och föreningens tjänster." },

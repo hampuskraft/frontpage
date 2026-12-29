@@ -8,11 +8,11 @@ usePageSeo({ title, description })
 <template>
   <HomeHero />
   <HomeMembership />
-  <HomeVm />
-  <HomeServices />
   <HomeGoals />
+  <HomeServices />
+  <HomeVm />
+  <HomeTeam />
   <HomeLatest />
   <HomePartners />
-  <HomeTeam />
   <HomeCta />
 </template>

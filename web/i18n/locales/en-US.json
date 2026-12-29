@@ -52,7 +52,7 @@
     "missing": "This machine does not exist."
   },
   "pages": {
-    "index": { "title": "An association for IT enthusiasts", "description": "A non-profit association. Membership is 100 SEK per month and includes your own virtual machine." },
+    "index": { "title": "An association for IT enthusiasts", "description": "Zyner is a non-profit association where members learn IT together, on the association's own servers and with free software." },
     "timeline": { "title": "Timeline", "description": "What has happened at Zyner since the association was founded in 2025." },
     "blog": { "title": "Blog", "description": "News about the association's servers, network and membership." },
     "join": { "title": "Become a member", "description": "Become a member of Zyner for 100 SEK per month. You support the association, can take part in activities and can use your own virtual machine and the association's services." },
