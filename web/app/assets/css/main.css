@@ -271,3 +271,12 @@ main :focus-visible:not([tabindex="-1"]) {
     border: 2px solid Highlight;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
