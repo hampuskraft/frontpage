@@ -29,6 +29,7 @@
     "@takumi-rs/core": "^2.23.2",
     "altcha": "^3.9.1",
     "nuxt": "^4.7.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "takumi-pdf": "^0.22.2",
     "vue": "^3.5.46",

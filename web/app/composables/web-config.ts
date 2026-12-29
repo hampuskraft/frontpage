@@ -37,9 +37,13 @@ const emptyConfig: WebConfig = {
   users: [],
 }
 
+export function webImage(kind: "users" | "partners", id: string, src: string) {
+  return /\.svg(\?|$)/i.test(src) ? src : `/images/${kind}/${encodeURIComponent(id)}`
+}
+
 export function avatarFor(users: User[], name: string | null | undefined) {
-  const src = users.find(user => user.name === name)?.avatar
-  return src ? { alt: name ?? "", src } : undefined
+  const user = users.find(item => item.name === name)
+  return user?.avatar ? { alt: name ?? "", src: webImage("users", user.id, user.avatar), original: user.avatar } : undefined
 }
 
 export async function useWebConfig() {
