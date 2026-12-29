@@ -173,6 +173,26 @@
   line-height: 1.5rem;
 }
 
+@utility article-text {
+  & > div > :first-child {
+    margin-top: 0;
+  }
+
+  & > div > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+@utility text-link {
+  color: var(--ui-primary);
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ui-primary-hover);
+  }
+}
+
 html {
   background-color: var(--ui-bg);
   color: var(--ui-text);
