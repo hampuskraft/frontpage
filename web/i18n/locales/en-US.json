@@ -94,6 +94,14 @@
     "previous": "Previous",
     "next": "Next"
   },
+  "error_page": {
+    "missing": "Page not found",
+    "missing_help": "The address may be wrong, or the page may have been removed.",
+    "failed": "Something went wrong",
+    "failed_help": "The page could not be shown. Try again in a moment.",
+    "code": "Error code {code}",
+    "home": "Go to the home page"
+  },
   "statutes": {
     "title": "Statutes",
     "download": "Download PDF",

@@ -94,6 +94,14 @@
     "previous": "Föregående",
     "next": "Nästa"
   },
+  "error_page": {
+    "missing": "Sidan finns inte",
+    "missing_help": "Adressen kan vara fel, eller så har sidan tagits bort.",
+    "failed": "Något gick fel",
+    "failed_help": "Sidan kunde inte visas. Försök igen om en stund.",
+    "code": "Felkod {code}",
+    "home": "Till startsidan"
+  },
   "statutes": {
     "title": "Stadgar",
     "download": "Ladda ner PDF",
