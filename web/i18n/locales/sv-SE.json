@@ -128,10 +128,21 @@
     }
   },
   "membership": {
+    "title": "Medlemskap",
     "price": "100 kr",
     "period": "i månaden",
     "terms": "Medlemsavgift",
-    "payment": "Betalsätt"
+    "payment": "Betalsätt",
+    "rights": {
+      "purpose": "Stöd en ideell förening",
+      "activities": "Var med på föreningens aktiviteter",
+      "vote": "Rösta och lägg förslag på årsmötet",
+      "board": "Kandidera till styrelsen"
+    },
+    "resources": "Servrar och tjänster",
+    "resources_note": "Ingår i medlemskapet. Välj det du vill använda.",
+    "vm": "En egen virtuell maskin",
+    "all": "Se alla tjänster"
   },
   "cta": { "title": "Lär dig IT tillsammans", "description": "Medlemskapet kostar 100 kr i månaden." },
   "goals": {

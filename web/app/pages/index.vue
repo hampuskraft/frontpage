@@ -23,6 +23,7 @@ defineOgImage("Page", {
 
 <template>
   <HomeHero />
+  <HomeMembership />
   <HomeVm />
   <HomeServices />
   <HomeGoals />
