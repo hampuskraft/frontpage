@@ -11,7 +11,8 @@
     "theme_dark": "Mörkt",
     "theme_system": "System",
     "theme_light": "Ljust",
-    "settings": "Inställningar"
+    "settings": "Inställningar",
+    "skip": "Hoppa till innehållet"
   },
   "footer": {
     "org": "Org.nr {number}"

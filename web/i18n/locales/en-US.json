@@ -11,7 +11,8 @@
     "theme_dark": "Dark",
     "theme_system": "System",
     "theme_light": "Light",
-    "settings": "Settings"
+    "settings": "Settings",
+    "skip": "Skip to content"
   },
   "footer": {
     "org": "Org. no. {number}"
