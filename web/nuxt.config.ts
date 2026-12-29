@@ -14,6 +14,10 @@ export default defineNuxtConfig({
       keywords: "Zyner, IT, förening, IT-intresse, kunskap, nätverk",
     },
   },
+  aiReady: {
+    autoI18n: false,
+    llmsFullTxt: false,
+  },
   sitemap: {
     zeroRuntime: true,
   },
