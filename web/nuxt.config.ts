@@ -1,3 +1,5 @@
+import { fileURLToPath } from "node:url"
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   modules: ["@nuxt/devtools", "@nuxt/ui", "@nuxtjs/i18n", "@nuxtjs/seo", "@nuxt/content"],
@@ -12,6 +14,12 @@ export default defineNuxtConfig({
     meta: {
       author: "Zyner",
       keywords: "Zyner, IT, förening, IT-intresse, kunskap, nätverk",
+    },
+  },
+  ogImage: {
+    defaults: {
+      width: 1200,
+      height: 630,
     },
   },
   aiReady: {
@@ -83,6 +91,10 @@ export default defineNuxtConfig({
   },
   nitro: {
     compressPublicAssets: true,
+    publicAssets: [{
+      dir: fileURLToPath(new URL("node_modules/@fontsource-variable/schibsted-grotesk/files", import.meta.url)),
+      baseURL: "@fontsource-variable/schibsted-grotesk/files",
+    }],
     prerender: {
       autoSubfolderIndex: false,
       crawlLinks: false,
