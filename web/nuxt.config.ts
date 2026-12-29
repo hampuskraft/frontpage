@@ -180,6 +180,9 @@ export default defineNuxtConfig({
   icon: {
     fallbackToApi: false,
     clientBundle: {
+      scan: {
+        globInclude: ["app/**/*.{ts,vue}", "content/**/*.md"],
+      },
       icons: [
         "fa6-brands:discord",
         "fa6-brands:facebook",
@@ -252,7 +255,6 @@ export default defineNuxtConfig({
         "simple-icons:ghost",
         "thesvg-color:zipline",
       ],
-      scan: true,
     },
   },
 })
