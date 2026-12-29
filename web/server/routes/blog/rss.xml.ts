@@ -1,1 +1,1 @@
-export default defineEventHandler(event => sendBlogFeed(event, "en"))
+export default defineEventHandler(sendBlogFeed)

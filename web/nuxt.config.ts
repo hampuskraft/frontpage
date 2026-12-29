@@ -181,6 +181,7 @@ export default defineNuxtConfig({
     locales: [...locales],
     strategy: "prefix_and_default",
     experimental: {
+      localeDetector: "localeDetector.ts",
       strictSeo: { canonicalQueries: ["tag", "page"] },
     },
   },
