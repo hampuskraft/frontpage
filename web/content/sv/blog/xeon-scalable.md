@@ -11,9 +11,9 @@ tags:
   - hosting
 ---
 
-Vi har påbörjat migrering av medlemmar från Xeon E5 till Xeon Scalable. Lagringskapaciteten har fördubblats, och SAS SSDs har tagits i bruk.
+Vi har börjat flytta medlemmar från Xeon E5 till Xeon Scalable. Lagringskapaciteten har fördubblats, och vi använder nu SSD-diskar med SAS.
 
-SATA är half-duplex och kan därför bara överföra data i en riktning åt gången. SAS är full-duplex och kan läsa och skriva samtidigt. Läsningar behöver då inte vänta på skrivningar, och skrivningar behöver inte vänta på läsningar.
+SATA är halv duplex och kan därför bara överföra data i en riktning åt gången. SAS är full duplex och kan läsa och skriva samtidigt. Läsningar behöver då inte vänta på skrivningar, och skrivningar behöver inte vänta på läsningar.
 
 ::note
 Migreringen är genomförd.
